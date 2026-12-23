@@ -143,6 +143,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .rt h1,.rt h2,.rt h3{line-height:1.25;margin:.15em 0 .4em;font-weight:700;letter-spacing:-.015em}
 .rt h1{font-size:21px}.rt h2{font-size:17px}.rt h3{font-size:15px}
 .rt p,.rt div{margin:0}
+.rt mark{background:rgba(255,204,0,.42);color:inherit;border-radius:3px}
 .rt ul,.rt ol{margin:.2em 0;padding-left:1.25em}
 .rt li{margin:.1em 0}
 .rt blockquote{margin:.3em 0;padding-left:10px;border-left:3px solid var(--edge);color:var(--muted)}
@@ -539,7 +540,7 @@ let toastT;
 function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms); }
 
 /* ---------- sanitize rich text ---------- */
-const OK = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'DEL', 'H1', 'H2', 'H3', 'P', 'DIV', 'BR', 'UL', 'OL', 'LI', 'A', 'BLOCKQUOTE', 'CODE', 'PRE', 'HR']);
+const OK = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'DEL', 'H1', 'H2', 'H3', 'P', 'DIV', 'BR', 'UL', 'OL', 'LI', 'A', 'BLOCKQUOTE', 'CODE', 'PRE', 'HR', 'MARK']);
 const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'IMG', 'SVG', 'MATH', 'TEMPLATE', 'VIDEO', 'AUDIO', 'LINK', 'META', 'FORM', 'INPUT', 'BUTTON', 'TEXTAREA', 'SELECT']);
 function walk(node) {
   for (const ch of [...node.childNodes]) {
@@ -554,6 +555,9 @@ function walk(node) {
 }
 function clean(html) { const t = document.createElement('template'); t.innerHTML = String(html || ''); walk(t.content); return t.innerHTML.replace(/^(<br>)+$/, ''); }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* Milanote exports underline and highlight as HTML tags, which earlier imports kept as visible text */
+const noTags = s => String(s ?? '').replace(/<\/?(u|mark|b|i|em|strong|s|del|span|font|sup|sub)\b[^<>]*>|<br\s*\/?>/gi, '');
+const showTags = h => String(h || '').replace(/&lt;(\/?)(u|mark|b|i|em|strong|s)&gt;/gi, '<$1$2>');
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 
 /* ---------- storage backends ---------- */
@@ -736,20 +740,20 @@ function build(id, it) {
   if (it.color && COLORS.includes(it.color)) el.dataset.color = it.color;
   const rz = '<div class="rz" aria-hidden="true"></div>';
   switch (it.type) {
-    case 'note': el.innerHTML = ed('div class="rt"', 'text', 'Write something…', false, clean(it.text)) + rz; break;
-    case 'heading': el.innerHTML = ed('div class="hd"', 'title', 'Heading', true, esc(it.title)) + rz; break;
+    case 'note': el.innerHTML = ed('div class="rt"', 'text', 'Write something…', false, clean(showTags(it.text))) + rz; break;
+    case 'heading': el.innerHTML = ed('div class="hd"', 'title', 'Heading', true, esc(noTags(it.title))) + rz; break;
     case 'todo': {
-      const rows = (it.todos || []).map((t, i) => `<li class="${t.done ? 'done' : ''}"><button class="chk" type="button" data-i="${i}" aria-label="Done"></button>${ed('span class="tx"', 'todo:' + i, 'To-do', true, esc(t.t))}</li>`).join('');
-      el.innerHTML = ed('div class="tt"', 'title', 'Title', true, esc(it.title)) + `<ul>${rows}</ul><button class="addrow" type="button">+ Add item</button>` + rz; break;
+      const rows = (it.todos || []).map((t, i) => `<li class="${t.done ? 'done' : ''}"><button class="chk" type="button" data-i="${i}" aria-label="Done"></button>${ed('span class="tx"', 'todo:' + i, 'To-do', true, esc(noTags(t.t)))}</li>`).join('');
+      el.innerHTML = ed('div class="tt"', 'title', 'Title', true, esc(noTags(it.title))) + `<ul>${rows}</ul><button class="addrow" type="button">+ Add item</button>` + rz; break;
     }
     case 'link': {
       const u = safeUrl(it.url), d = domainOf(u);
-      el.innerHTML = `<div class="lk"><div class="dom"><b>${esc((d[0] || '↗').toUpperCase())}</b>${esc(d || 'Link')}</div>${ed('div class="ttl"', 'title', d ? 'Add a title' : 'Title', true, esc(it.title))}${ed('div class="url"', 'url', 'Paste a link…', true, esc(it.url))}${u ? `<a class="open" href="${esc(u)}" target="_blank" rel="noopener">Open link ↗</a>` : ''}</div>` + rz; break;
+      el.innerHTML = `<div class="lk"><div class="dom"><b>${esc((d[0] || '↗').toUpperCase())}</b>${esc(d || 'Link')}</div>${ed('div class="ttl"', 'title', d ? 'Add a title' : 'Title', true, esc(noTags(it.title)))}${ed('div class="url"', 'url', 'Paste a link…', true, esc(it.url))}${u ? `<a class="open" href="${esc(u)}" target="_blank" rel="noopener">Open link ↗</a>` : ''}</div>` + rz; break;
     }
     case 'image': {
       const s = imgSrc(it);
       const media = it.mime && it.mime.startsWith('video/') && s ? `<video src="${esc(s)}" controls preload="metadata"></video>` : s ? `<img src="${esc(s)}" alt="${esc(it.caption || '')}" draggable="false" loading="lazy">` : `<div class="imgmiss">${esc(it.missing ? 'Missing image: ' + it.missing : 'Image unavailable')}</div>`;
-      el.innerHTML = media + ed('div class="cap"', 'caption', 'Add a caption', true, esc(it.caption)) + rz;
+      el.innerHTML = media + ed('div class="cap"', 'caption', 'Add a caption', true, esc(noTags(it.caption))) + rz;
       const im = el.querySelector('img'); if (im) im.onerror = () => { im.replaceWith(Object.assign(document.createElement('div'), { className: 'imgmiss', textContent: 'Image unavailable for you' })); scheduleLines(); };
       if (im) im.onload = scheduleLines; break;
     }
@@ -760,12 +764,12 @@ function build(id, it) {
     }
     case 'board': {
       const b = S.boards.get(it.ref) || {}; const c = /^#[0-9a-f]{6}$/i.test(b.color || '') ? b.color : BOARDC[0];
-      el.innerHTML = `<div class="bx" style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="11" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/></svg></div>` + ed('div class="bt"', 'boardTitle', 'Untitled board', true, esc(b.title || ''));
+      el.innerHTML = `<div class="bx" style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="11" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/></svg></div>` + ed('div class="bt"', 'boardTitle', 'Untitled board', true, esc(noTags(b.title)));
       el.title = 'Double-click to open'; break;
     }
     case 'column': {
       const kids = childrenOf(id);
-      el.innerHTML = `<div class="ch">${ed('div', 'title', 'Untitled column', true, esc(it.title))}<span class="cnt">${kids.length} ${kids.length === 1 ? 'card' : 'cards'}</span></div><div class="col-list" data-col="${id}"></div>` + rz;
+      el.innerHTML = `<div class="ch">${ed('div', 'title', 'Untitled column', true, esc(noTags(it.title)))}<span class="cnt">${kids.length} ${kids.length === 1 ? 'card' : 'cards'}</span></div><div class="col-list" data-col="${id}"></div>` + rz;
       const list = el.querySelector('.col-list');
       if (!kids.length) list.innerHTML = '<div class="col-empty">Drop cards here</div>';
       for (const [cid, c] of kids) {
@@ -784,9 +788,9 @@ function build(id, it) {
     }
     case 'toggle': {
       const open = openSet.has(id); if (open) el.classList.add('open');
-      el.innerHTML = `<div class="tg-head"><button type="button" class="tg-btn" aria-label="Show or hide" aria-expanded="${open}"></button>${ed('div class="tg-title"', 'title', 'Toggle', true, esc(it.title))}</div><div class="tg-body">${ed('div class="rt"', 'text', 'Hidden details…', false, clean(it.text))}</div>` + rz; break;
+      el.innerHTML = `<div class="tg-head"><button type="button" class="tg-btn" aria-label="Show or hide" aria-expanded="${open}"></button>${ed('div class="tg-title"', 'title', 'Toggle', true, esc(it.title))}</div><div class="tg-body">${ed('div class="rt"', 'text', 'Hidden details…', false, clean(showTags(it.text)))}</div>` + rz; break;
     }
-    case 'callout': el.innerHTML = `<div class="co"><button type="button" class="co-ic" aria-label="Change icon">${esc(String(it.emoji || '💡').slice(0, 4))}</button>${ed('div class="rt"', 'text', 'Something to remember…', false, clean(it.text))}</div>` + rz; break;
+    case 'callout': el.innerHTML = `<div class="co"><button type="button" class="co-ic" aria-label="Change icon">${esc(String(it.emoji || '💡').slice(0, 4))}</button>${ed('div class="rt"', 'text', 'Something to remember…', false, clean(showTags(it.text)))}</div>` + rz; break;
     case 'db': el.innerHTML = dbHTML(id, it) + rz; break;
     default: el.innerHTML = `<div class="rt muted">Unsupported card</div>`;
   }
@@ -1338,7 +1342,7 @@ $('#zPct').onclick = () => zoomAt(...vpC(), 1, true);
 $('#zFit').onclick = () => fit(true);
 
 /* ---------- boards & navigation ---------- */
-function boardTitle(id) { if (id === 'home') return (S.boards.get('home') || {}).title || 'Home'; return (S.boards.get(id) || {}).title || 'Untitled board'; }
+function boardTitle(id) { const t = noTags((S.boards.get(id) || {}).title); return t || (id === 'home' ? 'Home' : 'Untitled board'); }
 function renderCrumbs() {
   const path = []; let cur = S.board, guard = 0;
   while (cur && guard++ < 30) { path.unshift(cur); if (cur === 'home') break; cur = (S.boards.get(cur) || {}).parent || 'home'; }
@@ -1447,6 +1451,7 @@ function paintPeerSel() {
 /* ---------- markdown helpers ---------- */
 function mdInline(s) {
   let h = esc(s);
+  h = showTags(h);
   h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
   h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, t, u) => `<a href="${u}">${t}</a>`);
   h = h.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (m, p, u) => `${p}<a href="${u}">${u}</a>`);
@@ -1758,7 +1763,7 @@ function stable(v) {
 }
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isPhone = () => matchMedia('(max-width: 640px)').matches;
-const plainText = h => { const t = document.createElement('template'); t.innerHTML = clean(String(h || '').replace(/<(br|\/div|\/p|\/li|\/h\d)>/gi, ' $&')); return t.content.textContent.replace(/\s+/g, ' ').trim(); };
+const plainText = h => { const t = document.createElement('template'); t.innerHTML = clean(showTags(h).replace(/<(br|\/div|\/p|\/li|\/h\d)>/gi, ' $&')); return t.content.textContent.replace(/\s+/g, ' ').trim(); };
 
 /* ---------- theme ---------- */
 { const t = lsGet('pinwall-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; }
@@ -2217,7 +2222,7 @@ function findResults(q) {
   const cards = [];
   for (const f of found) for (const [id, it] of f.items) {
     if (cards.length >= 30 || it.type === 'board' || it.type === 'line') continue;
-    const text = searchable(it); if (!text || !match(q, text)) continue;
+    const text = noTags(searchable(it)); if (!text || !match(q, text)) continue;
     const at = Math.max(0, text.toLowerCase().indexOf(q.toLowerCase().split(/\s+/)[0]) - 24);
     const kind = INSERTS.find(i => i.k === it.type);
     cards.push({ icon: kind ? kind.icon : '▢', label: (at ? '…' : '') + text.slice(at, at + 70), sub: boardTitle(f.b), head: 'Cards', run: () => goToCard(f.b, id) });
