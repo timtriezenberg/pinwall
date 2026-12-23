@@ -1,4 +1,4 @@
-# Pinwall
+# Timinote
 
 A Milanote-style visual board your team edits together in real time. Runs on Firebase (free Spark plan) and GitHub Pages.
 

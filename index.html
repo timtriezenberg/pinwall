@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Pinwall</title>
+<title>Timinote</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232b2c31%22/%3E%3Crect x=%228%22 y=%228%22 width=%227%22 height=%2216%22 rx=%222%22 fill=%22%23fff%22/%3E%3Crect x=%2217%22 y=%228%22 width=%227%22 height=%2210%22 rx=%222%22 fill=%22%23fff%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -424,7 +424,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px}
 
 <div id="app">
   <header id="top">
-    <div class="brand"><i></i><span>Pinwall</span></div>
+    <div class="brand"><i></i><span>Timinote</span></div>
     <nav id="crumbs" aria-label="Boards"></nav>
     <div class="tb">
       <div id="peers"></div>
@@ -476,7 +476,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px}
   <datalist id="ppl"></datalist>
   <div id="nameCard" hidden><b>What should your team call you?</b><div class="r"><input id="nameIn" type="text" maxlength="40" placeholder="Your name" autocomplete="name"><button class="btn primary" id="nameSave" type="button">Save</button></div></div>
   <div id="landing" hidden><div class="box">
-    <h1>Pinwall</h1>
+    <h1>Timinote</h1>
     <p>A shared visual board for your team. Anyone with your workspace link can open it and edit together in real time, no accounts needed.</p>
     <p>Got a link from your team? Open that link instead.</p>
     <div><button class="btn primary" id="newWs" type="button">Create a workspace</button></div>
@@ -491,9 +491,9 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px}
       <li>In Milanote, open the board and choose <b>Export → Markdown</b>.</li>
       <li>Then <b>Export → Generate ZIP</b> for the images and files.</li>
       <li>Drop both files below. Repeat per board, or drop several Markdown files at once.</li>
-      <li>Moving from the Claude version of Pinwall? Use its <b>Export → Backup (.json)</b> and drop that file here.</li>
+      <li>Moving from the Claude version of this app? Use its <b>Export → Backup (.json)</b> and drop that file here.</li>
     </ol>
-    <div id="drop" tabindex="0" role="button"><b>Drop .md, .txt, .zip or Pinwall backup (.json) files here</b><br>or click to choose. Loose images work too.</div>
+    <div id="drop" tabindex="0" role="button"><b>Drop .md, .txt, .zip or Timinote backup (.json) files here</b><br>or click to choose. Loose images work too.</div>
     <input type="file" id="impFile" multiple accept=".md,.markdown,.txt,.zip,.json,image/*" hidden>
     <div class="flist" id="flist"></div>
     <details><summary>Or paste Markdown text</summary><textarea id="pasteMd" placeholder="# My board&#10;&#10;A note…&#10;&#10;- [ ] A to-do"></textarea></details>
@@ -1348,7 +1348,7 @@ function renderCrumbs() {
   while (cur && guard++ < 30) { path.unshift(cur); if (cur === 'home') break; cur = (S.boards.get(cur) || {}).parent || 'home'; }
   if (path[0] !== 'home') path.unshift('home');
   $('#crumbs').innerHTML = path.map((b, i) => `${i ? '<span class="sep">/</span>' : ''}<button type="button" data-b="${b}" class="${b === S.board ? 'cur' : ''}">${esc(boardTitle(b))}</button>`).join('');
-  document.title = S.board === 'home' ? 'Pinwall' : boardTitle(S.board) + ' · Pinwall';
+  document.title = S.board === 'home' ? 'Timinote' : boardTitle(S.board) + ' · Timinote';
 }
 $('#crumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openBoard(b.dataset.b); });
 function parseHash() { const m = /^#([A-Za-z0-9]{20,64})(?:\/b-([A-Za-z0-9_-]+))?$/.exec(location.hash); return m ? { w: m[1], b: m[2] || 'home' } : null; }
@@ -1586,7 +1586,7 @@ async function takeFiles(files) {
         }
       } else if (/\.json$/i.test(f.name)) {
         const d = JSON.parse(await f.text());
-        if (d && d.app === 'pinwall' && d.boards && d.root) imp.backup = d; else toast(`${f.name} isn't a Pinwall backup.`, 4500);
+        if (d && d.app === 'pinwall' && d.boards && d.root) imp.backup = d; else toast(`${f.name} isn't a Timinote backup.`, 4500);
       } else if (/\.(md|markdown|txt)$/i.test(f.name)) imp.md.push({ name: f.name, text: await f.text() });
       else if (isImg(f.name) || (f.type || '').startsWith('image/')) imp.images.set(base(f.name), { name: f.name, blob: f });
       else if (/\.(pdf|mp4|webm)$/i.test(f.name)) imp.other.push({ name: f.name, blob: f });
