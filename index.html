@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Timinote">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Timinote</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232b2c31%22/%3E%3Crect x=%228%22 y=%228%22 width=%227%22 height=%2216%22 rx=%222%22 fill=%22%23fff%22/%3E%3Crect x=%2217%22 y=%228%22 width=%227%22 height=%2210%22 rx=%222%22 fill=%22%23fff%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -418,6 +422,27 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px}
   .opt{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card.dragging{transform:translate3d(var(--dx,0px),var(--dy,0px),0)}}
+
+/* ---------- iPhone only: cards in one scrolling column ---------- */
+html.iphone, html.iphone body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+.iphone #vp{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+.iphone #world{position:static;transform:none!important}
+.iphone #items{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:12px;box-sizing:border-box;width:100%;
+  padding:calc(env(safe-area-inset-top) + 84px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 110px) calc(env(safe-area-inset-left) + 12px)}
+.iphone #items > .card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;box-sizing:border-box;flex:0 0 100%;touch-action:pan-y;-webkit-touch-callout:none}
+.iphone #items > .card.t-board{flex:0 0 calc((100% - 24px)/3);width:calc((100% - 24px)/3)!important}
+.iphone #items > .card.leave{display:none}
+.iphone .card *{touch-action:pan-x pan-y}
+.iphone .card img,.iphone .card video{max-width:100%;height:auto}
+.iphone .rt,.iphone .bt,.iphone .card a{overflow-wrap:anywhere}
+.iphone #lines,.iphone #cursors,.iphone #zoom,.iphone #marquee,.iphone #hint,.iphone .rz,.iphone [data-tool="line"]{display:none!important}
+.iphone #top{top:calc(env(safe-area-inset-top) + 8px)}
+.iphone #tools{bottom:calc(env(safe-area-inset-bottom) + 8px)}
+.iphone input,.iphone select,.iphone textarea,.iphone [contenteditable="true"],.iphone [contenteditable="plaintext-only"]{font-size:16px!important}
+.iphone #selbar{flex-wrap:wrap;justify-content:center;width:calc(100% - 16px);box-sizing:border-box;height:auto;border-radius:22px;top:calc(env(safe-area-inset-top) + 76px)}
+#pasteLink{display:none}
+.iphone #pasteLink{display:flex;gap:8px;margin-top:12px}
+#pasteLink input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit}
 </style>
 </head>
 <body>
@@ -480,6 +505,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px}
     <p>A shared visual board for your team. Anyone with your workspace link can open it and edit together in real time, no accounts needed.</p>
     <p>Got a link from your team? Open that link instead.</p>
     <div><button class="btn primary" id="newWs" type="button">Create a workspace</button></div>
+    <form id="pasteLink"><input type="url" placeholder="Paste your team link" aria-label="Team link"><button class="btn" type="submit">Open</button></form>
   </div></div>
 </div>
 
@@ -798,7 +824,11 @@ function build(id, it) {
   return el;
 }
 function childrenOf(colId) { return [...S.items].filter(([, c]) => c.col === colId).sort((a, b) => (a[1].order || 0) - (b[1].order || 0)); }
+/* iPhone only: read the board top to bottom, then left to right */
+const IPHONE = /iPhone|iPod/.test(navigator.userAgent);
+if (IPHONE) document.documentElement.classList.add('iphone');
 function place(el, it) {
+  if (IPHONE) el.style.order = Math.round((it.y || 0) / 80) * 100000 + Math.round(it.x || 0);
   el.style.left = (it.x || 0) + 'px'; el.style.top = (it.y || 0) + 'px'; el.style.zIndex = it.z || 1;
   if (it.type !== 'board') el.style.width = (it.w || (it.type === 'db' ? 660 : 260)) + 'px';
 }
@@ -986,6 +1016,7 @@ function colOrSelf(id) { const it = S.items.get(id); return it && it.col ? S.els
 /* ---------- pointer: canvas ---------- */
 let spaceDown = false; const touches = new Map(); let pinch = null; let lastTap = { id: null, t: 0 };
 vp.addEventListener('pointerdown', e => {
+  if (IPHONE) return; /* the phone scrolls natively; taps are handled on click */
   if (e.pointerType === 'touch') { touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (touches.size === 2) { startPinch(); return; } }
   if (e.target.closest('#selbar,#zoom,#empty .box,#banner,#hint,#lblEdit')) return;
   const edt = e.target.closest('[contenteditable="true"],[contenteditable="plaintext-only"]'); if (edt) return;
@@ -1196,6 +1227,7 @@ function addAt(kind, w) {
   if (!S.canWrite) return;
   const z = maxZ() + 1; let id, focusSel = '[data-f]';
   const pos = { x: Math.round(w.x), y: Math.round(w.y), z };
+  if (IPHONE) { const ys = [...S.items.values()].filter(i => !i.col && i.type !== 'line').map(i => i.y || 0); pos.x = 40; pos.y = ys.length ? Math.round(Math.max(...ys)) + 320 : 40; setTimeout(() => S.els.get(id)?.scrollIntoView({ block: 'center' }), 50); }
   if (kind === 'note') id = create({ type: 'note', ...pos, w: 260, text: '' });
   else if (kind === 'heading') id = create({ type: 'heading', ...pos, w: 360, title: '' });
   else if (kind === 'todo') { id = create({ type: 'todo', ...pos, w: 260, title: '', todos: [{ t: '', done: false }] }); focusSel = '[data-f="todo:0"]'; }
@@ -1367,7 +1399,7 @@ function go(bid) {
   const saved = lsGet('pinwall-view2-' + bid), older = lsGet('pinwall-view-' + bid), hadView = !!(saved || older);
   /* views saved by the previous version were measured from below the old header */
   S.view = saved || (older ? { x: older.x + (isPhone() ? 0 : 64), y: older.y + 48, z: older.z } : { x: 110, y: 100, z: 1 });
-  S.ready = false; world.classList.add('loading'); setTimeout(() => world.classList.remove('loading'), 1500);
+  vp.scrollTop = 0; S.ready = false; world.classList.add('loading'); setTimeout(() => world.classList.remove('loading'), 1500);
   applyView(); renderCrumbs();
   clearTimeout(loadT); loadT = setTimeout(() => { if (!S.loaded) { setSync('warn', 'Can\'t reach the board yet'); toast('Can\'t reach this board yet. It will load when the connection returns.', 5000); } }, 10000);
   let first = true;
@@ -1800,6 +1832,7 @@ function fling(vx, vy) {
 }
 function centerOn(id) {
   const el = S.els.get(id); if (!el) return;
+  if (IPHONE) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 3000); return; }
   const r = worldRect(el), v = vp.getBoundingClientRect(), z = Math.min(1, Math.max(S.view.z, .7));
   glideTo({ z, x: v.width / 2 - (r.x + r.w / 2) * z, y: v.height / 2 - (r.y + Math.min(r.h, v.height / z * .6) / 2) * z });
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 3000);
@@ -2272,6 +2305,23 @@ itemsL.addEventListener('focusout', e => {
   const card = t.closest('.card'); if (t.type === 'date' && card?.dataset.dirty && !card.contains(e.relatedTarget)) { const top = card.closest('.t-column') || card, ids = [top.dataset.id, card.dataset.id]; setTimeout(() => afterPointer(() => renderMany(ids))); }
 });
 if (/Mac|iPhone|iPad/.test(navigator.platform)) $('#findKey').textContent = '\u2318K';
+
+/* ---------- iPhone ---------- */
+$('#pasteLink').addEventListener('submit', e => {
+  e.preventDefault(); const h = e.target.querySelector('input').value.trim().split('#')[1];
+  if (h && /^[A-Za-z0-9]{20,64}(\/b-[A-Za-z0-9_-]+)?$/.test(h)) { location.hash = h; location.reload(); } else toast('That doesn’t look like a team link.', 3500);
+});
+if (IPHONE) vp.addEventListener('click', e => {
+  if (e.target.closest('#selbar,#empty .box,#banner,[data-db],.tg-btn,.co-ic,.chk,.addrow,a,video,input,select,textarea,button,[contenteditable="true"],[contenteditable="plaintext-only"]')) return;
+  const kc = e.target.closest('.kb-card'); if (kc) return openRow(kc.closest('.card').dataset.id, kc.dataset.r);
+  const card = e.target.closest('.card');
+  if (S.editing) S.editing.blur();
+  if (!card) { closeSheet(); S.sel.clear(); return paintSel(); }
+  const id = card.dataset.id, it = S.items.get(id); if (!it) return;
+  if (it.type === 'board') return openBoard(it.ref);
+  S.sel = new Set([id]); paintSel();
+  const f = e.target.closest('[data-f]'); if (f && card.contains(f)) enterEdit(f, e.clientX, e.clientY);
+});
 
 /* ---------- boot ---------- */
 const FIREBASE = {
