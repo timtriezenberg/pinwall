@@ -2345,9 +2345,11 @@ function saveName() { const n = $('#nameIn').value.trim(); if (!n) return; S.me.
 addEventListener('offline', () => setSync('warn', 'Offline — changes will sync when you reconnect'));
 addEventListener('online', () => setSync('on', 'Live'));
 async function boot() {
-  const p = parseHash();
+  let p = parseHash();
+  /* opened from the iPhone home screen with no link: go back to the last workspace */
+  if (!p && navigator.standalone) { const last = lsGet('timinote-last-ws'); if (last && /^[A-Za-z0-9]{20,64}$/.test(last)) { history.replaceState(null, '', '#' + last); p = parseHash(); } }
   if (!p) { $('#landing').hidden = false; return; }
-  S.W = p.w;
+  S.W = p.w; lsSet('timinote-last-ws', p.w);
   S.me = lsGet('pinwall-me') || { id: uid(), name: '', color: PALETTE[Math.floor(Math.random() * PALETTE.length)] };
   lsSet('pinwall-me', S.me);
   CID = String(S.me.id).replace(/[^A-Za-z0-9]/g, '') || CID;
