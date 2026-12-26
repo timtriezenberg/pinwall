@@ -11,10 +11,22 @@
 <title>Timinote</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232b2c31%22/%3E%3Crect x=%228%22 y=%228%22 width=%227%22 height=%2216%22 rx=%222%22 fill=%22%23fff%22/%3E%3Crect x=%2217%22 y=%228%22 width=%227%22 height=%2210%22 rx=%222%22 fill=%22%23fff%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<meta name="theme-color" content="#f3f4fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111218" media="(prefers-color-scheme: dark)">
+<script>
+(function () {
+  var d = document, h = d.documentElement, phone = /iPhone|iPod/.test(navigator.userAgent);
+  try { var t = JSON.parse(localStorage.getItem('pinwall-theme')); if (t === 'dark' || t === 'light') h.dataset.theme = t; } catch (e) {}
+  if (phone) {
+    h.classList.add('iphone');
+    d.querySelector('meta[name=viewport]').content = 'width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover';
+    if (h.dataset.theme) d.querySelectorAll('meta[name=theme-color]').forEach(function (m) { m.content = h.dataset.theme === 'dark' ? '#111218' : '#f3f4fa'; });
+  } else {
+    d.querySelectorAll('meta[name=theme-color]').forEach(function (m) { m.remove(); });
+    var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'; d.head.appendChild(l);
+  }
+})();
+</script>
 <style>
 /* Liquid Glass: floating translucent chrome over a soft colour wash. Cards are light frosted panes with no per-card blur, so panning stays fast. */
 :root{
@@ -423,26 +435,149 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card.dragging{transform:translate3d(var(--dx,0px),var(--dy,0px),0)}}
 
-/* ---------- iPhone only: cards in one scrolling column ---------- */
-html.iphone, html.iphone body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
-.iphone #vp{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
-.iphone #world{position:static;transform:none!important}
-.iphone #items{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:12px;box-sizing:border-box;width:100%;
-  padding:calc(env(safe-area-inset-top) + 84px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 110px) calc(env(safe-area-inset-left) + 12px)}
-.iphone #items > .card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;box-sizing:border-box;flex:0 0 100%;touch-action:pan-y;-webkit-touch-callout:none}
-.iphone #items > .card.t-board{flex:0 0 calc((100% - 24px)/3);width:calc((100% - 24px)/3)!important}
+/* ---------- iPhone only: laid out like an app ----------
+   Top bar, cards, bottom bar are stacked, so nothing ever sits on top of the cards. */
+#mtop,#mstrip,#mbar,#mback,#msheet{display:none}
+html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
+.iphone{--bg:#f3f4fa;--bar:52px;--safeb:env(safe-area-inset-bottom,0px)}
+.iphone[data-theme="dark"]{--bg:#111218}
+@media (prefers-color-scheme:dark){.iphone:not([data-theme="light"]){--bg:#111218}}
+.iphone body{font-size:16px;background:var(--bg)}
+.iphone #app{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100%);display:flex;flex-direction:column;background:var(--bg)}
+.iphone.kb{--safeb:0px}
+.iphone #top,.iphone #tools,.iphone #toast,.iphone #banner,.iphone #nameCard,.iphone #zoom,.iphone #hint,.iphone #exportMenu,.iphone #lines,.iphone #cursors,.iphone #marquee,.iphone .rz{display:none!important}
+.iphone *{-webkit-tap-highlight-color:transparent}
+
+/* top bar */
+.iphone #mtop{display:grid;grid-template-columns:88px 1fr 88px;align-items:center;flex:none;padding:env(safe-area-inset-top,0px) 6px 0;min-height:calc(48px + env(safe-area-inset-top,0px));border-bottom:.5px solid transparent;transition:border-color .2s}
+.iphone.scrolled #mtop{border-color:var(--edge)}
+.iphone #mtop button,.iphone #mtop .r button{border:0;background:none;color:var(--accent);height:44px;min-width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;transition:opacity .15s}
+.iphone #mtop button:active,.iphone #mbar button:active,.iphone #selbar button:active{opacity:.35}
+.iphone #mtop svg,.iphone #mbar svg,.iphone #selbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.iphone #mtop .r{display:flex;justify-content:flex-end}
+.iphone #mup{justify-content:flex-start!important;max-width:88px}
+.iphone #mup span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;margin-left:-3px}
+.iphone #mtitle{min-width:0;text-align:center;line-height:1.2}
+.iphone #mtitle b{display:block;font-size:17px;font-weight:600;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iphone #mtitle small{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iphone #mtitle small:empty{display:none}
+.iphone #mtitle input{width:100%;text-align:center;font:600 17px var(--f);background:var(--card-2);border:0;border-radius:10px;padding:6px 8px;color:var(--ink);outline:none}
+.iphone #mstrip:not([hidden]){display:block;flex:none;padding:8px 16px;font-size:14px;line-height:1.35;text-align:center;color:var(--ink);background:var(--card-2)}
+
+/* cards */
+.iphone #vp{position:relative;inset:auto;flex:1;min-height:0;background:none!important;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none}
+.iphone #vp::-webkit-scrollbar{display:none}
+.iphone #world{position:static;transform:none!important;min-height:calc(100% + 1px)}
+.iphone #items{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:12px;width:100%;padding:8px 16px 28px;transition:opacity .2s ease-out,transform .32s cubic-bezier(.2,.8,.2,1)}
+.iphone #world.loading #items{transform:translate3d(36px,0,0)}
+.iphone #world.back.loading #items{transform:translate3d(-36px,0,0)}
+.iphone .card{transition:box-shadow .18s;-webkit-touch-callout:none}
+.iphone .card,.iphone .card:hover{box-shadow:0 0 0 .5px var(--edge),0 1px 3px rgba(35,45,90,.06)}
+.iphone #items > .card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;flex:0 0 100%;border-radius:16px;touch-action:pan-y}
+.iphone .card.sel{box-shadow:0 0 0 1.5px var(--accent)}
+.iphone #items > .card.t-board{flex:0 0 calc((100% - 24px)/3);width:calc((100% - 24px)/3)!important;gap:7px;padding:6px 0}
 .iphone #items > .card.leave{display:none}
+.iphone .card.enter{animation:mfade .22s ease-out both}
+@keyframes mfade{from{opacity:0}}
 .iphone .card *{touch-action:pan-x pan-y}
-.iphone .card img,.iphone .card video{max-width:100%;height:auto}
+.iphone .rt,.iphone .tx,.iphone .tg-title,.iphone .t-column .ch,.iphone .t-todo .tt,.iphone .t-link .ttl{font-size:17px;line-height:1.42}
+.iphone .rt h1{font-size:25px}.iphone .rt h2{font-size:21px}.iphone .rt h3{font-size:18px}
 .iphone .rt,.iphone .bt,.iphone .card a{overflow-wrap:anywhere}
-.iphone #lines,.iphone #cursors,.iphone #zoom,.iphone #marquee,.iphone #hint,.iphone .rz,.iphone [data-tool="line"]{display:none!important}
-.iphone #top{top:calc(env(safe-area-inset-top) + 8px)}
-.iphone #tools{bottom:calc(env(safe-area-inset-bottom) + 8px)}
-.iphone input,.iphone select,.iphone textarea,.iphone [contenteditable="true"],.iphone [contenteditable="plaintext-only"]{font-size:16px!important}
-.iphone #selbar{flex-wrap:wrap;justify-content:center;width:calc(100% - 16px);box-sizing:border-box;height:auto;border-radius:22px;top:calc(env(safe-area-inset-top) + 76px)}
+.iphone .t-image .cap{font-size:15px}
+.iphone .t-heading .hd{font-size:26px;padding:8px 2px 0}
+.iphone .t-todo ul{padding:4px 10px 4px}
+.iphone .t-todo li{padding:8px 6px;gap:12px}
+.iphone .chk{width:24px;height:24px;margin-top:0;position:relative}
+.iphone .chk::before{content:"";position:absolute;inset:-10px}
+.iphone li.done .chk::after{width:11px;height:6px}
+.iphone .addrow{opacity:.8;font-size:16px;color:var(--accent);padding:6px 16px 14px 52px}
+.iphone .t-link .dom,.iphone .t-link .url,.iphone .t-link a.open,.iphone .t-file a{font-size:14px}
+.iphone .t-link a.open,.iphone .t-file a{padding:6px 0}
+.iphone .t-board .bx,.iphone .t-board:hover .bx{transform:none;transition:transform .18s ease-out;box-shadow:0 4px 12px rgba(35,45,90,.16),inset 0 1px 0 rgba(255,255,255,.4)}
+.iphone .t-board:active .bx{transform:scale(.93)}
+.iphone .t-board.sel .bx{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.iphone .col-list .card{border-radius:12px}
+.iphone .tg-btn{width:30px;height:28px}
+.iphone .db-tabs button{font-size:14px;padding:6px 14px}
+.iphone .db-body input,.iphone .db-body select{font-size:16px}
+.iphone .db-body select.st{font-size:14px}
+.iphone .db-add{font-size:16px;color:var(--accent);padding:10px 8px}
+.iphone .row-open{opacity:.7;padding:8px}
+.iphone .kb-card{touch-action:pan-x pan-y}
+.iphone .kb-n{font-size:15px}
+
+/* first screen of an empty board */
+.iphone #empty .box{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center;padding:0 24px;pointer-events:none}
+.iphone #empty .row{display:none}
+.iphone #empty p{font-size:15px}
+
+/* bottom bar: add buttons, or the tools for the card you're on */
+.iphone #mbar,.iphone #selbar:not([hidden]){display:flex;flex:none;align-items:center;height:calc(var(--bar) + var(--safeb));padding:0 6px var(--safeb);border-top:.5px solid var(--edge);background:none}
+.iphone #mbar button{flex:1;height:100%;border:0;background:none;color:var(--muted);font-size:10.5px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;transition:opacity .15s}
+.iphone #mbar button:disabled{opacity:.3}
+.iphone #app:has(#selbar:not([hidden])) #mbar,.iphone.kb #mbar{display:none}
+.iphone #selbar{position:static;transform:none;width:100%;max-width:none;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none;overflow:hidden;gap:0;z-index:auto}
+.iphone #selbar .sc{flex:1;min-width:0;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;padding:6px 4px;height:100%}
+.iphone #selbar .sc::-webkit-scrollbar{display:none}
+.iphone #selbar button{border-radius:10px;font-size:16px;min-height:40px;padding:0 10px;flex:none;color:var(--ink);transition:opacity .15s}
+.iphone #selbar .fmt{min-width:38px;font-size:18px}
+.iphone #selbar .dot{width:28px;height:28px;min-height:28px;border-radius:50%;padding:0;margin:0 5px}
+.iphone #selbar .div{height:24px;margin:0 6px}
+.iphone #selbar .ic{width:44px;padding:0;display:grid;place-items:center}
+.iphone #selbar .danger{color:var(--danger)}
+.iphone #selbar [data-act="done"]{color:var(--accent);font-weight:600}
+
+/* sheets that slide up from the bottom, only when asked for */
+.iphone #mback:not([hidden]){display:block;position:absolute;inset:0;background:rgba(10,12,30,.28);z-index:60;opacity:0;transition:opacity .26s}
+.iphone #msheet:not([hidden]){display:block;position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:22px 22px 0 0;padding:8px 16px calc(16px + var(--safeb));z-index:61;transform:translate3d(0,100%,0);transition:transform .34s cubic-bezier(.2,.85,.25,1)}
+.iphone #mback.up{opacity:1}
+.iphone #msheet.up{transform:none}
+.iphone #msheet::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--muted);opacity:.35;margin:0 auto 12px}
+.iphone #msheet .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;padding:4px 0 8px}
+.iphone #msheet .grid button{border:0;background:none;color:var(--ink);font-size:12.5px;display:grid;justify-items:center;align-content:start;gap:6px;padding:0}
+.iphone #msheet .grid i{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-size:23px;color:var(--accent);background:var(--card);box-shadow:0 0 0 .5px var(--edge)}
+.iphone #msheet .list{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:0 0 0 .5px var(--edge)}
+.iphone #msheet .list button,.iphone #msheet .list label{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;border:0;border-top:.5px solid var(--edge);background:none;color:var(--ink);font-size:17px;text-align:left;padding:0 16px}
+.iphone #msheet .list>:first-child{border-top:0}
+.iphone #msheet .list button:active,.iphone #msheet .grid button:active{opacity:.4}
+.iphone #msheet .list button:disabled{color:var(--muted)}
+.iphone #msheet .list small{color:var(--muted);font-size:15px}
+.iphone #msheet .list input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;text-align:right;outline:none}
+
+/* row details, search and import open as full pages */
+.iphone #sheet,.iphone #cmdk,.iphone #modal{position:absolute;inset:0;width:auto;max-height:none;border-radius:0;background:var(--bg);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(16px + var(--safeb));animation:mpage .3s cubic-bezier(.2,.85,.25,1)}
+@keyframes mpage{from{transform:translate3d(0,28px,0);opacity:0}}
+.iphone #sheet .sh{font-size:15px}
+.iphone #sheet .sh .btn,.iphone #mfindx{border:0;background:none;box-shadow:none;color:var(--accent);font-size:17px;font-weight:600;padding:10px 0 10px 14px}
+.iphone #sheet label{font-size:16px;font-weight:500;grid-template-columns:96px 1fr}
+.iphone #sheet input,.iphone #sheet select,.iphone #sheet textarea{font-size:17px;padding:11px 12px}
+.iphone #sheet .big{font-size:24px}
+.iphone #sheet .danger{box-shadow:none;background:none;font-size:17px}
+.iphone #cmdk{display:block}
+.iphone #cmdk .box{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none;display:grid;grid-template:auto 1fr/1fr auto}
+.iphone #cmdk input{border:0;border-radius:12px;background:var(--card-2);padding:10px 12px;height:44px;min-width:0}
+.iphone #cmdk .mlist{grid-column:1/-1;max-height:none;min-height:0;overflow-y:auto;padding-top:10px}
+.iphone .mi{padding:9px 6px}.iphone .mi.on{background:none}.iphone .mi:active{opacity:.4}
+.iphone .mi b{font-size:16px}.iphone .mi small{font-size:13.5px}
+.iphone #modal{position:fixed;display:block;padding:0}
+.iphone #modal .panel{width:100%;height:100%;max-height:none;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(18px + var(--safeb));align-content:start}
+.iphone .pop{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + var(--safeb));max-width:none;background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+.iphone .emojis{grid-template-columns:repeat(6,1fr)}.iphone .emojis button{height:46px;font-size:26px}
+.iphone .pop input,.iphone #modal input,.iphone #modal textarea{font-size:16px!important}
+
+/* first launch without a link */
+.iphone #landing{background:var(--bg);padding:24px}
+.iphone #landing .box{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;width:100%}
+.iphone #landing h1{font-size:34px}.iphone #landing p{font-size:17px}
 #pasteLink{display:none}
-.iphone #pasteLink{display:flex;gap:8px;margin-top:12px}
-#pasteLink input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit}
+.iphone #pasteLink{display:flex;gap:8px}
+.iphone #landing .btn{font-size:17px;padding:13px 20px}
+#pasteLink input{flex:1;min-width:0;font-size:17px;padding:12px 14px;border-radius:12px;border:0;background:var(--card-2);color:inherit}
+.iphone [data-f]:focus-visible,.iphone #vp :focus-visible{outline:none}
+.iphone .db-body table{min-width:600px}
+.iphone .db-body{overscroll-behavior-x:contain;scrollbar-width:none}
+.iphone[data-theme="dark"] #msheet{background:#1a1b24!important}
+@media (prefers-color-scheme:dark){.iphone:not([data-theme="light"]) #msheet{background:#1a1b24!important}}
 </style>
 </head>
 <body>
@@ -461,6 +596,14 @@ html.iphone, html.iphone body{overscroll-behavior:none;-webkit-text-size-adjust:
       <button class="hbtn" id="btnExport" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4M4 17v3h16v-3"/></svg><span class="lbl">Export</span></button>
     </div>
   </header>
+
+  <!-- iPhone only -->
+  <header id="mtop">
+    <div><button id="mup" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span></span></button></div>
+    <div id="mtitle"><b></b><small></small></div>
+    <div class="r"><button id="mfind" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></button><button id="mmore" type="button" aria-label="Options"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.4"/></svg></button></div>
+  </header>
+  <div id="mstrip" role="status" hidden></div>
 
   <aside id="tools" aria-label="Add to board">
     <button class="tool" data-tool="note" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Note</button>
@@ -491,6 +634,16 @@ html.iphone, html.iphone body{overscroll-behavior:none;-webkit-text-size-adjust:
     <div id="zoom"><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zPct" type="button" title="Reset to 100%">100%</button><button id="zIn" type="button" aria-label="Zoom in">+</button><button id="zFit" type="button" title="Fit everything">Fit</button></div>
     <div id="banner" hidden></div>
   </main>
+  <!-- iPhone only -->
+  <nav id="mbar" aria-label="Add">
+    <button type="button" data-k="note"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Note</button>
+    <button type="button" data-k="todo"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6"/><path d="M12 7h8"/><circle cx="6" cy="17" r="2.6"/><path d="M12 17h8"/></svg>To-do</button>
+    <button type="button" data-k="upload"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>Photo</button>
+    <button type="button" data-k="board"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><rect x="7" y="7" width="4" height="4" rx="1"/><rect x="13" y="7" width="4" height="10" rx="1"/><rect x="7" y="13" width="4" height="4" rx="1"/></svg>Board</button>
+    <button type="button" data-k="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>More</button>
+  </nav>
+  <div id="mback" hidden></div>
+  <div id="msheet" role="dialog" aria-label="Options" hidden></div>
   <div id="exportMenu" hidden>
     <button type="button" data-x="md">Markdown<small>This board as a text document</small></button>
     <button type="button" data-x="json">Backup (.json)<small>This board and everything inside it</small></button>
@@ -536,6 +689,9 @@ html.iphone, html.iphone body{overscroll-behavior:none;-webkit-text-size-adjust:
 </div>
 <input type="file" id="upFile" multiple hidden>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 (() => {
 "use strict";
@@ -563,7 +719,8 @@ let drag = null;
 
 /* ---------- toast ---------- */
 let toastT;
-function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms); }
+function hideToast() { $('#toast').hidden = true; if (IPHONE) phoneNote('', 0); }
+function toast(msg, ms = 2600) { if (IPHONE) return phoneNote(msg, ms); const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms); }
 
 /* ---------- sanitize rich text ---------- */
 const OK = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'DEL', 'H1', 'H2', 'H3', 'P', 'DIV', 'BR', 'UL', 'OL', 'LI', 'A', 'BLOCKQUOTE', 'CODE', 'PRE', 'HR', 'MARK']);
@@ -825,8 +982,7 @@ function build(id, it) {
 }
 function childrenOf(colId) { return [...S.items].filter(([, c]) => c.col === colId).sort((a, b) => (a[1].order || 0) - (b[1].order || 0)); }
 /* iPhone only: read the board top to bottom, then left to right */
-const IPHONE = /iPhone|iPod/.test(navigator.userAgent);
-if (IPHONE) document.documentElement.classList.add('iphone');
+const IPHONE = document.documentElement.classList.contains('iphone');
 function place(el, it) {
   if (IPHONE) el.style.order = Math.round((it.y || 0) / 80) * 100000 + Math.round(it.x || 0);
   el.style.left = (it.x || 0) + 'px'; el.style.top = (it.y || 0) + 'px'; el.style.zIndex = it.z || 1;
@@ -903,7 +1059,7 @@ function paintSel() {
 
 /* ---------- lines ---------- */
 let linesQ = false;
-function scheduleLines() { if (linesQ) return; linesQ = true; requestAnimationFrame(() => { linesQ = false; drawLines(); }); }
+function scheduleLines() { if (IPHONE || linesQ) return; linesQ = true; requestAnimationFrame(() => { linesQ = false; drawLines(); }); }
 function clipToRect(c, o, r) {
   const dx = o.x - c.x, dy = o.y - c.y; if (!dx && !dy) return c;
   const hw = r.w / 2 + 6, hh = r.h / 2 + 6; const s = Math.min(dx ? hw / Math.abs(dx) : Infinity, dy ? hh / Math.abs(dy) : Infinity);
@@ -1227,7 +1383,7 @@ function addAt(kind, w) {
   if (!S.canWrite) return;
   const z = maxZ() + 1; let id, focusSel = '[data-f]';
   const pos = { x: Math.round(w.x), y: Math.round(w.y), z };
-  if (IPHONE) { const ys = [...S.items.values()].filter(i => !i.col && i.type !== 'line').map(i => i.y || 0); pos.x = 40; pos.y = ys.length ? Math.round(Math.max(...ys)) + 320 : 40; setTimeout(() => S.els.get(id)?.scrollIntoView({ block: 'center' }), 50); }
+  if (IPHONE) { Object.assign(pos, phoneSpot()); setTimeout(() => S.els.get(id)?.scrollIntoView({ block: 'center' }), 50); }
   if (kind === 'note') id = create({ type: 'note', ...pos, w: 260, text: '' });
   else if (kind === 'heading') id = create({ type: 'heading', ...pos, w: 360, title: '' });
   else if (kind === 'todo') { id = create({ type: 'todo', ...pos, w: 260, title: '', todos: [{ t: '', done: false }] }); focusSel = '[data-f="todo:0"]'; }
@@ -1251,6 +1407,8 @@ function addAt(kind, w) {
     const v = vp.getBoundingClientRect(); if (v.width < 800) { const left = isPhone() ? 10 : 104, zz = Math.max(.35, Math.min(1, (v.width - left - 10) / 660)); stopCam(); S.view = { z: zz, x: left - pos.x * zz, y: 150 - pos.y * zz }; applyView(); }
   }
   S.sel = new Set([id]); paintSel();
+  /* iOS only opens the keyboard if the focus happens during the tap itself */
+  if (IPHONE) { const f = S.els.get(id)?.querySelector(focusSel); if (f && kind !== 'swatch') enterEdit(f); return id; }
   requestAnimationFrame(() => { const el = S.els.get(id); const f = el && el.querySelector(focusSel); if (f && kind !== 'swatch') enterEdit(f); });
   return id;
 }
@@ -1301,21 +1459,21 @@ async function storeFile(file, name) {
 async function addFiles(files, w) {
   if (!S.canWrite) return; let i = 0; const z = maxZ() + 1;
   for (const f of files) {
-    const at = { x: Math.round(w.x + i * 30), y: Math.round(w.y + i * 30), z: z + i }; i++;
+    const at = { x: Math.round(w.x + i * 30), y: Math.round(w.y + i * (IPHONE ? 320 : 30)), z: z + i }; i++;
     const type = mimeFor(f.name || '', f.type);
     try {
       toast('Uploading ' + (f.name || 'file') + '…', 20000);
       const st = await storeFile(f, f.name);
       if (type.startsWith('image/')) create({ type: 'image', ...at, w: 280, caption: '', ...st });
       else create({ type: 'file', ...at, w: 240, name: f.name || 'File', ...st });
-      $('#toast').hidden = true;
+      hideToast();
     } catch (e) {
       const c = e && e.code;
       toast(c === 'too_large' ? `${f.name} is too big. PDFs can be up to 600 KB.` : c === 'unsupported_type' ? `${f.name}: only images and small PDFs can be added.` : `Couldn't add ${f.name || 'the file'}.`, 4500);
     }
   }
 }
-$('#upFile').addEventListener('change', e => { const c = viewCenter(); addFiles([...e.target.files], { x: c.x - 140, y: c.y - 100 }); e.target.value = ''; });
+$('#upFile').addEventListener('change', async e => { const c = viewCenter(), fs = [...e.target.files]; e.target.value = ''; await addFiles(fs, IPHONE ? phoneSpot() : { x: c.x - 140, y: c.y - 100 }); if (IPHONE) vp.scrollTo({ top: vp.scrollHeight, behavior: 'smooth' }); });
 vp.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); } });
 vp.addEventListener('drop', e => { if (!e.dataTransfer.files.length) return; e.preventDefault(); addFiles([...e.dataTransfer.files], toWorld(e.clientX, e.clientY)); });
 document.addEventListener('paste', e => {
@@ -1345,7 +1503,7 @@ function refreshSelbar() {
   if (one && one.type === 'board') h += `<button data-act="open">Open</button><button data-act="bcolor">Color</button>`;
   if (items.some(i => i.type !== 'line')) h += `<button data-act="front">Bring to front</button><button data-act="dup">Duplicate</button>`;
   h += `<button data-act="del" class="danger">Delete</button>`;
-  bar.innerHTML = h; bar.hidden = false;
+  bar.innerHTML = IPHONE ? phoneSelbar(h, one) : h; bar.hidden = false;
 }
 $('#selbar').addEventListener('pointerdown', e => e.preventDefault());
 $('#selbar').addEventListener('click', e => {
@@ -1354,6 +1512,8 @@ $('#selbar').addEventListener('click', e => {
   if (b.dataset.color !== undefined) { patchMany([...S.sel].map(id => [id, { color: b.dataset.color || undefined }])); return; }
   const id = [...S.sel][0]; const it = S.items.get(id);
   switch (b.dataset.act) {
+    case 'done': if (S.editing) S.editing.blur(); S.sel.clear(); paintSel(); break;
+    case 'rename': enterEdit(S.els.get(id)?.querySelector('[data-f]') || colOrSelf(id)?.querySelector(`[data-id="${id}"] [data-f]`)); break;
     case 'del': removeItems([...S.sel]); break;
     case 'dup': duplicate(); break;
     case 'front': bringFront(); break;
@@ -1380,6 +1540,7 @@ function renderCrumbs() {
   while (cur && guard++ < 30) { path.unshift(cur); if (cur === 'home') break; cur = (S.boards.get(cur) || {}).parent || 'home'; }
   if (path[0] !== 'home') path.unshift('home');
   $('#crumbs').innerHTML = path.map((b, i) => `${i ? '<span class="sep">/</span>' : ''}<button type="button" data-b="${b}" class="${b === S.board ? 'cur' : ''}">${esc(boardTitle(b))}</button>`).join('');
+  if (IPHONE) phoneTitle(path);
   document.title = S.board === 'home' ? 'Timinote' : boardTitle(S.board) + ' · Timinote';
 }
 $('#crumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openBoard(b.dataset.b); });
@@ -1394,12 +1555,13 @@ function go(bid) {
   closeSheet(); closePop(); stopCam();
   if (S.loaded) boardCache.set(S.board, { items: [...S.items], t: Date.now() });
   if (S.unsubItems) { S.unsubItems(); S.unsubItems = null; }
+  if (IPHONE) phoneLeave(bid);
   S.board = bid; S.items = new Map(); S.els = new Map(); S.sel = new Set(); S.loaded = false; drag = null; setTool(null);
   itemsL.innerHTML = ''; lineG.innerHTML = ''; $('#empty').hidden = true; refreshSelbar();
   const saved = lsGet('pinwall-view2-' + bid), older = lsGet('pinwall-view-' + bid), hadView = !!(saved || older);
   /* views saved by the previous version were measured from below the old header */
   S.view = saved || (older ? { x: older.x + (isPhone() ? 0 : 64), y: older.y + 48, z: older.z } : { x: 110, y: 100, z: 1 });
-  vp.scrollTop = 0; S.ready = false; world.classList.add('loading'); setTimeout(() => world.classList.remove('loading'), 1500);
+  vp.scrollTop = 0; S.ready = false; world.classList.add('loading'); if (IPHONE) void itemsL.offsetWidth; setTimeout(() => world.classList.remove('loading'), 1500);
   applyView(); renderCrumbs();
   clearTimeout(loadT); loadT = setTimeout(() => { if (!S.loaded) { setSync('warn', 'Can\'t reach the board yet'); toast('Can\'t reach this board yet. It will load when the connection returns.', 5000); } }, 10000);
   let first = true;
@@ -1416,12 +1578,12 @@ function go(bid) {
     else if (S.items.size) S.loaded = true;
     renderMany(touch); refreshSheet();
     if (S.loaded) { S.ready = true; world.classList.remove('loading'); }
-    if (first && S.loaded) { first = false; if (!hadView && S.items.size && !S.flash) requestAnimationFrame(() => fit()); }
+    if (first && S.loaded) { first = false; if (IPHONE) vp.scrollTop = phoneScroll.get(bid) || 0; else if (!hadView && S.items.size && !S.flash) requestAnimationFrame(() => fit()); }
     if (S.flash && S.els.has(S.flash)) { const f = S.flash; S.flash = null; setTimeout(() => centerOn(f), 60); }
   }, err => { clearTimeout(loadT); S.loaded = true; world.classList.remove('loading'); updateEmpty(); if (err.code === 'revoked') setReadOnly(true); else setSync('warn', 'Disconnected — reload to reconnect'); });
   sendPresence();
 }
-function setSync(cls, title) { const s = $('#sync'); s.className = cls; s.title = title; }
+function setSync(cls, title) { const s = $('#sync'); s.className = cls; s.title = title; if (IPHONE) phoneSub(); }
 function setReadOnly(ro) {
   S.canWrite = !ro; document.querySelectorAll('.tool').forEach(b => b.disabled = ro);
   const bn = $('#banner'); bn.hidden = !ro && B.live; bn.textContent = ro ? 'View only — ask the owner for edit access' : 'Preview mode: changes are saved in this browser only';
@@ -1471,6 +1633,7 @@ function renderAvatars() {
   fillPeople();
   const others = S.peers.filter(p => !p.isMe).length;
   if (B && B.live && S.loaded) $('#sync').title = others ? `Live — ${others + 1} people here` : 'Live';
+  if (IPHONE) phoneSub();
 }
 function paintPeerSel() {
   for (const el of S.els.values()) el.classList.remove('peer');
@@ -1543,10 +1706,12 @@ $('#exportMenu').addEventListener('click', async e => {
   const name = boardTitle(S.board).replace(/[^\w\- ]+/g, '').trim() || 'board';
   try {
     if (b.dataset.x === 'md') saveFile(name + '.md', boardToMd(S.board, [...S.items]), 'text/markdown');
-    else { toast('Collecting boards…', 10000); const data = await collectTree(S.board); $('#toast').hidden = true; saveFile(name + '.json', JSON.stringify(data), 'application/json'); }
+    else { toast('Collecting boards…', 10000); const data = await collectTree(S.board); hideToast(); saveFile(name + '.json', JSON.stringify(data), 'application/json'); }
   } catch (err) { if (err && err.code !== 'declined') toast('Export failed. Try again.'); }
 });
-function saveFile(name, data, type) { const u = URL.createObjectURL(new Blob([data], { type })); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); }
+function saveFile(name, data, type) {
+  if (IPHONE) { try { const f = new File([data], name, { type }); if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(() => {}); return; } } catch {} }
+  const u = URL.createObjectURL(new Blob([data], { type })); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); }
 function boardToMd(bid, entries) {
   const items = new Map(entries); const out = [`# ${boardTitle(bid)}`, ''];
   const top = entries.filter(([, i]) => !i.col && i.type !== 'line').sort((a, b) => (a[1].y - b[1].y) || (a[1].x - b[1].x));
@@ -1803,6 +1968,7 @@ function toggleTheme() {
   const root = document.documentElement;
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme = dark ? 'light' : 'dark'; lsSet('pinwall-theme', root.dataset.theme);
+  if (IPHONE) document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = dark ? '#f3f4fa' : '#111218'; });
 }
 
 /* ---------- smooth camera ---------- */
@@ -1839,6 +2005,7 @@ function centerOn(id) {
 }
 let lineAnimUntil = 0, lineAnimOn = false;
 function animateLines(ms = 320) {
+  if (IPHONE) return;
   lineAnimUntil = performance.now() + ms; if (lineAnimOn) return; lineAnimOn = true;
   const step = () => { drawLines(); if (performance.now() < lineAnimUntil) requestAnimationFrame(step); else lineAnimOn = false; };
   requestAnimationFrame(step);
@@ -1949,6 +2116,7 @@ function typingShortcut(editor) {
 let slash = null;
 function closeSlash() { if (slash) { slash = null; closePop(); } }
 function openSlash(editor) {
+  if (IPHONE) return;
   const sel = getSelection(); const node = sel.anchorNode, at = sel.anchorOffset - 1;
   if (!node || node.nodeType !== 3 || at < 0 || node.textContent[at] !== '/') return;
   if (at > 0 && !/\s/.test(node.textContent[at - 1])) return;
@@ -2205,7 +2373,7 @@ $('#sheet').addEventListener('change', e => { const inp = e.target.closest('[dat
 $('#sheet').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape' || (e.key === 'Enter' && e.target.matches('input'))) { e.preventDefault(); closeSheet(); } });
 $('#sheet').addEventListener('click', e => {
   const b = e.target.closest('[data-sh]'); if (!b) return;
-  if (b.dataset.sh === 'del' && sheetRef) { const { id, rid } = sheetRef; closeSheet(); dbSet(id, { ['rows.' + rid]: null }); toast('Row deleted. Ctrl/⌘+Z brings it back.'); }
+  if (b.dataset.sh === 'del' && sheetRef) { const { id, rid } = sheetRef; closeSheet(); dbSet(id, { ['rows.' + rid]: null }); toast(IPHONE ? 'Row deleted' : 'Row deleted. Ctrl/⌘+Z brings it back.'); }
   else closeSheet();
 });
 
@@ -2311,17 +2479,132 @@ $('#pasteLink').addEventListener('submit', e => {
   e.preventDefault(); const h = e.target.querySelector('input').value.trim().split('#')[1];
   if (h && /^[A-Za-z0-9]{20,64}(\/b-[A-Za-z0-9_-]+)?$/.test(h)) { location.hash = h; location.reload(); } else toast('That doesn’t look like a team link.', 3500);
 });
-if (IPHONE) vp.addEventListener('click', e => {
-  if (e.target.closest('#selbar,#empty .box,#banner,[data-db],.tg-btn,.co-ic,.chk,.addrow,a,video,input,select,textarea,button,[contenteditable="true"],[contenteditable="plaintext-only"]')) return;
-  const kc = e.target.closest('.kb-card'); if (kc) return openRow(kc.closest('.card').dataset.id, kc.dataset.r);
-  const card = e.target.closest('.card');
-  if (S.editing) S.editing.blur();
-  if (!card) { closeSheet(); S.sel.clear(); return paintSel(); }
-  const id = card.dataset.id, it = S.items.get(id); if (!it) return;
-  if (it.type === 'board') return openBoard(it.ref);
-  S.sel = new Set([id]); paintSel();
-  const f = e.target.closest('[data-f]'); if (f && card.contains(f)) enterEdit(f, e.clientX, e.clientY);
-});
+let phoneBase = '', noteT = 0; var phoneScroll = new Map();
+function phoneSpot() { const ys = [...S.items.values()].filter(i => !i.col && i.type !== 'line').map(i => i.y || 0); return { x: 40, y: ys.length ? Math.round(Math.max(...ys)) + 320 : 40 }; }
+/* messages go in the top bar; long ones get their own line, which pushes the cards down instead of covering them */
+function phoneSub() {
+  const n = S.peers.filter(p => !p.isMe), warn = $('#sync').className === 'warn';
+  $('#mtitle small').textContent = phoneBase || (warn ? 'Offline' : n.length === 1 ? (n[0].name || 'Someone') + ' is here' : n.length ? n.length + 1 + ' people here' : '');
+}
+function phoneNote(msg, ms) {
+  clearTimeout(noteT); const strip = $('#mstrip'); strip.hidden = true;
+  if (!msg) return phoneSub();
+  if (msg.length <= 28) $('#mtitle small').textContent = msg; else { strip.textContent = msg; strip.hidden = false; phoneSub(); }
+  noteT = setTimeout(() => phoneNote('', 0), ms);
+}
+function phoneTitle(path) {
+  if (!$('#mtitle input')) $('#mtitle b').textContent = S.board === 'home' ? 'Timinote' : boardTitle(S.board);
+  const up = path[path.length - 2], b = $('#mup'); b.hidden = !up; if (up) { b.dataset.b = up; b.querySelector('span').textContent = boardTitle(up); }
+}
+function boardDepth(b) { let n = 0; while (b && b !== 'home' && n < 30) { n++; b = (S.boards.get(b) || {}).parent || 'home'; } return n; }
+function phoneLeave(next) {
+  if (S.loaded) phoneScroll.set(S.board, vp.scrollTop);
+  const back = boardDepth(next) < boardDepth(S.board); if (!back) phoneScroll.delete(next);
+  world.classList.toggle('back', back); closeMSheet(); $('#mtitle input')?.blur();
+}
+const MI = { trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>', dup: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>' };
+function phoneSelbar(h, one) {
+  const t = document.createElement('div'); t.innerHTML = h;
+  t.querySelectorAll('[data-act="front"],[data-act="dup"],[data-act="del"]').forEach(b => b.remove());
+  if (one && one.type === 'board') t.insertAdjacentHTML('beforeend', '<button data-act="rename">Rename</button>');
+  if (t.lastElementChild?.className === 'div') t.lastElementChild.remove();
+  return `<div class="sc">${t.innerHTML}</div>${S.editing ? '' : `<button class="ic" data-act="dup" aria-label="Duplicate">${MI.dup}</button>`}<button class="ic danger" data-act="del" aria-label="Delete">${MI.trash}</button><button data-act="done">Done</button>`;
+}
+function openMSheet(html, onTap) {
+  const sh = $('#msheet'), bk = $('#mback'); if (S.editing) S.editing.blur(); S.sel.clear(); paintSel();
+  sh.innerHTML = html; sh.hidden = bk.hidden = false; sh.scrollTop = 0; void sh.offsetWidth; sh.classList.add('up'); bk.classList.add('up');
+  sh.onclick = e => { const b = e.target.closest('button[data-k]'); if (b && !b.disabled) onTap(b.dataset.k); };
+}
+function closeMSheet() {
+  const sh = $('#msheet'), bk = $('#mback'); if (!sh.classList.contains('up')) return;
+  if (sh.contains(document.activeElement)) document.activeElement.blur();
+  sh.style.transform = sh.style.transition = ''; sh.classList.remove('up'); bk.classList.remove('up'); setTimeout(() => { if (!sh.classList.contains('up')) sh.hidden = bk.hidden = true; }, 340);
+}
+function phoneAdd(k) { if (k === 'upload') $('#upFile').click(); else addAt(k, { x: 0, y: 0 }); }
+function phoneMenu() {
+  const w = S.canWrite, dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
+  openMSheet(`<div class="list"><button data-k="undo"${w && S.undo.length ? '' : ' disabled'}>Undo</button>${S.board !== 'home' && w ? '<button data-k="rename">Rename this board</button>' : ''}<button data-k="share">Share team link</button></div>
+    <div class="list"><button data-k="theme">Appearance<small>${dark ? 'Dark' : 'Light'}</small></button><label>Your name<input id="mname" maxlength="40" placeholder="Shown to your team" autocomplete="name" value="${esc(S.me.name || '')}"></label></div>
+    <div class="list">${w ? '<button data-k="import">Import from Milanote</button>' : ''}<button data-k="md">Export this board as text</button><button data-k="json">Save a backup</button></div>`, k => {
+    if (k === 'theme') { toggleTheme(); $('#msheet [data-k="theme"] small').textContent = document.documentElement.dataset.theme === 'dark' ? 'Dark' : 'Light'; return; }
+    closeMSheet();
+    if (k === 'undo') undo();
+    else if (k === 'share') phoneShare();
+    else if (k === 'import') openImport();
+    else if (k === 'rename') phoneRename();
+    else $(`#exportMenu [data-x="${k}"]`).click();
+  });
+  $('#mname').addEventListener('change', e => { S.me.name = e.target.value.trim(); lsSet('pinwall-me', S.me); presKey = ''; sendPresence(); renderAvatars(); });
+}
+async function phoneShare() {
+  const url = location.origin + location.pathname + '#' + S.W;
+  if (navigator.share) { try { await navigator.share({ title: 'Timinote', url }); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch { toast(url, 9000); }
+}
+function phoneRename() {
+  const id = S.board, b = $('#mtitle b'); if (id === 'home' || !S.canWrite || $('#mtitle input')) return;
+  const inp = document.createElement('input'); inp.value = noTags((S.boards.get(id) || {}).title); inp.setAttribute('aria-label', 'Board name'); b.replaceWith(inp); inp.focus(); inp.select();
+  inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') inp.blur(); };
+  inp.onblur = () => {
+    inp.onblur = null; const v = inp.value.trim() || 'Untitled board', bd = S.boards.get(id); inp.replaceWith(b);
+    if (bd && bd.title !== v) { S.boards.set(id, { ...bd, title: v }); wBoard(id, 'upd', { title: v }); } renderCrumbs();
+  };
+}
+if (IPHONE) {
+  const root = document.documentElement, app = $('#app');
+  $('#mbar').after($('#selbar'));
+  $('#selbar').addEventListener('mousedown', e => e.preventDefault());
+  $('#emptyTitle').nextElementSibling.textContent = 'Use the buttons below to add something.';
+  $('#mup').onclick = e => openBoard(e.currentTarget.dataset.b);
+  $('#mfind').onclick = openFind; $('#mmore').onclick = () => S.W && phoneMenu(); $('#mtitle').onclick = e => { if (e.target.tagName === 'B') phoneRename(); };
+  const x = document.createElement('button'); x.id = 'mfindx'; x.type = 'button'; x.textContent = 'Cancel'; x.onclick = closeFind; $('#findIn').after(x);
+  $('#mbar').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !S.canWrite || !S.W) return;
+    if (b.dataset.k !== 'more') return phoneAdd(b.dataset.k);
+    openMSheet('<div class="grid">' + INSERTS.map(i => `<button type="button" data-k="${i.k}"><i>${i.icon}</i>${esc(i.label)}</button>`).join('') + '</div>', k => { closeMSheet(); phoneAdd(k); });
+  });
+  $('#mback').onclick = closeMSheet;
+  /* pull a sheet down to close it */
+  { const sh = $('#msheet'); let y0 = null, dy = 0;
+    sh.addEventListener('touchstart', e => { y0 = sh.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+    sh.addEventListener('touchmove', e => { if (y0 === null) return; dy = e.touches[0].clientY - y0; if (dy > 0) { e.preventDefault(); sh.style.transition = 'none'; sh.style.transform = `translate3d(0,${dy}px,0)`; } }, { passive: false });
+    const end = () => { if (y0 === null) return; y0 = null; sh.style.transition = ''; if (dy > 70) closeMSheet(); else sh.style.transform = ''; };
+    sh.addEventListener('touchend', end); sh.addEventListener('touchcancel', end); }
+  vp.addEventListener('scroll', () => root.classList.toggle('scrolled', vp.scrollTop > 2), { passive: true });
+  /* fit the app to the space above the keyboard, so the bar and the text you're typing both stay in view */
+  const vv = window.visualViewport; let full = innerHeight;
+  if (vv) {
+    const fitApp = () => {
+      full = Math.max(full, innerHeight); const kb = full - vv.height > 140 && vv.scale < 1.05;
+      root.classList.toggle('kb', kb);
+      if (kb) { root.style.setProperty('--vh', vv.height + 'px'); root.style.setProperty('--vt', vv.offsetTop + 'px'); } else { root.style.removeProperty('--vh'); root.style.removeProperty('--vt'); }
+    };
+    let was = false;
+    vv.addEventListener('resize', () => { fitApp(); const kb = root.classList.contains('kb'); if (kb && !was) requestAnimationFrame(() => { const a = document.activeElement; if (a && vp.contains(a)) a.scrollIntoView({ block: 'nearest' }); }); was = kb; });
+    vv.addEventListener('scroll', fitApp);
+    addEventListener('orientationchange', () => { full = 0; setTimeout(() => { full = innerHeight; fitApp(); }, 350); });
+  }
+  /* press and hold selects a card (the only way to reach a board's own tools, since a tap opens it) */
+  let hold = 0, held = 0, hx = 0, hy = 0;
+  vp.addEventListener('touchstart', e => {
+    clearTimeout(hold); held = 0; const t = e.touches[0], card = e.target.closest('.card'); if (e.touches.length > 1 || !card || S.editing || e.target.closest('input,select,textarea,button,a')) return;
+    hx = t.clientX; hy = t.clientY; hold = setTimeout(() => { held = Date.now(); S.sel = new Set([card.dataset.id]); paintSel(); }, 420);
+  }, { passive: true });
+  vp.addEventListener('touchmove', e => { const t = e.touches[0]; if (Math.hypot(t.clientX - hx, t.clientY - hy) > 8) clearTimeout(hold); }, { passive: true });
+  vp.addEventListener('touchcancel', () => clearTimeout(hold), { passive: true });
+  vp.addEventListener('touchend', e => { clearTimeout(hold); if (held && e.cancelable) e.preventDefault(); held = 0; });
+  vp.addEventListener('click', e => {
+    if (e.target.closest('#empty .box,[data-db],.tg-btn,.co-ic,.chk,.addrow,a,video,input,select,textarea,button,[contenteditable="true"],[contenteditable="plaintext-only"]')) return;
+    const kc = e.target.closest('.kb-card'); if (kc) return openRow(kc.closest('.card').dataset.id, kc.dataset.r);
+    const card = e.target.closest('.card');
+    if (S.editing) S.editing.blur();
+    if (!card) { S.sel.clear(); return paintSel(); }
+    const id = card.dataset.id, it = S.items.get(id); if (!it) return;
+    if (it.type === 'board') return openBoard(it.ref);
+    S.sel = new Set([id]); paintSel();
+    const f = e.target.closest('[data-f]'); if (f && card.contains(f)) enterEdit(f, e.clientX, e.clientY);
+  });
+}
 
 /* ---------- boot ---------- */
 const FIREBASE = {
@@ -2353,14 +2636,14 @@ async function boot() {
   S.me = lsGet('pinwall-me') || { id: uid(), name: '', color: PALETTE[Math.floor(Math.random() * PALETTE.length)] };
   lsSet('pinwall-me', S.me);
   CID = String(S.me.id).replace(/[^A-Za-z0-9]/g, '') || CID;
-  if (!S.me.name) $('#nameCard').hidden = false;
+  if (!S.me.name && !IPHONE) $('#nameCard').hidden = false;
   if (window.firebase && firebase.initializeApp) {
     firebase.initializeApp(FIREBASE);
     const fs = firebase.firestore();
     try { fs.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch {}
     S.fs = fs; B = fsBackend(fs, S.W);
   } else {
-    B = localBackend(); $('#banner').hidden = false; $('#banner').textContent = 'Couldn’t reach the server. Changes are saved in this browser only.'; setSync('warn', 'Offline');
+    B = localBackend(); $('#banner').hidden = false; phoneBase = 'Offline: saved on this phone only'; $('#banner').textContent = 'Couldn’t reach the server. Changes are saved in this browser only.'; setSync('warn', 'Offline');
   }
   B.subBoards(changes => {
     const touch = [];
