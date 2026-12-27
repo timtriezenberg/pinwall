@@ -202,12 +202,18 @@ li.done .chk::after{content:"";width:8px;height:4px;border:2px solid #fff;border
 .imgmiss{aspect-ratio:4/3;display:grid;place-items:center;color:var(--muted);font-size:12px;background:var(--card-2);padding:12px;text-align:center}
 .t-file .fl{display:flex;gap:12px;align-items:center;padding:12px 14px}
 .t-file .ic{width:32px;height:40px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:9.5px;font-weight:700;flex:none}
+.t-file .fsz{color:var(--muted);font-size:12px;margin-left:4px}
 .t-file a{color:var(--accent);font-size:12px;font-weight:600;text-decoration:none}
 .t-board{width:120px;background:transparent!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
 .t-board .bx{position:relative;width:78px;height:78px;border-radius:22px;display:grid;place-items:center;box-shadow:0 10px 22px rgba(35,45,90,.22),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.1);transition:transform .35s var(--spring)}
 .t-board .bx::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 48%,rgba(255,255,255,0));box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 .t-board:hover .bx{transform:translateY(-3px) scale(1.05)}
 .t-board .bx svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round;position:relative;z-index:1}
+.t-board .bcov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.t-board .bx.cov::after{background:none}
+.t-board .btx{position:relative;z-index:1;color:#fff;font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1}
+.t-board .btx.sm{font-size:21px}
+.col-list .t-board .btx{font-size:16px}.col-list .t-board .btx.sm{font-size:11px}
 .t-board .bt{text-align:center;font-weight:600;font-size:13px;line-height:1.3;max-width:120px;overflow-wrap:anywhere;padding:1px 4px}
 .t-board.sel .bx{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
 .t-column{background:var(--glass);padding:0 0 10px;border-radius:20px}
@@ -377,6 +383,18 @@ tr:hover .row-open,.row-open:focus-visible{opacity:1}
 .btn.primary{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0)),var(--accent);color:var(--accent-ink)}
 .btn.danger{color:var(--danger)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+#viewer{position:fixed;inset:0;z-index:90;background:rgba(10,12,22,.92);color:#eeeff5;display:grid;grid-template-rows:auto 1fr;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);gap:12px;user-select:text;-webkit-user-select:text}
+#viewer[hidden]{display:none}
+#viewer .vw-top{display:flex;gap:12px;align-items:center;justify-content:space-between;min-width:0}
+#viewer .vw-top b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#viewer .vw-top span{display:flex;gap:8px;flex:none}
+#viewer .btn:not(.primary){background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+#viewer [hidden]{display:none!important}
+#vwBody{min-height:0;display:grid;place-items:center;overflow:auto;border-radius:16px}
+#vwBody iframe{width:100%;height:100%;border:0;background:#fff;border-radius:16px}
+#vwBody video,#vwBody img{max-width:100%;max-height:100%;border-radius:12px}
+#vwBody .vw-msg{text-align:center;line-height:1.6;padding:20px;max-width:420px}
+#vwBody progress{width:min(320px,70vw);accent-color:#4da2ff}
 #modal{position:absolute;inset:0;background:rgba(20,24,50,.24);z-index:70;display:grid;place-items:center;padding:16px}
 #modal .panel{border-radius:28px;width:min(600px,100%);max-height:calc(100% - 20px);overflow:auto;padding:24px;display:grid;gap:16px}
 #modal h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0}
@@ -688,6 +706,7 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
   </div>
 </div>
 <input type="file" id="upFile" multiple hidden>
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vwName"><div class="vw-top"><b id="vwName"></b><span><a class="btn" id="vwTab" target="_blank" rel="noopener" hidden>New tab</a><button class="btn" id="vwSave" type="button" hidden>Download</button><button class="btn primary" id="vwClose" type="button">Close</button></span></div><div id="vwBody"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -701,6 +720,74 @@ const COLORS = ['', 'yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'teal',
 const DOTC = { '': 'var(--card)', yellow: 'var(--c-yellow)', orange: 'var(--c-orange)', red: 'var(--c-red)', pink: 'var(--c-pink)', purple: 'var(--c-purple)', blue: 'var(--c-blue)', teal: 'var(--c-teal)', green: 'var(--c-green)', dark: 'var(--c-dark)' };
 const LINEC = { '': 'var(--line-ink)', yellow: '#d4a514', orange: '#e2742c', red: '#d6453a', pink: '#d24c95', purple: '#7b5ad8', blue: '#3a6fe0', teal: '#1f9c8c', green: '#4a9d39', dark: '#22242b' };
 const BOARDC = ['#3552d6', '#e2742c', '#1f9c8c', '#d24c95', '#7b5ad8', '#4a9d39', '#d6453a', '#d4a514'];
+/* Board icons are from Lucide (lucide.dev), ISC License, Copyright (c) Lucide Icons and Contributors */
+const ICONS = {
+  'alarm-clock': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/>',
+  'anchor': '<path d="M12 6v16"/><path d="m19 13 2-1a9 9 0 0 1-18 0l2 1"/><path d="M9 11h6"/><circle cx="12" cy="4" r="2"/>',
+  'aperture': '<circle cx="12" cy="12" r="10"/><path d="m14.31 8 5.74 9.94"/><path d="M9.69 8h11.48"/><path d="m7.38 12 5.74-9.94"/><path d="M9.69 16 3.95 6.06"/><path d="M14.31 16H2.83"/><path d="m16.62 12-5.74 9.94"/>',
+  'app-window': '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4v4"/><path d="M18 4v4"/><path d="M2 8h20"/>',
+  'badge-alert': '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+  'book-open': '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+  'brain': '<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294"/><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.465"/><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/>',
+  'building-2': '<path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
+  'calendar-days': '<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/>',
+  'camera': '<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/>',
+  'car-taxi-front': '<path d="M10 2h4"/><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/>',
+  'chart-area': '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 11.207a.5.5 0 0 1 .146-.353l2-2a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.353V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/>',
+  'chart-column': '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  'chart-spline': '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/>',
+  'circle-plus': '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+  'clapperboard': '<path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/>',
+  'clock': '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  'cross': '<path d="M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z"/>',
+  'dna': '<path d="m10 16 1.5 1.5"/><path d="m14 8-1.5-1.5"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m16.5 10.5 1 1"/><path d="m17 6-2.891-2.891"/><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="m20 9 .891.891"/><path d="M3.109 14.109 4 15"/><path d="m6.5 12.5 1 1"/><path d="m7 18 2.891 2.891"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>',
+  'dog': '<path d="M11.25 16.25h1.5L12 17z"/><path d="M16 14v.5"/><path d="M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309"/><path d="M8 14v.5"/><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/>',
+  'door-open': '<path d="M10 21H2"/><path d="M10 3H7a2 2 0 0 0-2 2v16"/><path d="M14 12h.01"/><path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z"/><path d="M22 21h-3"/>',
+  'eye': '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  'eye-closed': '<path d="m15 18-.722-3.25"/><path d="M2 8a10.645 10.645 0 0 0 20 0"/><path d="m20 15-1.726-2.05"/><path d="m4 15 1.726-2.05"/><path d="m9 18 .722-3.25"/>',
+  'flag': '<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>',
+  'folder-closed': '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M2 10h20"/>',
+  'grid-3x3': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/>',
+  'hamburger': '<path d="M12 16H4a2 2 0 1 1 0-4h16a2 2 0 1 1 0 4h-4.25"/><path d="M5 12a2 2 0 0 1-2-2 9 7 0 0 1 18 0 2 2 0 0 1-2 2"/><path d="M5 16a2 2 0 0 0-2 2 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 2 2 0 0 0-2-2"/><path d="m6.67 12 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2"/>',
+  'hand-coins': '<path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/>',
+  'hexagon': '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16"/>',
+  'hospital': '<path d="M12 7v4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M14 9h-4"/><path d="M18 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16"/>',
+  'house': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  'house-plug': '<path d="M10 12V8.964"/><path d="M14 12V8.964"/><path d="M15 12a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2a1 1 0 0 1 1-1z"/><path d="M8.5 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-2"/>',
+  'id-card': '<path d="M13 19a4 4 0 0 0-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/>',
+  'lamp-ceiling': '<path d="M12 2v5"/><path d="M14.829 15.998a3 3 0 1 1-5.658 0"/><path d="M20.92 14.606A1 1 0 0 1 20 16H4a1 1 0 0 1-.92-1.394l3-7A1 1 0 0 1 7 7h10a1 1 0 0 1 .92.606z"/>',
+  'layers-plus': '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 .83.18 2 2 0 0 0 .83-.18l8.58-3.9a1 1 0 0 0 0-1.831z"/><path d="M16 17h6"/><path d="M19 14v6"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 .825.178"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l2.116-.962"/>',
+  'layout-dashboard': '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+  'layout-grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  'layout-panel-left': '<rect width="7" height="18" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/>',
+  'list': '<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>',
+  'list-checks': '<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>',
+  'mail': '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
+  'map-pin': '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  'map-pinned': '<path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0"/><path d="M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197"/><circle cx="12" cy="8" r="2"/>',
+  'mountain': '<path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/>',
+  'package': '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/>',
+  'panel-left': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>',
+  'party-popper': '<path d="M10 2.015a3 3 0 0 1 .836 3.216"/><path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2"/><path d="M15 2h.01"/><path d="M21 16h.01"/><path d="M22 11.764a3 3 0 0 0-4.246.247"/><path d="M22 7h.01"/><path d="M3.828 15.828 8.13 20.13"/><path d="m5.46 11.462 7.001 7"/><path d="M6 3h.01"/><path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z"/>',
+  'pencil-ruler': '<path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+  'plane': '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/>',
+  'popcorn': '<path d="M18 8a2 2 0 0 0 0-4 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0 0 4"/><path d="M10 22 9 8"/><path d="m14 22 1-14"/><path d="M20 8c.5 0 .9.4.8 1l-2.6 12c-.1.5-.7 1-1.2 1H7c-.6 0-1.1-.4-1.2-1L3.2 9c-.1-.6.3-1 .8-1Z"/>',
+  'quote': '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
+  'rocket': '<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>',
+  'scroll-text': '<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
+  'settings': '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>',
+  'signature': '<path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/>',
+  'slice': '<path d="M11 16.586V19a1 1 0 0 1-1 1H2L18.37 3.63a1 1 0 1 1 3 3l-9.663 9.663a1 1 0 0 1-1.414 0L8 14"/>',
+  'star': '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',
+  'thumbs-up': '<path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88"/><path d="M7 10v12"/>',
+  'ticket': '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+  'user': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+  'vault': '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/><path d="m7.9 7.9 2.7 2.7"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/><path d="m13.4 10.6 2.7-2.7"/><circle cx="7.5" cy="16.5" r=".5" fill="currentColor"/><path d="m7.9 16.1 2.7-2.7"/><circle cx="16.5" cy="16.5" r=".5" fill="currentColor"/><path d="m13.4 13.4 2.7 2.7"/><circle cx="12" cy="12" r="2"/>',
+  'vector-square': '<path d="M17.055 4.533a24 24 0 0 0-10.11 0"/><path d="M19.467 17.055a24 24 0 0 0 0-10.11"/><path d="M4.533 6.945a24 24 0 0 0 0 10.11"/><path d="M6.945 19.467a24 24 0 0 0 10.11 0"/><circle cx="19" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="5" cy="5" r="2"/>',
+  'warehouse': '<path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11"/><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z"/><path d="M6 13h12"/><path d="M6 17h12"/>',
+  'waves': '<path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/>'
+};
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-5);
 const clone = o => JSON.parse(JSON.stringify(o));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -744,6 +831,7 @@ const showTags = h => String(h || '').replace(/&lt;(\/?)(u|mark|b|i|em|strong|s)
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 
 /* ---------- storage backends ---------- */
+const PART = 900000, MAX_FILE = 200 * 1048576;
 function fsBackend(fs, W) {
   const root = 'w/' + W;
   const iref = (b, i) => fs.doc(`${root}/boards/${b}/items/${i}`);
@@ -758,7 +846,33 @@ function fsBackend(fs, W) {
     updItem: (b, i, d) => iref(b, i).update(d).catch(e => { throw normErr(e); }),
     delItem: (b, i) => iref(b, i).delete().catch(e => { throw normErr(e); }),
     setBoard: (i, d) => fs.doc(`${root}/boards/${i}`).set(d).catch(e => { throw normErr(e); }),
-    updBoard: (i, d) => fs.doc(`${root}/boards/${i}`).set(d, { merge: true }).catch(e => { throw normErr(e); })
+    updBoard: (i, d) => fs.doc(`${root}/boards/${i}`).set(d, { merge: true }).catch(e => { throw normErr(e); }),
+    /* A Firestore document holds up to 1 MB, so a bigger file is saved in parts under its own id, away from the boards.
+       The parts stay when a card is deleted, so undo and copies of the card keep working. */
+    async putFile(blob, onProg) {
+      const fid = uid(), parts = Math.ceil(blob.size / PART); let next = 0, done = 0;
+      const work = async () => {
+        while (next < parts) {
+          const k = next++, bytes = new Uint8Array(await blob.slice(k * PART, (k + 1) * PART).arrayBuffer());
+          await withRetry(() => iref('f-' + fid, 'p' + k).set({ type: 'part', k, b: firebase.firestore.Blob.fromUint8Array(bytes) }).catch(e => { throw normErr(e); }));
+          done++; if (onProg) onProg(done / parts);
+        }
+      };
+      await Promise.all([work(), work(), work()]);
+      return { fid, parts, size: blob.size };
+    },
+    async getFile(it, onProg, stopped) {
+      const parts = +it.parts || 0, out = new Array(parts); let next = 0, done = 0;
+      const work = async () => {
+        while (next < parts && !(stopped && stopped())) {
+          const k = next++, d = await withRetry(() => iref('f-' + it.fid, 'p' + k).get().catch(e => { throw normErr(e); }));
+          if (!d.exists) throw { code: 'not_found' };
+          out[k] = d.data().b.toUint8Array(); done++; if (onProg) onProg(done / parts);
+        }
+      };
+      await Promise.all([work(), work(), work(), work()]);
+      return out;
+    }
   };
 }
 function normErr(e) { return { code: String((e && e.code) || 'unknown').replace(/-/g, '_'), message: e && e.message }; }
@@ -916,6 +1030,15 @@ function fit(smooth) {
 
 /* ---------- rendering ---------- */
 function ed(tag, f, ph, plain, html) { return `<${tag} data-f="${f}" data-ph="${esc(ph)}"${plain ? ' data-plain="1"' : ''}>${html}</${tag}>`; }
+function boardCover(b) { return typeof b.cover === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(b.cover) ? b.cover : ''; }
+/* what goes on a board's tile: its cover picture, its icon, one to four letters (saved as "txt:ABC"), or the usual tiles */
+function boardFace(b) {
+  const cover = boardCover(b), icon = typeof b.icon === 'string' ? b.icon : '';
+  if (cover) return `<img class="bcov" src="${cover}" alt="" draggable="false">`;
+  if (/^txt:.{1,4}$/.test(icon)) return `<span class="btx${icon.length > 6 ? ' sm' : ''}">${esc(icon.slice(4))}</span>`;
+  if (Object.hasOwn(ICONS, icon)) return `<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round">${ICONS[icon]}</svg>`;
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="11" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/></svg>';
+}
 function domainOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }
 function imgSrc(it) { if (typeof it.src === 'string' && it.src.startsWith('data:image/')) return it.src; return ''; }
 function build(id, it) {
@@ -942,12 +1065,12 @@ function build(id, it) {
     }
     case 'file': {
       const ext = (it.name || '').split('.').pop().slice(0, 4).toUpperCase() || 'FILE';
-      const s = typeof it.src === 'string' && it.src.startsWith('data:') ? '#' : '';
-      el.innerHTML = `<div class="fl"><div class="ic">${esc(ext)}</div><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(it.name || 'File')}</div>${s ? `<a href="#" class="openfile">Open ↗</a>` : ''}</div></div>` + rz; break;
+      const s = it.fid || (typeof it.src === 'string' && it.src.startsWith('data:'));
+      el.innerHTML = `<div class="fl"><div class="ic">${esc(ext)}</div><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(it.name || 'File')}</div>${s ? `<a href="#" class="openfile">Open ↗</a>` : ''}${it.fid && it.size ? ` <span class="fsz">${sizeLabel(+it.size || 0)}</span>` : ''}</div></div>` + rz; break;
     }
     case 'board': {
       const b = S.boards.get(it.ref) || {}; const c = /^#[0-9a-f]{6}$/i.test(b.color || '') ? b.color : BOARDC[0];
-      el.innerHTML = `<div class="bx" style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="11" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/></svg></div>` + ed('div class="bt"', 'boardTitle', 'Untitled board', true, esc(noTags(b.title)));
+      el.innerHTML = `<div class="bx${boardCover(b) ? ' cov' : ''}" style="background:${c}">${boardFace(b)}</div>` + ed('div class="bt"', 'boardTitle', 'Untitled board', true, esc(noTags(b.title)));
       el.title = 'Double-click to open'; break;
     }
     case 'column': {
@@ -991,7 +1114,7 @@ function place(el, it) {
 function isEditingIn(el) { return S.editing && el && el.contains(S.editing); }
 function sigFor(id, it) {
   const { x, y, z, ...rest } = it; let extra = '';
-  if (it.type === 'board') { const b = S.boards.get(it.ref) || {}; extra = (b.title || '') + '|' + (b.color || ''); }
+  if (it.type === 'board') { const b = S.boards.get(it.ref) || {}; extra = (b.title || '') + '|' + (b.color || '') + '|' + (b.icon || '') + '|' + (b.cover ? b.cover.length + b.cover.slice(-24) : ''); }
   else if (it.type === 'column') extra = childrenOf(id).map(([cid, c]) => cid + sigFor(cid, c)).join();
   else if (it.type === 'db') extra = stable(dbPrefs(id));
   else if (it.type === 'toggle') extra = openSet.has(id) ? 'open' : '';
@@ -1213,7 +1336,7 @@ vp.addEventListener('click', e => {
   const chk = e.target.closest('.chk');
   if (chk && S.canWrite) { const id = chk.closest('.card').dataset.id; const it = S.items.get(id); const todos = clone(it.todos || []); const i = +chk.dataset.i; if (todos[i]) { todos[i].done = !todos[i].done; patch(id, { todos }); } return; }
   const of = e.target.closest('a.openfile');
-  if (of) { e.preventDefault(); const it = S.items.get(of.closest('.card').dataset.id); if (it && it.src) { fetch(it.src).then(r => r.blob()).then(b => { const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }); } return; }
+  if (of) { e.preventDefault(); const it = S.items.get(of.closest('.card').dataset.id); if (it && it.fid) { openBig(it); return; } if (it && it.src) { fetch(it.src).then(r => r.blob()).then(b => { const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }); } return; }
   const add = e.target.closest('.addrow');
   if (add && S.canWrite) { const id = add.closest('.card').dataset.id; const it = S.items.get(id); const todos = [...clone(it.todos || []), { t: '', done: false }]; patch(id, { todos }); const ne = (colOrSelf(id)?.querySelector(`[data-id="${id}"] [data-f="todo:${todos.length - 1}"]`)) || S.els.get(id)?.querySelector(`[data-f="todo:${todos.length - 1}"]`); if (ne) enterEdit(ne); }
 });
@@ -1429,6 +1552,41 @@ document.querySelectorAll('.tool').forEach(btn => {
   });
 });
 
+/* ---------- big files: load the parts, then show or download ---------- */
+let vwUrl = '', vwRun = 0, vwLast = null;
+/* only these are shown in the page; anything else (HTML, SVG, documents) can only be downloaded, so a file can't run as part of the app */
+const SHOWN = { 'application/pdf': 'application/pdf', 'video/mp4': 'video/mp4', 'video/quicktime': 'video/mp4', 'video/webm': 'video/webm', 'audio/mpeg': 'audio/mpeg', 'audio/mp4': 'audio/mp4', 'audio/wav': 'audio/wav', 'audio/x-wav': 'audio/wav' };
+function closeViewer() { vwRun++; $('#viewer').hidden = true; $('#vwBody').innerHTML = ''; if (vwUrl) { const u = vwUrl; vwUrl = ''; setTimeout(() => URL.revokeObjectURL(u), 60000); } }
+async function openBig(it) {
+  if (!B || !B.getFile) return toast('This file can\u2019t be opened while offline.');
+  closeViewer(); const run = ++vwRun, body = $('#vwBody'), name = it.name || 'File', show = Object.hasOwn(SHOWN, it.mime) ? SHOWN[it.mime] : '';
+  $('#vwName').textContent = name; $('#vwSave').hidden = $('#vwTab').hidden = true; $('#viewer').hidden = false; $('#vwClose').focus();
+  const msg = t => { const d = document.createElement('div'); d.className = 'vw-msg'; d.textContent = t; body.replaceChildren(d); return d; };
+  try {
+    if (!vwLast || vwLast.fid !== it.fid) {
+      const d = msg('Loading 0%'), bar = document.createElement('progress'); bar.max = 1; bar.value = 0; const txt = document.createElement('div'); txt.textContent = `Loading ${it.size ? sizeLabel(+it.size) : ''}`; d.replaceChildren(txt, bar);
+      vwLast = null;
+      const parts = await B.getFile(it, p => { if (run === vwRun) { bar.value = p; txt.textContent = `Loading ${it.size ? sizeLabel(+it.size) + ' · ' : ''}${Math.round(p * 100)}%`; } }, () => run !== vwRun);
+      if (run !== vwRun) return;
+      const blob = new Blob(parts, { type: show || 'application/octet-stream' });
+      if (it.size && blob.size !== +it.size) throw { code: 'not_found' };
+      vwLast = { fid: it.fid, blob };
+    }
+    const blob = vwLast.blob; vwUrl = URL.createObjectURL(blob);
+    $('#vwSave').hidden = false; $('#vwSave').onclick = () => saveFile(name, blob, blob.type);
+    if (!show) { msg('There\u2019s no preview for this kind of file. Download it to open it.'); return; }
+    if (show === 'application/pdf') { $('#vwTab').hidden = false; $('#vwTab').href = vwUrl; }
+    const el = document.createElement(show === 'application/pdf' ? 'iframe' : show.startsWith('video/') ? 'video' : 'audio');
+    if (el.tagName === 'IFRAME') el.title = name; else { el.controls = true; el.playsInline = true; el.onerror = () => { if (run === vwRun) msg('This browser can\u2019t play this file. Download it to open it.'); }; }
+    el.src = vwUrl; body.replaceChildren(el);
+  } catch (e) {
+    if (run !== vwRun) return;
+    const c = e && e.code; msg(c === 'not_found' ? 'Part of this file is missing, so it can\u2019t be opened.' : c === 'resource_exhausted' ? 'Today\u2019s free Firebase limit is used up. Try again tomorrow.' : 'This file couldn\u2019t be loaded. Check your connection and try again.');
+  }
+}
+$('#vwClose').onclick = closeViewer;
+document.addEventListener('keydown', e => { if ($('#viewer').hidden) return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); closeViewer(); } }, true);
+
 /* ---------- uploads, paste, drop ---------- */
 async function shrinkToDataUrl(file) {
   const bmp = await createImageBitmap(file); let w = bmp.width, h = bmp.height; let max = 1800; let url = '';
@@ -1440,21 +1598,28 @@ async function shrinkToDataUrl(file) {
   }
   return { url, ar: h / w };
 }
+let uploading = 0;
+addEventListener('beforeunload', e => { if (uploading) { e.preventDefault(); e.returnValue = ''; } });
+const sizeLabel = n => n >= 1e6 ? (n / 1e6 >= 10 ? Math.round(n / 1e6) : (n / 1e6).toFixed(1)) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB';
 const IMG_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/svg+xml'];
 function mimeFor(name, given) {
   if (given && given !== 'application/octet-stream') return given;
   const ext = (name.split('.').pop() || '').toLowerCase();
-  return { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', pdf: 'application/pdf', mp4: 'video/mp4', webm: 'video/webm', md: 'text/markdown', txt: 'text/plain', csv: 'text/csv', json: 'application/json' }[ext] || '';
+  return { mov: 'video/quicktime', m4v: 'video/mp4', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', pdf: 'application/pdf', mp4: 'video/mp4', webm: 'video/webm', md: 'text/markdown', txt: 'text/plain', csv: 'text/csv', json: 'application/json' }[ext] || '';
 }
-async function storeFile(file, name) {
+async function storeFile(file, name, onProg) {
   const type = mimeFor(name || file.name || '', file.type);
   if (IMG_TYPES.includes(type) && type !== 'image/svg+xml') { const r = await shrinkToDataUrl(file); return { src: r.url, mime: 'image/jpeg' }; }
-  if (type === 'image/svg+xml' || type === 'application/pdf') {
+  if (type === 'image/svg+xml' || (type === 'application/pdf' && file.size <= 600000)) {
     if (file.size > 600000) throw { code: 'too_large' };
     const url = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); });
     return { src: url, mime: type };
   }
-  throw { code: 'unsupported_type' };
+  if (!B || !B.putFile) throw { code: 'unsupported_type' };
+  if (!file.size) throw { code: 'empty' };
+  if (file.size > MAX_FILE) throw { code: 'too_large' };
+  uploading++;
+  try { return { mime: type || 'application/octet-stream', ...await B.putFile(file, onProg) }; } finally { uploading--; }
 }
 async function addFiles(files, w) {
   if (!S.canWrite) return; let i = 0; const z = maxZ() + 1;
@@ -1462,14 +1627,16 @@ async function addFiles(files, w) {
     const at = { x: Math.round(w.x + i * 30), y: Math.round(w.y + i * (IPHONE ? 320 : 30)), z: z + i }; i++;
     const type = mimeFor(f.name || '', f.type);
     try {
-      toast('Uploading ' + (f.name || 'file') + '…', 20000);
-      const st = await storeFile(f, f.name);
-      if (type.startsWith('image/')) create({ type: 'image', ...at, w: 280, caption: '', ...st });
+      const into = S.board; toast('Uploading ' + (f.name || 'file') + '…', 20000);
+      const st = await storeFile(f, f.name, p => toast(`Uploading ${f.name || 'file'}… ${Math.round(p * 100)}%`, 20000));
+      if (S.board !== into) { /* they opened another board while it uploaded */
+        await withRetry(() => B.setItem(into, uid(), { type: type.startsWith('image/') ? 'image' : 'file', ...at, w: 260, ...(type.startsWith('image/') ? { caption: '' } : { name: f.name || 'File' }), ...st, by: S.me?.id || null, at: Date.now() }));
+      } else if (type.startsWith('image/')) create({ type: 'image', ...at, w: 280, caption: '', ...st });
       else create({ type: 'file', ...at, w: 240, name: f.name || 'File', ...st });
       hideToast();
     } catch (e) {
       const c = e && e.code;
-      toast(c === 'too_large' ? `${f.name} is too big. PDFs can be up to 600 KB.` : c === 'unsupported_type' ? `${f.name}: only images and small PDFs can be added.` : `Couldn't add ${f.name || 'the file'}.`, 4500);
+      toast(c === 'too_large' ? `${f.name} is too big. Files can be up to 200 MB, and SVG pictures up to 600 KB.` : c === 'resource_exhausted' ? 'Today\u2019s free Firebase limit is used up. Try this file again tomorrow.' : c === 'unsupported_type' ? `${f.name}: only images and small PDFs can be added while offline.` : `Couldn't add ${f.name || 'the file'}.`, 4500);
     }
   }
 }
@@ -1477,7 +1644,7 @@ $('#upFile').addEventListener('change', async e => { const c = viewCenter(), fs 
 vp.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); } });
 vp.addEventListener('drop', e => { if (!e.dataTransfer.files.length) return; e.preventDefault(); addFiles([...e.dataTransfer.files], toWorld(e.clientX, e.clientY)); });
 document.addEventListener('paste', e => {
-  if (S.editing || !$('#modal').hidden || e.target.closest?.('input,textarea')) return;
+  if (S.editing || !$('#modal').hidden || !$('#viewer').hidden || e.target.closest?.('input,textarea')) return;
   if (!S.canWrite) return;
   const files = [...(e.clipboardData?.files || [])]; const w = S.lastPt || viewCenter();
   if (files.length) { e.preventDefault(); addFiles(files, w); return; }
@@ -1745,7 +1912,9 @@ async function collectTree(root) {
   while (queue.length && seen.size < 300) {
     const b = queue.shift(); if (seen.has(b)) continue; seen.add(b);
     const items = b === S.board ? [...S.items].map(([i, d]) => [i, clone(d)]) : await B.getItems(b);
+    const bd = S.boards.get(b) || {};
     res.boards[b] = { title: boardTitle(b), items: Object.fromEntries(items) };
+    for (const k of ['color', 'icon', 'cover']) if (bd[k]) res.boards[b][k] = bd[k];
     for (const [, it] of items) if (it.type === 'board' && it.ref) queue.push(it.ref);
   }
   return res;
@@ -1874,12 +2043,13 @@ async function restoreBackup(d) {
   let total = ids.length + ids.reduce((a, b) => a + Object.keys(d.boards[b].items || {}).length, 0), done = 0;
   const tick = () => { done++; $('#impBar i').style.width = Math.min(100, done / total * 100) + '%'; };
   for (const b of ids) {
-    const nb = map.get(b); const meta = { title: d.boards[b].title || 'Untitled board', parent: parent.get(b) || S.board, color: BOARDC[Math.floor(Math.random() * BOARDC.length)], at: Date.now() };
+    const nb = map.get(b); const meta = { title: d.boards[b].title || 'Untitled board', parent: parent.get(b) || S.board, color: /^#[0-9a-f]{6}$/i.test(d.boards[b].color || '') ? d.boards[b].color : BOARDC[Math.floor(Math.random() * BOARDC.length)], at: Date.now() };
+    for (const k of ['icon', 'cover']) if (typeof d.boards[b][k] === 'string') meta[k] = d.boards[b][k];
     S.boards.set(nb, meta); await withRetry(() => B.setBoard(nb, meta)); tick();
     for (const [iid, raw] of Object.entries(d.boards[b].items || {})) {
       const it = { ...raw };
       if (it.type === 'board' && it.ref) it.ref = map.get(it.ref) || it.ref;
-      if ((it.type === 'image' || it.type === 'file') && !(typeof it.src === 'string' && it.src.startsWith('data:'))) { delete it.asset; it.type = 'image'; it.missing = it.name || 'image from the Claude version'; }
+      if ((it.type === 'image' || it.type === 'file') && !it.fid && !(typeof it.src === 'string' && it.src.startsWith('data:'))) { delete it.asset; it.type = 'image'; it.missing = it.name || 'image from the Claude version'; }
       await withRetry(() => B.setItem(nb, iid, it)); tick();
     }
   }
@@ -1912,7 +2082,7 @@ $('#impGo').onclick = async () => {
     if (s.type === 'todo') return { type: 'todo', title: s.title, todos: s.todos, w: 260 };
     if (s.type === 'link') return { type: 'link', title: s.title, url: s.url, w: 280 };
     if (s.type === 'image') { if (s.missing) return { type: 'image', caption: s.caption, missing: s.missing, w: 260 }; const r = await media(s); return r ? { type: 'image', caption: s.caption, w: 280, ...r } : { type: 'image', caption: s.caption, missing: s.key || 'image', w: 260 }; }
-    if (s.type === 'file') { const r = await media(s); return r ? { type: r.mime?.startsWith('video/') ? 'image' : 'file', name: s.name, w: 240, ...r } : null; }
+    if (s.type === 'file') { const r = await media(s); return r ? { type: r.src && r.mime?.startsWith('video/') ? 'image' : 'file', name: s.name, w: 240, ...r } : null; }
     return null;
   };
   async function writeCards(bid, cards) {
