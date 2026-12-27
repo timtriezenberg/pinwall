@@ -7,7 +7,7 @@
 @font-face{font-family:Yellowtail;font-display:swap;src:url(fonts/yellowtail.woff2) format("woff2")}
 
 :root{
-  --navy:#0c2468; --blue:#1238a0; --cream:#f2f5f6; --pink:#e3a0bc; --gold:#e3b53c;
+  --navy:#0c2468; --blue:#2049b6; --cream:#f2f5f6; --pink:#e3a0bc; --gold:#e3b53c;
   --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-138 -160 264 326'%3E%3Cg stroke='%230c2468' stroke-width='6' stroke-linejoin='round'%3E%3Cpath id='a' transform='translate(-9 6)' fill='%230c2468' d='M0-150 14-50 58-64 37-20 114 12 36 24 84 76 17 42 2 158-15 38-60 44-34 14-122-14-31-22-54-82-13-50Z'/%3E%3Cpath fill='%23e3b53c' d='M0-150 14-50 58-64 37-20 114 12 36 24 84 76 17 42 2 158-15 38-60 44-34 14-122-14-31-22-54-82-13-50Z'/%3E%3C/g%3E%3C/svg%3E"); --star-pale:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-138 -160 264 326'%3E%3Cg stroke='%23071542' stroke-width='6' stroke-linejoin='round'%3E%3Cpath id='a' transform='translate(-9 6)' fill='%23071542' d='M0-150 14-50 58-64 37-20 114 12 36 24 84 76 17 42 2 158-15 38-60 44-34 14-122-14-31-22-54-82-13-50Z'/%3E%3Cpath fill='%23e3b53c' d='M0-150 14-50 58-64 37-20 114 12 36 24 84 76 17 42 2 158-15 38-60 44-34 14-122-14-31-22-54-82-13-50Z'/%3E%3C/g%3E%3C/svg%3E");
   --h:Oswald,"Arial Narrow",Impact,sans-serif; --s:Yellowtail,"Brush Script MT",cursive;
   --f:"Public Sans",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",sans-serif;
@@ -15,13 +15,13 @@
   --card:#fff; --card-2:rgba(12,36,104,.075); --solid:#fff;
   --edge:rgba(12,36,104,.24); --hair:rgba(12,36,104,.14);
   --glass:#fff; --glass-2:#fff; --rim:transparent; --shine:transparent; --blur:none;
-  --ln:#0c2468; --hard:#0c2468; --chrome:#1238a0; --chrome-edge:#0c2468; --b:1.5px;
+  --ln:#0c2468; --hard:#0c2468; --chrome:#2049b6; --chrome-edge:#0c2468; --b:1.5px;
   --g-shadow:0 0 0 2px var(--ln),5px 5px 0 2px var(--hard);
   --shadow:0 0 0 var(--b) var(--ln),3px 3px 0 var(--b) var(--hard);
   --shadow-lift:0 0 0 2px var(--ln),12px 14px 0 rgba(12,36,104,.3);
-  --accent:#1238a0; --accent-ink:#f2f5f6; --accent-soft:rgba(227,160,188,.38); --danger:#b02f33;
+  --accent:#2049b6; --accent-ink:#f2f5f6; --accent-soft:rgba(227,160,188,.38); --danger:#b02f33;
   --c-yellow:#f3da93; --c-orange:#f3bd8b; --c-red:#e99a90; --c-pink:#f3cbda; --c-purple:#d6c5e0; --c-blue:#bed0ef; --c-teal:#b5d6d2; --c-green:#cfdcab; --c-dark:#0c2468;
-  --col:#e4e9f1; --hd:#1238a0; --hdi:#f2f5f6; --under:#e3a0bc; --crew:#1238a0; --crew2:#e3a0bc; --sign:#e3a0bc; --badge:#e3a0bc;
+  --col:#e4e9f1; --hd:#2049b6; --hdi:#f2f5f6; --under:#e3a0bc; --crew:#2049b6; --crew2:#e3a0bc; --sign:#e3a0bc; --badge:#e3a0bc;
   --line-ink:#0c2468;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -32,7 +32,7 @@
   --ln:#c4cad3; --hard:#070a14; --chrome:#0b1020; --chrome-edge:#e3a0bc;
   --accent:#e3a0bc; --accent-ink:#0c2468; --accent-soft:rgba(227,160,188,.24); --danger:#ff9d92;
   --c-yellow:#e0bb62; --c-orange:#dd9763; --c-red:#d97d74; --c-pink:#dda2ba; --c-purple:#b8a2c5; --c-blue:#9db7dc; --c-teal:#8fbbb9; --c-green:#aebc80; --c-dark:#090d1a;
-  --col:#1a2137; --fic:#34467f; --hd:#2b3d78; --hdi:#f2f5f6; --under:#e3a0bc; --crew:#eeb3ca; --crew2:#070a14; --sign:#e3a0bc; --badge:#e3a0bc;
+  --col:#1a2137; --fic:#3b5093; --hd:#32478b; --hdi:#f2f5f6; --under:#e3a0bc; --crew:#eeb3ca; --crew2:#070a14; --sign:#e3a0bc; --badge:#e3a0bc;
   --line-ink:#d3d8df; --wash:none; --rim:transparent; --shine:transparent; --b:1.5px;
   --g-shadow:0 0 0 2px var(--ln),5px 5px 0 2px var(--hard);
   --shadow:0 0 0 var(--b) var(--ln),3px 3px 0 var(--b) var(--hard);
@@ -45,7 +45,7 @@
   --ln:#c4cad3; --hard:#070a14; --chrome:#0b1020; --chrome-edge:#e3a0bc;
   --accent:#e3a0bc; --accent-ink:#0c2468; --accent-soft:rgba(227,160,188,.24); --danger:#ff9d92;
   --c-yellow:#e0bb62; --c-orange:#dd9763; --c-red:#d97d74; --c-pink:#dda2ba; --c-purple:#b8a2c5; --c-blue:#9db7dc; --c-teal:#8fbbb9; --c-green:#aebc80; --c-dark:#090d1a;
-  --col:#1a2137; --fic:#34467f; --hd:#2b3d78; --hdi:#f2f5f6; --under:#e3a0bc; --crew:#eeb3ca; --crew2:#070a14; --sign:#e3a0bc; --badge:#e3a0bc;
+  --col:#1a2137; --fic:#3b5093; --hd:#32478b; --hdi:#f2f5f6; --under:#e3a0bc; --crew:#eeb3ca; --crew2:#070a14; --sign:#e3a0bc; --badge:#e3a0bc;
   --line-ink:#d3d8df; --wash:none; --rim:transparent; --shine:transparent; --b:1.5px;
   --g-shadow:0 0 0 2px var(--ln),5px 5px 0 2px var(--hard);
   --shadow:0 0 0 var(--b) var(--ln),3px 3px 0 var(--b) var(--hard);
@@ -84,7 +84,7 @@ body{font-family:var(--f)}
 #top #btnMail:hover{background:var(--cream);color:var(--navy)}
 #top #btnTadasMore{padding:0 6px;margin-left:-4px}
 #peers span.ini{border-color:var(--chrome);box-shadow:0 0 0 1.5px var(--cream);width:27px;height:27px;margin-left:-4px;font:600 11.5px/1 var(--h);letter-spacing:.03em}
-#sync,#sync.on,#sync.warn{width:14px;height:18px;border-radius:0;background:#8f9fce;box-shadow:none;-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;margin-right:2px}
+#sync,#sync.on,#sync.warn{width:14px;height:18px;border-radius:0;background:#a6b4dd;box-shadow:none;-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;margin-right:2px}
 #sync.on{background:var(--gold)}
 #sync.warn{background:#ff8e80;animation:pmspin 2.4s linear infinite}
 @keyframes pmspin{to{transform:rotate(360deg)}}
@@ -174,7 +174,7 @@ li.done .chk,.wk.done .chk{border:0;background:var(--star) center/21px 26px no-r
 .t-swatch .hx{font:500 14px var(--h);letter-spacing:.08em;color:var(--ink)}
 
 /* boards are doorways: an arch with its colour, and a star that comes out when you point at it */
-.t-board .bx{border-radius:39px 39px 9px 9px;color:var(--bxi,#f2f5f6);background:var(--bxc,#1238a0)!important;box-shadow:0 0 0 2px var(--ln),4px 4px 0 2px var(--hard);transition:transform .3s var(--spring),box-shadow .2s var(--ease)}
+.t-board .bx{border-radius:39px 39px 9px 9px;color:var(--bxi,#f2f5f6);background:var(--bxc,#2049b6)!important;box-shadow:0 0 0 2px var(--ln),4px 4px 0 2px var(--hard);transition:transform .3s var(--spring),box-shadow .2s var(--ease)}
 .t-board .bx::after{content:none}
 .t-board::before{content:"";position:absolute;z-index:-1;width:34px;height:44px;left:calc(50% + 14px);top:-13px;background:var(--star) center/contain no-repeat;opacity:0;transform:translate(-14px,26px) rotate(-60deg) scale(.4);transition:transform .42s var(--spring),opacity .12s}
 .t-board:hover::before,.t-board.tvpick::before{opacity:1;transform:rotate(10deg)}
@@ -184,7 +184,7 @@ li.done .chk,.wk.done .chk{border:0;background:var(--star) center/21px 26px no-r
 .t-board .btx.sm{font-size:23px}
 .t-board .bt{font-size:14px;font-weight:600;line-height:1.18;letter-spacing:.035em}
 .t-board.sel .bx{box-shadow:0 0 0 2px var(--ln),0 0 0 6px var(--pink)}
-.bx[data-pm="navy"]{--bxc:#1238a0;--bxi:#f2f5f6}.bx[data-pm="pink"]{--bxc:#e3a0bc;--bxi:#0c2468}.bx[data-pm="gold"]{--bxc:#e3b53c;--bxi:#0c2468}
+.bx[data-pm="navy"]{--bxc:#2049b6;--bxi:#f2f5f6}.bx[data-pm="pink"]{--bxc:#e3a0bc;--bxi:#0c2468}.bx[data-pm="gold"]{--bxc:#e3b53c;--bxi:#0c2468}
 .bx[data-pm="red"]{--bxc:#b5383a;--bxi:#f2f5f6}.bx[data-pm="rust"]{--bxc:#d9773f;--bxi:#0c2468}.bx[data-pm="olive"]{--bxc:#8a9650;--bxi:#0c2468}
 .bx[data-pm="teal"]{--bxc:#4f7d8f;--bxi:#f2f5f6}.bx[data-pm="sky"]{--bxc:#9dbfd3;--bxi:#0c2468}.bx[data-pm="plum"]{--bxc:#6c4a74;--bxi:#f2f5f6}.bx[data-pm="cream"]{--bxc:#dfe5ee;--bxi:#0c2468}
 
@@ -341,7 +341,7 @@ li.done .chk,.wk.done .chk{border:0;background:var(--star) center/21px 26px no-r
 #vwBody .vw-msg{color:var(--cream);font-size:16px}
 
 /* ---------- front door ---------- */
-#landing{background:#1238a0;color:#f2f5f6;grid-template:minmax(0,1fr)/minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:32px max(6vw,28px);--ink:#f2f5f6;--muted:#d5d9e0;--ln:#f2f5f6;--accent:#f2f5f6;--accent-ink:#0c2468;overflow:auto}
+#landing{background:#2049b6;color:#f2f5f6;grid-template:minmax(0,1fr)/minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:32px max(6vw,28px);--ink:#f2f5f6;--muted:#d5d9e0;--ln:#f2f5f6;--accent:#f2f5f6;--accent-ink:#0c2468;overflow:auto}
 #landing .box{background:none;box-shadow:none;border-radius:0;padding:0;max-width:560px;gap:18px;justify-self:end;width:100%}
 #landing .box::before{content:"Pink Moose Productions";justify-self:start;font:400 14px/1 var(--h);letter-spacing:.1em;text-transform:uppercase;background:var(--pink);color:var(--navy);border-radius:99px;padding:9px 16px}
 #landing h1{font:700 clamp(64px,8.6vw,128px)/.98 var(--h);text-transform:uppercase;letter-spacing:.005em;margin:6px 0 0 -3px}
@@ -427,8 +427,8 @@ html.iphone[data-theme="dark"]{--bg:#121724}
 .iphone #mbar,.iphone #selbar:not([hidden]){background:var(--chrome);border-top:2px solid var(--chrome-edge);position:relative;z-index:3}
 .iphone #mbar{--bar:58px}
 .iphone #mbar button{color:var(--cream);font:500 11px/1 var(--h);letter-spacing:.09em;text-transform:uppercase;gap:5px}
-.iphone #mbar button[data-k="more"]{color:var(--pink)}
-.iphone #selbar button{color:var(--cream)}.iphone #selbar .danger{color:#ff9d92}.iphone #selbar [data-act="done"]{color:var(--pink);font-size:15px}
+.iphone #mbar button[data-k="more"]{color:var(--cream)}.iphone #mbar button[data-k="more"] svg{color:var(--pink)}
+.iphone #selbar button{color:var(--cream)}.iphone #selbar .danger{color:#ffb8b0}.iphone #selbar [data-act="done"]{color:var(--cream);font-size:15px}
 .iphone #selbar .dot{box-shadow:0 0 0 1.5px var(--cream)}.iphone #selbar .dot.on{box-shadow:0 0 0 2px var(--chrome),0 0 0 4.5px var(--pink)}
 .iphone #mback:not([hidden]){background:rgba(20,24,34,.6)}
 .iphone #msheet:not([hidden]){border-radius:22px 22px 0 0;box-shadow:0 0 0 2px var(--ln)}
@@ -444,7 +444,7 @@ html.iphone[data-theme="dark"] #msheet{background:#1c243b!important}
 .iphone #sheet .sh .btn,.iphone #mfindx{color:var(--ink);font:600 16px var(--h);letter-spacing:.06em;text-transform:uppercase}
 .iphone #cmdk input{border-radius:99px;background:var(--solid);box-shadow:inset 0 0 0 1.5px var(--ln);padding:10px 18px;border:0}
 .iphone #empty .box{border-radius:0}
-.iphone #landing{background:#1238a0;padding:28px 24px;align-content:center}
+.iphone #landing{background:#2049b6;padding:28px 24px;align-content:center}
 #landing input{font-family:var(--f);color:#f2f5f6}#landing input::placeholder{color:#c9cfd9;opacity:1}
 .iphone #landing h1{font-size:76px}.iphone #landing p{font-size:18px}
 #pasteLink input{border-radius:99px;background:rgba(242,245,246,.14);box-shadow:inset 0 0 0 1.5px var(--ln);padding:12px 20px}
