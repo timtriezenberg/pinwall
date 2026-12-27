@@ -43,7 +43,7 @@
 
   /* the phone's status bar matches the navy bar under it */
   if (root.classList.contains('iphone')) {
-    const paint = () => { const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = dark ? '#0b1020' : '#1238a0'; }); };
+    const paint = () => { const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = dark ? '#0b1020' : '#2049b6'; }); };
     new MutationObserver(() => setTimeout(paint)).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); paint();
     const t = $('#mtitle'), up = $('#mup'); const home = () => t.classList.toggle('pmhome', up.hidden);
     new MutationObserver(home).observe(up, { attributes: true, attributeFilter: ['hidden'] }); home();
