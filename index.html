@@ -543,6 +543,94 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card.dragging{transform:translate3d(var(--dx,0px),var(--dy,0px),0)}}
 
+/* ---------- TV mode, TADAS on the TV, backups ----------
+   --u is one pixel on a 1920 x 1080 screen, so everything keeps its size relative to the TV. */
+:root{--u:min(100vh / 1080,100vw / 1920)}
+#tvtop,#tvbar,#tvw .tcol,#bk .box{background:radial-gradient(260px circle at var(--mx,18%) var(--my,-20%),var(--shine),transparent 62%),var(--glass-2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--g-shadow);border:0}
+#tvtop,#tvbar{display:none}
+.tv #top,.tv #tools,.tv #zoom,.tv #banner,.tv #nameCard,.tv #selbar,.tv #hint,.tv .rz{display:none!important}
+.tv #tvtop{display:flex;align-items:center;gap:calc(var(--u)*14);position:absolute;left:calc(var(--u)*28);top:calc(var(--u)*22);max-width:calc(100% - var(--u)*56);height:calc(var(--u)*62);padding:0 calc(var(--u)*26);border-radius:99px;z-index:24;font-size:calc(var(--u)*30);font-weight:700;letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
+#tvtop b{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#tvtop span{color:var(--muted);font-weight:500;font-size:calc(var(--u)*24);letter-spacing:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+#tvtop i{display:flex;gap:calc(var(--u)*7);flex:none}
+#tvtop i:empty{display:none}
+#tvtop i u{width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:99px;background:var(--muted);opacity:.35;transition:width .3s var(--ease),opacity .3s}
+#tvtop i u.on{width:calc(var(--u)*30);background:var(--accent);opacity:1}
+.tv #tvbar{display:flex;align-items:center;gap:calc(var(--u)*6);position:absolute;left:50%;bottom:calc(var(--u)*26);transform:translateX(-50%);max-width:calc(100% - var(--u)*40);padding:calc(var(--u)*8);border-radius:99px;z-index:76;transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.tv.idle #tvbar{opacity:0;transform:translateX(-50%) translateY(calc(var(--u)*30));pointer-events:none}
+.tv.idle,.tv.idle *{cursor:none!important}
+#tvbar button{border:0;background:none;color:var(--ink);height:calc(var(--u)*58);min-width:calc(var(--u)*58);padding:0 calc(var(--u)*20);border-radius:99px;font-size:calc(var(--u)*23);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--u)*10);white-space:nowrap;transition:background .18s,transform .3s var(--spring)}
+#tvbar button:hover,#tvbar button:focus-visible{background:var(--card-2)}
+#tvbar button:active{transform:scale(.94)}
+#tvbar button.on{background:var(--accent);color:var(--accent-ink)}
+#tvbar button.on kbd{background:rgba(255,255,255,.25);color:inherit}
+#tvbar svg{width:calc(var(--u)*26);height:calc(var(--u)*26);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#tvbar kbd{font:600 calc(var(--u)*17) var(--f);color:var(--muted);background:var(--card-2);border-radius:calc(var(--u)*7);padding:calc(var(--u)*2) calc(var(--u)*9)}
+#tvbar .sep{width:1px;height:calc(var(--u)*34);background:var(--edge);flex:none;margin:0 calc(var(--u)*4)}
+#tvbar .icb{padding:0}
+.tv .card{transition:box-shadow .2s var(--ease),left .24s var(--ease),top .24s var(--ease)}
+.tv .t-board{cursor:pointer}
+.tv .card.tvpick,.tv .t-board.tvpick .bx{box-shadow:0 0 0 3px var(--bg),0 0 0 7px var(--accent)}
+.tv .col-list .t-board.tvpick{box-shadow:0 0 0 4px var(--accent)!important}
+.tv .t-board.tvpick .bx{transform:scale(1.08)}
+.tv .who.none{opacity:0}.tv .t-todo li:hover .who.none{opacity:.75}
+.tv #toast{font-size:calc(var(--u)*25);padding:calc(var(--u)*16) calc(var(--u)*28);bottom:calc(var(--u)*120)}
+.tv #empty .row,.tv #empty p{display:none}
+.tv #empty h2{font-size:calc(var(--u)*34)}
+.tv .pop{max-width:none}
+.tv .pop .mi b{font-size:calc(var(--u)*24)}.tv .pop .mi small{font-size:calc(var(--u)*18)}
+.tv .pop .mi{padding:calc(var(--u)*12) calc(var(--u)*14)}
+.tv .asg{width:calc(var(--u)*470)}
+.tv .asg .names button,.tv .asg .days button,.tv .asg input,.tv .asg .end button{font-size:calc(var(--u)*22)!important;padding:calc(var(--u)*8) calc(var(--u)*17)!important}
+.tv #cmdk .box{width:min(calc(var(--u)*1000),94vw)}
+.tv #cmdk input{font-size:calc(var(--u)*30)}
+.tv #cmdk .mi b{font-size:calc(var(--u)*25)}.tv #cmdk .mi small{font-size:calc(var(--u)*18)}
+
+#tvw{position:absolute;inset:0;z-index:71;background:var(--wash),var(--bg);display:flex;flex-direction:column;gap:calc(var(--u)*20);padding:calc(var(--u)*30) calc(var(--u)*34) calc(var(--u)*30);animation:tvin .28s var(--ease)}
+@keyframes tvin{from{opacity:0;transform:scale(.985)}}
+#tvw .th{display:flex;align-items:center;gap:calc(var(--u)*18);flex:none}
+#tvw h2{margin:0;font-size:calc(var(--u)*46);letter-spacing:-.03em;font-weight:700;flex:1;min-width:0;white-space:nowrap}
+#tvw h2 small{font-size:calc(var(--u)*25);font-weight:500;color:var(--muted);letter-spacing:0;margin-left:calc(var(--u)*14)}
+#tvw .th .btn{font-size:calc(var(--u)*22);padding:calc(var(--u)*13) calc(var(--u)*26)}
+#tvgrid{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:grid;gap:calc(var(--u)*18);grid-auto-rows:minmax(min-content,1fr);margin:calc(var(--u)*-10);padding:calc(var(--u)*10)}
+#tvgrid::-webkit-scrollbar{display:none}
+.tcol{border-radius:calc(var(--u)*28);padding:calc(var(--u)*20) calc(var(--u)*18) calc(var(--u)*12);display:flex;flex-direction:column;gap:calc(var(--u)*7);min-width:0}
+.tcol .tn{display:flex;align-items:center;gap:calc(var(--u)*13);font-size:calc(var(--u)*32);font-weight:700;letter-spacing:-.02em;padding:0 calc(var(--u)*6) calc(var(--u)*6)}
+.tcol .tn i{width:calc(var(--u)*17);height:calc(var(--u)*17);border-radius:50%;flex:none}
+.tcol .tn b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcol .tn small{font-size:calc(var(--u)*22);font-weight:600;color:var(--muted)}
+.tcol .tl{flex:1;font-size:calc(var(--u)*30);font-weight:500;line-height:1.36;overflow-wrap:anywhere;white-space:pre-wrap;min-height:1.36em;padding:calc(var(--u)*4) calc(var(--u)*8);border-radius:calc(var(--u)*14);cursor:text;user-select:text;-webkit-user-select:text}
+.tcol .tl:focus{outline:none;background:var(--accent-soft)}
+.tcol.none .tn{opacity:.5}
+.tcol:focus-within{box-shadow:var(--g-shadow),0 0 0 calc(var(--u)*3) var(--accent)}
+#tvw .tmsg{color:var(--muted);font-size:calc(var(--u)*25);line-height:1.5;padding:calc(var(--u)*8)}
+@media (max-width:900px){:root{--u:.7px}#tvgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;grid-auto-rows:min-content}#tvw h2 small{display:block;margin:0}}
+
+#bk{position:absolute;inset:0;z-index:72;background:rgba(20,24,50,.16);display:flex;justify-content:center;align-items:flex-start;padding:max(74px,calc(env(safe-area-inset-top,0px) + 74px)) 14px 14px}
+#bk .box{width:min(620px,100%);max-height:100%;border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px;min-height:0;animation:popin .24s var(--spring)}
+#bk .bh{display:flex;align-items:center;gap:6px}
+#bk h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+#bk h2 small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
+#bkbody{overflow-y:auto;min-height:0;scrollbar-width:thin;margin:0 -6px;padding:0 6px;display:flex;flex-direction:column;gap:5px}
+#bk .bs{font-size:12px;font-weight:700;color:var(--muted);padding:12px 4px 3px}
+#bk .br{display:flex;align-items:center;gap:10px;background:var(--card);border:0;color:inherit;border-radius:13px;padding:10px 12px;box-shadow:0 0 0 .5px var(--edge);text-align:left;width:100%;flex:none}
+#bk button.br{cursor:pointer}
+#bk button.br:hover{background:var(--accent-soft)}
+#bk .br span{flex:1;min-width:0}
+#bk .br b{display:block;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+#bk .br small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+#bk .br .btn{flex:none}
+#bk .note{color:var(--muted);line-height:1.55;padding:6px 4px;margin:0}
+#bk .acts{display:flex;gap:8px;flex-wrap:wrap}
+#bk input{border:0;background:var(--card-2);color:var(--ink);border-radius:99px;padding:9px 15px;font:inherit;min-width:0;flex:none}
+.iphone #bk{background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(12px + var(--safeb));z-index:62;animation:mpage .3s cubic-bezier(.2,.85,.25,1)}
+.iphone #bk .box{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none}
+.iphone #bk h2{font-size:24px}.iphone #bk h2 small,.iphone #bk .br small,.iphone #bk .bs{font-size:14px}
+.iphone #bk .br b{font-size:17px}.iphone #bk .hbtn{font-size:17px;color:var(--accent);font-weight:600}
+.iphone #bk .btn{font-size:16px}.iphone #bk input{font-size:16px}
+/* a laptop: the last three buttons keep only their icon, so the board names have room */
+@media (max-width:1400px){#btnShare .lbl,#btnImport .lbl,#btnExport .lbl,#btnFind kbd{display:none}}
+
 /* ---------- iPhone only: laid out like an app ----------
    Top bar, cards, bottom bar are stacked, so nothing ever sits on top of the cards. */
 #mtop,#mstrip,#mbar,#mback,#msheet{display:none}
@@ -725,10 +813,11 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
       <button class="hbtn" id="btnMail" type="button" title="Turn this week’s TADAS note into an email" aria-label="Email TADAS"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg><span class="lbl">Email TADAS</span></button>
       <button class="hbtn" id="btnTadasMore" type="button" title="Addresses and My week" aria-label="More for TADAS"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
       <button class="hbtn" id="btnFind" type="button" title="Quick find"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="lbl">Search</span><kbd id="findKey">Ctrl K</kbd></button>
+      <button class="hbtn" id="btnTV" type="button" title="Fill the screen, with text you can read from the couch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7"/></svg><span class="lbl">TV</span></button>
       <button class="hbtn" id="btnTheme" type="button" title="Light or dark" aria-label="Light or dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
-      <button class="hbtn" id="btnShare" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="lbl">Copy link</span></button>
-      <button class="hbtn" id="btnImport" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><span class="lbl">Import</span></button>
-      <button class="hbtn" id="btnExport" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4M4 17v3h16v-3"/></svg><span class="lbl">Export</span></button>
+      <button class="hbtn" id="btnShare" type="button" title="Copy link" aria-label="Copy link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="lbl">Copy link</span></button>
+      <button class="hbtn" id="btnImport" type="button" title="Import" aria-label="Import"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><span class="lbl">Import</span></button>
+      <button class="hbtn" id="btnExport" type="button" title="Export" aria-label="Export"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4M4 17v3h16v-3"/></svg><span class="lbl">Export</span></button>
     </div>
   </header>
 
@@ -782,6 +871,7 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
   <div id="exportMenu" hidden>
     <button type="button" data-x="md">Markdown<small>This board as a text document</small></button>
     <button type="button" data-x="json">Backup (.json)<small>This board and everything inside it</small></button>
+    <button type="button" data-x="bk">Daily backups<small>Bring back deleted boards and cards</small></button>
   </div>
   <div id="toast" hidden></div>
   <div id="sheet" role="dialog" aria-label="Row details" hidden></div>
@@ -799,6 +889,32 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
     <label>Sends it <select id="mailFrom"></select></label>
     <div class="mb"><button type="button" class="btn primary" id="mailSave">Save</button><button type="button" class="btn" id="mailLink">Copy setup link</button></div>
     <p>These stay in this browser and are never put on the boards. To email TADAS from another device, copy the setup link and open it there once. The link holds the addresses, so share it only with your team.</p>
+  </div></div>
+  <div id="tvtop" aria-live="polite"></div>
+  <div id="tvw" hidden role="dialog" aria-label="TADAS">
+    <div class="th"><h2>TADAS<small id="tvwsub"></small></h2><button class="btn" id="tvwprev" type="button" title="Left arrow">‹ Week before</button><button class="btn" id="tvwnext" type="button" title="Right arrow">Week after ›</button><button class="btn primary" id="tvwmake" type="button" hidden>Start this week’s TADAS</button><button class="btn" id="tvwmail" type="button">Email TADAS</button><button class="btn" id="tvwopen" type="button">Show the note</button><button class="btn" id="tvwclose" type="button">Done</button></div>
+    <div id="tvgrid"></div>
+  </div>
+  <nav id="tvbar" aria-label="TV controls">
+    <button type="button" class="icb" data-t="prev" title="Board before (left arrow)" aria-label="Board before"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="icb" data-t="next" title="Next board (right arrow)" aria-label="Next board"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="sep"></span>
+    <button type="button" class="icb" data-t="up" title="Part above (up arrow)" aria-label="Part above"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+    <button type="button" class="icb" data-t="down" title="Next part of this board (down arrow or space)" aria-label="Next part of this board"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+    <span class="sep"></span>
+    <button type="button" data-t="week">TADAS <kbd>W</kbd></button>
+    <button type="button" data-t="meet">Meeting <kbd>M</kbd></button>
+    <button type="button" data-t="find">Boards <kbd>B</kbd></button>
+    <span class="sep"></span>
+    <button type="button" class="icb" data-t="small" title="Smaller text (minus)" aria-label="Smaller text" style="font-size:calc(var(--u)*20)">A</button>
+    <button type="button" class="icb" data-t="big" title="Bigger text (plus)" aria-label="Bigger text" style="font-size:calc(var(--u)*31)">A</button>
+    <button type="button" class="icb" data-t="all" title="See the whole board (0)" aria-label="See the whole board"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
+    <span class="sep"></span>
+    <button type="button" data-t="exit">Exit <kbd>Esc</kbd></button>
+  </nav>
+  <div id="bk" hidden><div class="box" role="dialog" aria-label="Backups">
+    <div class="bh"><button class="hbtn" id="bkback" type="button" hidden aria-label="Back">‹ Back</button><h2><span id="bktitle">Backups</span><small id="bksub"></small></h2><button class="hbtn" id="bkclose" type="button">Done</button></div>
+    <div id="bkbody"></div>
   </div></div>
   <datalist id="ppl"></datalist>
   <div id="nameCard" hidden><b>What should your team call you?</b><div class="r"><input id="nameIn" type="text" maxlength="40" placeholder="Your name" autocomplete="name"><button class="btn primary" id="nameSave" type="button">Save</button></div></div>
@@ -974,7 +1090,13 @@ function fsBackend(fs, W) {
     subItems(b, cb, err) { return fs.collection(`${root}/boards/${b}/items`).onSnapshot({ includeMetadataChanges: true }, sn => cb(mapCh(sn), sn.metadata), e => err && err(normErr(e))); },
     getItems(b) { return fs.collection(`${root}/boards/${b}/items`).get().then(sn => sn.docs.map(d => [d.id, d.data()])); },
     getItem(b, i) { return iref(b, i).get().then(d => d.exists ? d.data() : null).catch(e => { throw normErr(e); }); },
-    getTasks(b) { return fs.collection(`${root}/boards/${b}/items`).where('type', 'in', TASKTYPES).get().then(sn => sn.docs.map(d => [d.id, d.data()])).catch(e => { throw normErr(e); }); },
+    getTasks(b, types = TASKTYPES) { return fs.collection(`${root}/boards/${b}/items`).where('type', 'in', types).get().then(sn => sn.docs.map(d => [d.id, d.data()])).catch(e => { throw normErr(e); }); },
+    /* these two only ever add: if something with that id is already there, it is left as it is */
+    createItem: (b, i, d) => fs.runTransaction(async tx => { if ((await tx.get(iref(b, i))).exists) return false; tx.set(iref(b, i), d); return true; }).catch(e => { throw normErr(e); }),
+    createBoard: (i, d, items) => fs.runTransaction(async tx => { const r = fs.doc(`${root}/boards/${i}`); if ((await tx.get(r)).exists) return false; tx.set(r, d); for (const [k, v] of Object.entries(items || {})) tx.set(iref(i, k), v); return true; }).catch(e => { throw normErr(e); }),
+    /* change a card starting from its newest version, so nobody else's typing is lost */
+    changeItem: (b, i, fn) => fs.runTransaction(async tx => { const s = await tx.get(iref(b, i)); const p = s.exists ? fn(s.data()) : null; if (!p) return false; tx.update(iref(b, i), p); return true; }).catch(e => { throw normErr(e); }),
+    watchItem: (b, i, cb) => iref(b, i).onSnapshot(s => cb(s.exists ? s.data() : null), () => cb(null)),
     mergeItem: (b, i, d) => iref(b, i).set(d, { merge: true }).catch(e => { throw normErr(e); }),
     setItem: (b, i, d) => iref(b, i).set(d).catch(e => { throw normErr(e); }),
     updItem: (b, i, d) => iref(b, i).update(d).catch(e => { throw normErr(e); }),
@@ -1023,7 +1145,11 @@ function localBackend() {
     subItems(b, cb) { subs.items[b] = cb; later(() => cb(Object.entries(st.items[b] || {}).map(([id, data]) => ({ type: 'added', id, data })), { fromCache: false })); return () => delete subs.items[b]; },
     async getItems(b) { return Object.entries(st.items[b] || {}).map(([i, d]) => [i, clone(d)]); },
     async getItem(b, i) { const d = (st.items[b] || {})[i]; return d ? clone(d) : null; },
-    async getTasks(b) { return Object.entries(st.items[b] || {}).filter(([, d]) => TASKTYPES.includes(d.type)).map(([i, d]) => [i, clone(d)]); },
+    async getTasks(b, types = TASKTYPES) { return Object.entries(st.items[b] || {}).filter(([, d]) => types.includes(d.type)).map(([i, d]) => [i, clone(d)]); },
+    async createItem(b, i, d) { if ((st.items[b] || {})[i]) return false; await this.setItem(b, i, d); return true; },
+    async createBoard(i, d, items) { if (st.boards[i]) return false; await this.setBoard(i, d); for (const [k, v] of Object.entries(items || {})) await this.setItem(i, k, v); return true; },
+    async changeItem(b, i, fn) { const cur = await this.getItem(b, i), p = cur && fn(cur); if (!p) return false; await this.updItem(b, i, p); return true; },
+    watchItem(b, i, cb) { const f = () => this.getItem(b, i).then(cb); f(); const t = setInterval(f, 1500); return () => clearInterval(t); },
     async mergeItem(b, i, d) { return this.setItem(b, i, d); },
     async setItem(b, i, d) { const box = st.items[b] = st.items[b] || {}; const t = i in box ? 'modified' : 'added'; box[i] = clone(d); save(); emit(b, [{ type: t, id: i, data: clone(d) }]); },
     async updItem(b, i, d) { const box = st.items[b] || {}; if (!box[i]) throw { code: 'invalid_argument' }; const next = clone(box[i]); for (const [k, v] of Object.entries(clone(d))) setPath(next, k, v); box[i] = next; save(); emit(b, [{ type: 'modified', id: i, data: clone(box[i]) }]); },
@@ -1142,7 +1268,7 @@ function applyView() {
   vp.style.backgroundSize = `${26 * v.z}px ${26 * v.z}px`; vp.style.backgroundPosition = `${v.x}px ${v.y}px`;
   $('#zPct').textContent = Math.round(v.z * 100) + '%'; saveViewSoon();
 }
-let svT; function saveViewSoon() { clearTimeout(svT); svT = setTimeout(() => lsSet('pinwall-view2-' + S.board, S.view), 400); }
+let svT; function saveViewSoon() { clearTimeout(svT); if (TV.on) return; svT = setTimeout(() => lsSet('pinwall-view2-' + S.board, S.view), 400); }
 function toWorld(cx, cy) { const r = vp.getBoundingClientRect(); return { x: (cx - r.left - S.view.x) / S.view.z, y: (cy - r.top - S.view.y) / S.view.z }; }
 function zoomAt(cx, cy, nz, smooth) {
   nz = Math.min(3, Math.max(0.15, nz)); const r = vp.getBoundingClientRect(); const px = cx - r.left, py = cy - r.top;
@@ -1481,6 +1607,7 @@ let spaceDown = false; const touches = new Map(); let pinch = null; let lastTap 
 vp.addEventListener('pointerdown', e => {
   if (IPHONE) return; /* the phone scrolls natively; taps are handled on click */
   if (e.pointerType === 'touch') { touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (touches.size === 2) { startPinch(); return; } }
+  if (TV.on && tvPointer(e)) return;
   if (e.target.closest('#selbar,#zoom,#empty .box,#banner,#hint,#lblEdit')) return;
   const edt = e.target.closest('[contenteditable="true"],[contenteditable="plaintext-only"]'); if (edt) return;
   if (e.target.closest('a[href],video')) return;
@@ -1899,9 +2026,9 @@ function renderCrumbs() {
   document.title = S.board === 'home' ? 'Timinote' : boardTitle(S.board) + ' · Timinote';
 }
 $('#crumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openBoard(b.dataset.b); });
-function parseHash() { const m = /^#([A-Za-z0-9]{20,64})(?:\/b-([A-Za-z0-9_-]+)|\/week(?:-([^\/#]{1,120}))?)?$/.exec(location.hash); if (!m) return null; let who = ''; try { who = decodeURIComponent(m[3] || ''); } catch {} return { w: m[1], b: m[2] || 'home', week: /\/week/.test(location.hash) ? who : null }; }
+function parseHash() { const m = /^#([A-Za-z0-9]{20,64})(?:\/b-([A-Za-z0-9_-]+)|\/week(?:-([^\/#]{1,120}))?|\/tv)?$/.exec(location.hash); if (!m) return null; let who = ''; try { who = decodeURIComponent(m[3] || ''); } catch {} return { w: m[1], b: m[2] || 'home', week: /\/week/.test(location.hash) ? who : null, tv: /^#\w+\/tv$/.test(location.hash) }; }
 function openBoard(id) { if (!id || !S.W) return; const h = '#' + S.W + (id === 'home' ? '' : '/b-' + id); if (location.hash === h) { if (S.board !== id) go(id); } else location.hash = h; }
-addEventListener('hashchange', () => { const p = parseHash(); if (!p || p.w !== S.W) { location.reload(); return; } if (p.week !== null) { history.replaceState(null, '', '#' + S.W + (S.board === 'home' ? '' : '/b-' + S.board)); openWeek(p.week); return; } closeWeek(); go(p.b); });
+addEventListener('hashchange', () => { const p = parseHash(); if (!p || p.w !== S.W) { location.reload(); return; } if (p.week !== null) { history.replaceState(null, '', '#' + S.W + (S.board === 'home' ? '' : '/b-' + S.board)); openWeek(p.week); return; } if (p.tv) { history.replaceState(null, '', '#' + S.W + (S.board === 'home' ? '' : '/b-' + S.board)); tvEnter(); return; } closeWeek(); go(p.b); });
 function boardFromHash() { const p = parseHash(); return p ? p.b : 'home'; }
 let loadT;
 function go(bid) {
@@ -1933,8 +2060,8 @@ function go(bid) {
     else if (S.items.size) S.loaded = true;
     renderMany(touch); refreshSheet();
     if (S.loaded) { S.ready = true; world.classList.remove('loading'); }
-    if (first && S.loaded) { first = false; if (IPHONE) vp.scrollTop = phoneScroll.get(bid) || 0; else if (!hadView && S.items.size && !S.flash) requestAnimationFrame(() => fit()); }
-    if (S.flash && S.els.has(S.flash)) { const f = S.flash; S.flash = null; setTimeout(() => centerOn(f), 60); }
+    if (first && S.loaded) { first = false; if (IPHONE) vp.scrollTop = phoneScroll.get(bid) || 0; else if (TV.on) { if (!S.flash) tvArrive(); } else if (!hadView && S.items.size && !S.flash) requestAnimationFrame(() => fit()); }
+    if (S.flash && S.els.has(S.flash)) { const f = S.flash; S.flash = null; if (TV.on) { TV.moved = true; TV.stops = tvStops(); tvTitle(); } setTimeout(() => centerOn(f), 60); }
   }, err => { clearTimeout(loadT); S.loaded = true; world.classList.remove('loading'); updateEmpty(); if (err.code === 'revoked') setReadOnly(true); else setSync('warn', 'Disconnected — reload to reconnect'); });
   sendPresence();
 }
@@ -2060,6 +2187,7 @@ $('#exportMenu').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; $('#exportMenu').hidden = true;
   const name = boardTitle(S.board).replace(/[^\w\- ]+/g, '').trim() || 'board';
   try {
+    if (b.dataset.x === 'bk') return openBackups();
     if (b.dataset.x === 'md') saveFile(name + '.md', boardToMd(S.board, [...S.items]), 'text/markdown');
     else { toast('Collecting boards…', 10000); const data = await collectTree(S.board); hideToast(); saveFile(name + '.json', JSON.stringify(data), 'application/json'); }
   } catch (err) { if (err && err.code !== 'declined') toast('Export failed. Try again.'); }
@@ -2358,7 +2486,7 @@ function fling(vx, vy) {
 function centerOn(id) {
   const el = S.els.get(id); if (!el) return; if (S.items.get(id)?.type === 'tadas') return showTadas(id);
   if (IPHONE) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 3000); return; }
-  const r = worldRect(el), v = vp.getBoundingClientRect(), z = Math.min(1, Math.max(S.view.z, .7));
+  const r = worldRect(el), v = vp.getBoundingClientRect(), z = TV.on ? 2 * tvU() * TV.boost : Math.min(1, Math.max(S.view.z, .7));
   glideTo({ z, x: v.width / 2 - (r.x + r.w / 2) * z, y: v.height / 2 - (r.y + Math.min(r.h, v.height / z * .6) / 2) * z });
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 3000);
 }
@@ -2774,7 +2902,7 @@ function actions() {
   const at = () => { const c = viewCenter(); return { x: c.x - 150, y: c.y - 60 }; };
   const list = [];
   if (S.canWrite) for (const i of INSERTS) if (i.k !== 'upload') list.push({ icon: i.icon, label: 'New ' + i.label.toLowerCase(), sub: i.sub, run: () => addAt(i.k, at()) });
-  list.push({ icon: '☑', label: 'TADAS', sub: 'This week’s note, with a line for each person', run: () => openTadas() }, { icon: '✉', label: 'Email TADAS', sub: 'Turn this week’s note into an email', run: () => emailTadas() }, { icon: '@', label: 'TADAS addresses', sub: 'Who gets the email, on this device', run: () => openAddresses() }, { icon: '☰', label: 'My week', sub: 'To-dos with a person or a date, from every board', run: () => openWeek() }, { icon: '⤢', label: 'Zoom to fit', run: () => fit(true) }, { icon: '◑', label: 'Switch light or dark', run: toggleTheme }, { icon: '⛓', label: 'Copy team link', run: () => $('#btnShare').click() });
+  list.push({ icon: '☑', label: 'TADAS', sub: 'This week’s note, with a line for each person', run: () => openTadas() }, { icon: '✉', label: 'Email TADAS', sub: 'Turn this week’s note into an email', run: () => emailTadas() }, { icon: '@', label: 'TADAS addresses', sub: 'Who gets the email, on this device', run: () => openAddresses() }, { icon: '☰', label: 'My week', sub: 'To-dos with a person or a date, from every board', run: () => openWeek() }, { icon: '⤢', label: 'Zoom to fit', run: () => TV.on ? TVDO.all() : fit(true) }, ...(IPHONE ? [] : [{ icon: '▭', label: 'TV mode', sub: 'Big text for the TV', run: tvEnter }]), { icon: '◷', label: 'Meeting board', sub: 'Agenda, topics and decisions for Monday', run: () => openMeetingMenu() }, { icon: '↺', label: 'Daily backups', sub: 'Bring back deleted boards and cards', run: openBackups }, { icon: '◑', label: 'Switch light or dark', run: toggleTheme }, { icon: '⛓', label: 'Copy team link', run: () => $('#btnShare').click() });
   return list;
 }
 function findResults(q) {
@@ -3011,7 +3139,7 @@ function showTadas(id) {
   const el = S.els.get(id); if (!el) return;
   if (IPHONE) return el.scrollIntoView({ block: 'start', behavior: 'smooth' });
   /* big enough to read from across the room */
-  const r = worldRect(el), v = vp.getBoundingClientRect(), L = isPhone() ? 10 : 100, T = 122, z = Math.min(1.7, Math.max(.4, Math.min((v.width - L - 24) / r.w, (v.height - T - 70) / r.h)));
+  const r = worldRect(el), v = vp.getBoundingClientRect(), L = isPhone() ? 10 : 100, T = 122, z = Math.min(TV.on ? 2.2 * tvU() : 1.7, Math.max(.4, Math.min((v.width - L - 24) / r.w, (v.height - T - 70) / r.h)));
   glideTo({ z, x: L + (v.width - L - r.w * z) / 2 - r.x * z, y: T + Math.max(0, (v.height - T - 70 - r.h * z) / 2) - r.y * z });
 }
 /* the note grew past the bottom of the screen: step back so all of it shows */
@@ -3032,7 +3160,7 @@ async function openTadas() {
   const boxes = IPHONE ? [] : [...itemsL.children].filter(e => e.dataset.id).map(worldRect), hits = boxes.some(b => b.x < pos.x + W + 20 && b.x + b.w > pos.x - 20 && b.y < pos.y + H + 20 && b.y + b.h > pos.y - 20);
   if (IPHONE) Object.assign(pos, phoneSpot()); else if (hits) { pos.x = Math.round(Math.min(...boxes.map(b => b.x)) - W - 60); pos.y = Math.round(Math.min(...boxes.map(b => b.y))); }
   const id = create({ type: 'tadas', ...pos, z: maxZ() + 1, w: W, wk, p: {} });
-  const rec = { tadas: { wk, b: S.board, i: id } }; S.boards.set('home', { ...(S.boards.get('home') || {}), ...rec }); wBoard('home', 'upd', rec);
+  const spot = { wk, b: S.board, i: id }, rec = { tadas: spot, tadasLog: { ...(S.boards.get('home')?.tadasLog || {}), [wk]: spot } }; S.boards.set('home', { ...(S.boards.get('home') || {}), ...rec }); wBoard('home', 'upd', rec);
   requestAnimationFrame(() => { showTadas(id); const f = !IPHONE && S.els.get(id)?.querySelector('[data-f]'); if (f) enterEdit(f); });
 }
 function addTadasName(btn) {
@@ -3210,11 +3338,13 @@ function phoneMenu() {
   openMSheet(`<div class="list"><button data-k="tadas">TADAS</button><button data-k="mail">Email TADAS</button><button data-k="addr">TADAS addresses</button><button data-k="week">My week</button></div>
     <div class="list"><button data-k="undo"${w && S.undo.length ? '' : ' disabled'}>Undo</button>${S.board !== 'home' && w ? '<button data-k="rename">Rename this board</button>' : ''}<button data-k="share">Share team link</button></div>
     <div class="list"><button data-k="theme">Appearance<small>${dark ? 'Dark' : 'Light'}</small></button><label>Your name<input id="mname" maxlength="40" placeholder="Shown to your team" autocomplete="name" value="${esc(S.me.name || '')}"></label></div>
-    <div class="list">${w ? '<button data-k="import">Import from Milanote</button>' : ''}<button data-k="md">Export this board as text</button><button data-k="json">Save a backup</button></div>`, k => {
+    <div class="list">${w ? '<button data-k="import">Import from Milanote</button>' : ''}<button data-k="md">Export this board as text</button><button data-k="json">Save a backup</button><button data-k="meet">Meeting board</button><button data-k="bk">Daily backups</button></div>`, k => {
     if (k === 'theme') { toggleTheme(); $('#msheet [data-k="theme"] small').textContent = document.documentElement.dataset.theme === 'dark' ? 'Dark' : 'Light'; return; }
     closeMSheet();
     if (k === 'undo') undo();
     else if (k === 'week') openWeek();
+    else if (k === 'bk') openBackups();
+    else if (k === 'meet') openMeetingMenu();
     else if (k === 'tadas') openTadas();
     else if (k === 'mail') emailTadas();
     else if (k === 'addr') openAddresses();
@@ -3295,6 +3425,439 @@ if (IPHONE) {
   });
 }
 
+/* ---------- TV mode ----------
+   Fills the screen with one board at a size you can read from across the room. A board too big for that is split into parts you step through. */
+const TV = { on: false, stops: [], at: 0, all: false, boost: 1, kids: new Map(), pick: '', idleT: 0, lock: null, asked: false, down: null, was: null, moved: false, arrive: 0 };
+const tvU = () => Math.min(innerHeight / 1080, innerWidth / 1920);
+const tvLayerOpen = () => !$('#cmdk').hidden || !$('#modal').hidden || !$('#viewer').hidden || !$('#bk').hidden || !$('#week').hidden || !$('#mail').hidden || !!popEl || !!sheetRef;
+function tvEnter() {
+  if (TV.on || IPHONE || !S.W) return;
+  closePop(); closeSheet(); closeWeek(); if (S.editing) S.editing.blur(); setTool(null); S.sel.clear(); paintSel();
+  clearTimeout(svT); TV.was = { b: S.board, v: { ...(camGoal || S.view) } }; TV.on = true; TV.boost = Math.min(1.8, Math.max(.6, +lsGet('timinote-tv-size') || 1)); TV.asked = false;
+  document.documentElement.classList.add('tv'); tvFull(); tvWake(); tvAwake(); tvArrive();
+}
+function tvExit() {
+  if (!TV.on) return;
+  TV.on = false; clearTimeout(TV.idleT); tvPick(''); closeTeam(); document.documentElement.classList.remove('tv', 'idle');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  try { navigator.keyboard?.unlock?.(); } catch {}
+  if (TV.lock) { TV.lock.release().catch(() => {}); TV.lock = null; }
+  if (S.editing) S.editing.blur();
+  if (TV.was && TV.was.b === S.board) glideTo(TV.was.v); else requestAnimationFrame(() => fit());
+}
+function tvFull() {
+  const el = document.documentElement; if (document.fullscreenElement || !el.requestFullscreen) return;
+  el.requestFullscreen({ navigationUI: 'hide' }).then(() => { TV.asked = true; try { navigator.keyboard?.lock?.(['Escape'])?.catch(() => {}); } catch {} }).catch(() => {});
+}
+async function tvWake() { try { TV.lock = await navigator.wakeLock?.request('screen') || null; } catch {} }
+document.addEventListener('visibilitychange', () => { if (TV.on && !document.hidden) tvWake(); });
+document.addEventListener('fullscreenchange', () => { if (TV.on && TV.asked && !document.fullscreenElement) tvExit(); });
+/* the bar and the pointer go away when nobody is using them */
+function tvAwake() {
+  if (!TV.on) return; document.documentElement.classList.remove('idle'); clearTimeout(TV.idleT);
+  TV.idleT = setTimeout(() => { if (TV.on && !$('#tvbar').matches(':hover') && !popEl) document.documentElement.classList.add('idle'); else tvAwake(); }, 3500);
+}
+addEventListener('pointermove', tvAwake, { passive: true }); addEventListener('pointerdown', () => { if (!TV.on) return; tvAwake(); if (!TV.asked) tvFull(); }, { passive: true, capture: true });
+
+/* where the camera stops: one view if the whole board is readable, otherwise screenfuls in reading order that never cut a card in half */
+function tvStops() {
+  const u = tvU(), v = vp.getBoundingClientRect(), T = 104 * u, side = 44 * u, bot = 44 * u, W = v.width - side * 2, H = v.height - T - bot, area = { T, side, W, H };
+  const els = [...itemsL.children].filter(e => e.dataset.id); if (!els.length) return [];
+  const words = els.some(e => !e.matches('.t-board,.t-image,.t-swatch,.t-heading')), z = 1.85 * u * TV.boost * (words ? 1 : .7);
+  const rects = els.map(e => ({ e, ...worldRect(e) }));
+  const box = l => { const x = Math.min(...l.map(r => r.x)), y = Math.min(...l.map(r => r.y)); return { x, y, w: Math.max(...l.map(r => r.x + r.w)) - x, h: Math.max(...l.map(r => r.y + r.h)) - y }; };
+  const aim = (b, zz) => ({ z: zz, x: side + (W - b.w * zz) / 2 - b.x * zz, y: T + Math.max(0, (H - b.h * zz) / 2) - b.y * zz });
+  const whole = box(rects), fitZ = Math.min(W / whole.w, H / whole.h), top = Math.max(z, 2.5 * u * TV.boost);
+  if (TV.all || fitZ >= z) return [aim(whole, Math.max(.05, Math.min(fitZ, TV.all ? 2.5 * u : top)))];
+  const Vw = W / z, Vh = H / z; let todo = [];
+  for (const r of rects) {
+    if (r.h <= Vh) { todo.push(r); continue; }
+    /* a tall column is read card by card, anything else tall is read a screen at a time */
+    const kids = r.e.matches('.t-column') ? [...r.e.querySelectorAll('.col-list > .card')].map(worldRect) : [];
+    if (kids.length) { kids[0] = { ...kids[0], h: kids[0].h + kids[0].y - r.y, y: r.y }; for (const k of kids) { const p = { x: r.x, w: r.w, y: k.y, h: k.h }; if (p.h <= Vh) todo.push(p); else slice(p); } } else slice(r);
+  }
+  function slice(r) { const step = Vh * .86; for (let y = r.y; y < r.y + r.h - Vh * .14 || y === r.y; y += step) todo.push({ x: r.x, w: r.w, y, h: Math.min(Vh, r.y + r.h - y) }); }
+  const out = [];
+  while (todo.length && out.length < 150) {
+    const y0 = Math.min(...todo.map(r => r.y)), band = todo.filter(r => r.y + r.h <= y0 + Vh + 1), x0 = Math.min(...band.map(r => r.x));
+    const got = band.filter(r => r.x === x0 || r.x + r.w <= x0 + Vw + 1), set = new Set(got); out.push(aim(box(got), z)); todo = todo.filter(r => !set.has(r));
+  }
+  return out;
+}
+/* called when a board has loaded, and again shortly after, because pictures can change the size of cards */
+function tvArrive() {
+  TV.at = 0; TV.all = false; TV.moved = false; tvPick(''); const run = ++TV.arrive, b = S.board;
+  const settle = jump => { if (!TV.on || run !== TV.arrive || TV.moved || TV.at || S.editing) return; TV.stops = tvStops(); if (TV.stops[0]) { if (jump) { stopCam(); S.view = { ...TV.stops[0] }; applyView(); } else glideTo({ ...TV.stops[0] }); } tvTitle(); };
+  requestAnimationFrame(() => settle(true)); setTimeout(settle, 450); setTimeout(settle, 1600);
+  tvSiblings().then(() => { if (b === S.board) tvTitle(); }).catch(() => {});
+}
+function tvPart(d) {
+  tvPick(''); const old = TV.stops.length; TV.stops = tvStops(); TV.at = Math.min(TV.at, Math.max(0, TV.stops.length - 1));
+  /* after moving around by hand, or if the board changed, first line the current part up again */
+  const n = TV.at + d; if (n < 0 || n >= TV.stops.length) { if (TV.stops[TV.at]) glideTo({ ...TV.stops[TV.at] }); TV.moved = false; tvTitle(); return false; }
+  TV.at = n; TV.moved = false; glideTo({ ...TV.stops[n] }); tvTitle(old); return true;
+}
+function tvRefit() { TV.stops = tvStops(); TV.at = Math.min(TV.at, Math.max(0, TV.stops.length - 1)); if (TV.stops[TV.at]) glideTo({ ...TV.stops[TV.at] }); TV.moved = false; tvTitle(); }
+function tvSize(k) {
+  /* keep looking at the same place while the parts are worked out again */
+  const c = viewCenter(); TV.all = false; TV.boost = Math.min(1.8, Math.max(.6, TV.boost * k)); lsSet('timinote-tv-size', TV.boost); TV.stops = tvStops();
+  const v = vp.getBoundingClientRect(); let best = 0, near = Infinity; TV.stops.forEach((s, i) => { const d = Math.hypot((v.width / 2 - s.x) / s.z - c.x, (v.height / 2 - s.y) / s.z - c.y); if (d < near) { near = d; best = i; } });
+  TV.at = best; if (TV.stops[best]) glideTo({ ...TV.stops[best] }); TV.moved = false; tvTitle();
+}
+function tvTitle() {
+  if (!TV.on) return; const path = []; let cur = S.board, n = 0; while (cur && cur !== 'home' && n++ < 30) { cur = (S.boards.get(cur) || {}).parent || 'home'; path.unshift(boardTitle(cur)); }
+  const many = TV.stops.length > 1 && TV.stops.length <= 12 ? TV.stops.map((_, i) => `<u class="${i === TV.at ? 'on' : ''}"></u>`).join('') : '';
+  const h = `${path.length ? `<span>${esc(path[path.length - 1])} /</span>` : ''}<b>${esc(boardTitle(S.board))}</b><i>${many}</i>${TV.stops.length > 12 ? `<span>${TV.at + 1} of ${TV.stops.length}</span>` : ''}`;
+  const t = $('#tvtop'); if (t.innerHTML !== h) t.innerHTML = h;
+}
+
+/* the boards on a page, in the order you'd read them: column by column, then loose ones row by row */
+function tvOrder(items) {
+  const cols = new Map(items.filter(([, i]) => i.type === 'column')), tiles = items.filter(([, i]) => i.type === 'board' && i.ref);
+  const units = [...cols].map(([id, c]) => ({ x: c.x || 0, y: c.y || 0, l: tiles.filter(([, t]) => t.col === id).sort((a, b) => (a[1].order || 0) - (b[1].order || 0)) }));
+  for (const t of tiles) if (!cols.has(t[1].col)) units.push({ x: t[1].x || 0, y: t[1].y || 0, l: [t] });
+  units.sort((a, b) => a.y - b.y); const out = []; let row = [], y0 = 0;
+  const flush = () => { row.sort((a, b) => a.x - b.x); for (const u of row) for (const [id, t] of u.l) if (!out.some(o => o.ref === t.ref)) out.push({ id, ref: t.ref }); row = []; };
+  for (const u of units) { if (!u.l.length) continue; if (row.length && u.y > y0 + 130) flush(); if (!row.length) y0 = u.y; row.push(u); }
+  flush(); return out;
+}
+async function tvKids(b) {
+  if (b === S.board && S.loaded) return tvOrder([...S.items]);
+  const c = TV.kids.get(b); if (c && Date.now() - c.t < 120000) return c.l;
+  const l = tvOrder(await B.getTasks(b, ['board', 'column'])); TV.kids.set(b, { l, t: Date.now() }); return l;
+}
+async function tvSiblings() { const p = (S.boards.get(S.board) || {}).parent || 'home'; return S.board === 'home' ? { p: 'home', l: await tvKids('home'), i: -1 } : await tvKids(p).then(l => ({ p, l, i: l.findIndex(k => k.ref === S.board) })); }
+async function tvBoard(d) {
+  tvPick(''); const from = S.board; let s; try { s = await tvSiblings(); } catch { return toast('Can’t reach the other boards right now.'); }
+  if (!TV.on || S.board !== from) return;
+  if (s.i < 0 && from !== 'home') return d < 0 ? openBoard(s.p) : toast('No more boards here');
+  const n = s.i + d;
+  if (n < -1) return toast('This is the first board'); if (n === -1) return openBoard(s.p);
+  if (!s.l[n]) return toast(s.l.length ? 'That was the last board here. Press Home to go back to the start.' : 'There are no boards on this page yet'); openBoard(s.l[n].ref);
+}
+/* Enter: choose a board on this page with the arrows, Enter again opens it */
+function tvPick(id) {
+  if (TV.pick) S.els.get(TV.pick)?.classList.remove('tvpick'); TV.pick = id; if (!id) return;
+  const el = S.els.get(id); if (!el) return TV.pick = ''; el.classList.add('tvpick');
+  const r = el.getBoundingClientRect(), v = vp.getBoundingClientRect(), u = tvU();
+  if (r.left < v.left + 30 * u || r.right > v.right - 30 * u || r.top < v.top + 100 * u || r.bottom > v.bottom - 40 * u) { const w = worldRect(el), z = S.view.z; TV.moved = true; glideTo({ z, x: v.width / 2 - (w.x + w.w / 2) * z, y: v.height / 2 - (w.y + w.h / 2) * z }); }
+}
+function tvPickMove(key) {
+  const a = S.els.get(TV.pick)?.getBoundingClientRect(); if (!a) return tvPick(''); const cx = a.left + a.width / 2, cy = a.top + a.height / 2, side = /Left|Right/.test(key), dir = /Left|Up/.test(key) ? -1 : 1;
+  let best = '', score = Infinity;
+  for (const k of tvOrder([...S.items])) { const r = S.els.get(k.id)?.getBoundingClientRect(); if (!r || k.id === TV.pick) continue; const dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy, on = (side ? dx : dy) * dir, off = Math.abs(side ? dy : dx); if (on < 4) continue; const s = on + off * 2.5; if (s < score) { score = s; best = k.id; } }
+  if (best) tvPick(best);
+}
+function tvEnterKey() {
+  if (TV.pick) { const it = S.items.get(TV.pick); tvPick(''); if (it) openBoard(it.ref); return; }
+  const l = tvOrder([...S.items]), v = vp.getBoundingClientRect(); if (!l.length) return toast('There are no boards on this page to open');
+  const seen = l.find(k => { const r = S.els.get(k.id)?.getBoundingClientRect(); return r && r.left >= v.left && r.right <= v.right && r.top >= v.top && r.bottom <= v.bottom; }); tvPick((seen || l[0]).id);
+}
+const TVDO = {
+  prev: () => { closeTeam(); tvBoard(-1); }, next: () => { closeTeam(); tvBoard(1); }, up: () => { closeTeam(); tvPart(-1); }, down: () => { closeTeam(); tvPart(1); },
+  week: () => $('#tvw').hidden ? openTeam() : closeTeam(), meet: e => openMeetingMenu(e), find: () => { closeTeam(); openFind(); },
+  small: () => tvSize(1 / 1.15), big: () => tvSize(1.15), all: () => { closeTeam(); TV.all = !TV.all; TV.at = 0; tvRefit(); }, exit: tvExit
+};
+$('#tvbar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.blur(); tvAwake(); TVDO[b.dataset.t](b); });
+addEventListener('keydown', e => {
+  if (!TV.on) return; const k = e.key, low = k.length === 1 ? k.toLowerCase() : k;
+  if (!TV.asked && k !== 'Escape') tvFull();
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"],[contenteditable="plaintext-only"]')) return;
+  if (tvLayerOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
+  const team = !$('#tvw').hidden, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); tvAwake(); };
+  if (e.target.closest && e.target.closest('#tvw button,#tvbar button') && (k === 'Enter' || k === ' ')) return e.stopPropagation();
+  if (k === 'Tab') return;
+  stop();
+  if (k === 'Escape' || k === 'GoBack' || k === 'BrowserBack' || k === 'XF86Back') { if (TV.pick) tvPick(''); else if (team) closeTeam(); else if (k !== 'Escape' && S.board !== 'home') openBoard((S.boards.get(S.board) || {}).parent || 'home'); else tvExit(); return; }
+  if (low === 'w') return TVDO.week(); if (low === 'm') return TVDO.meet(); if (low === 'b' || low === '/') return TVDO.find();
+  if (team) {
+    const g = $('#tvgrid'); if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') g.scrollBy({ top: g.clientHeight * .7, behavior: 'smooth' }); else if (k === 'ArrowUp' || k === 'PageUp') g.scrollBy({ top: -g.clientHeight * .7, behavior: 'smooth' });
+    else if (k === 'ArrowLeft') teamStep(-1); else if (k === 'ArrowRight') teamStep(1); else if (k === 'Enter') { const t = $('#tvgrid .tl[contenteditable]'); if (t) { t.focus(); caretEnd(t); } } return;
+  }
+  if (TV.pick && /^Arrow/.test(k)) return tvPickMove(k);
+  if (k === 'ArrowRight') tvBoard(1); else if (k === 'ArrowLeft') tvBoard(-1);
+  else if (k === 'ArrowDown' || (k === ' ' && !e.shiftKey)) tvPart(1); else if (k === 'ArrowUp' || k === ' ') tvPart(-1);
+  /* presentation clickers send Page Down and Page Up: go through the parts, then on to the next board */
+  else if (k === 'PageDown') { if (!tvPart(1)) tvBoard(1); } else if (k === 'PageUp') { if (!tvPart(-1)) tvBoard(-1); }
+  else if (k === 'Enter') tvEnterKey(); else if (k === 'Backspace') { if (S.board !== 'home') openBoard((S.boards.get(S.board) || {}).parent || 'home'); }
+  else if (k === 'Home' || low === 'h') openBoard('home'); else if (k === '+' || k === '=') tvSize(1.15); else if (k === '-') tvSize(1 / 1.15); else if (k === '0') TVDO.all();
+}, true);
+/* in TV mode a click opens a board, a double click edits text, and dragging moves the view, so a stray click can't move cards */
+function tvPointer(e) {
+  if (e.target.closest('[contenteditable="true"],[contenteditable="plaintext-only"],a[href],video,.tg-btn,.chk,.who,.addrow,.db-body input,.db-body select,.db-body button,.db-tabs button,#empty .box,#banner')) return false;
+  if (S.editing) S.editing.blur(); if (document.activeElement?.dataset?.k) document.activeElement.blur(); stopCam();
+  TV.down = { x: e.clientX, y: e.clientY }; startPan(e); return true;
+}
+const tvStill = e => TV.down && Math.hypot(e.clientX - TV.down.x, e.clientY - TV.down.y) < 6;
+vp.addEventListener('pointerup', e => { if (TV.on && TV.down && !tvStill(e)) TV.moved = true; });
+vp.addEventListener('wheel', () => { TV.moved = true; }, { passive: true });
+vp.addEventListener('click', e => {
+  if (!TV.on || !tvStill(e) || e.target.closest('button,a,input,select')) return; const c = e.target.closest('.t-board'), it = c && S.items.get(c.dataset.id); if (it && it.ref) openBoard(it.ref);
+  const kc = e.target.closest('.kb-card'); if (kc) openRow(kc.closest('.card').dataset.id, kc.dataset.r);
+});
+vp.addEventListener('dblclick', e => { if (!TV.on || S.editing || !S.canWrite) return; const f = e.target.closest('[data-f]'); if (f && !f.closest('.t-board')) { TV.moved = true; enterEdit(f, e.clientX, e.clientY); } });
+let tvRz; addEventListener('resize', () => { if (!TV.on) return; clearTimeout(tvRz); tvRz = setTimeout(() => { if (TV.on && !S.editing) tvRefit(); }, 180); });
+$('#btnTV').onclick = tvEnter;
+
+/* ---------- TADAS on the TV: the week's note, big, a block per person ----------
+   It shows and edits the note itself, one person's line at a time, so everything typed anywhere appears here as it's typed. */
+const tw = { wk: '', off: null, on: '', it: null, timer: 0 };
+const tadasSpot = wk => { const h = S.boards.get('home') || {}, at = h.tadas && h.tadas.wk === wk ? h.tadas : (h.tadasLog || {})[wk]; return at && at.b && at.i ? at : null; };
+const tadasWeeks = () => { const h = S.boards.get('home') || {}; return [...new Set([h.tadas?.wk, ...Object.keys(h.tadasLog || {})])].filter(isDate).sort(); };
+function openTeam(wk) {
+  if (!S.W || IPHONE) return;
+  closePop(); closeSheet(); closeFind(); closeWeek(); if (S.editing) S.editing.blur(); S.sel.clear(); paintSel(); if (TV.on) tvPick('');
+  teamSave(); const now = tadasWeek(); tw.wk = isDate(wk) ? wk : tadasSpot(now) ? now : tadasWeeks().filter(w => w < now).pop() || now;
+  $('#tvw').hidden = false; $('#tvgrid').scrollTop = 0; $('#tvbar [data-t="week"]').classList.add('on'); teamWatch(); paintTeam();
+}
+function closeTeam() { if ($('#tvw').hidden) return; teamSave(); if ($('#tvw').contains(document.activeElement)) document.activeElement.blur(); closePop(); $('#tvw').hidden = true; $('#tvbar [data-t="week"]').classList.remove('on'); if (tw.off) tw.off(); tw.off = null; tw.on = ''; tw.it = null; }
+/* follow the one card, wherever it is */
+function teamWatch() {
+  const at = tadasSpot(tw.wk), key = at ? at.b + '/' + at.i : ''; if (key === tw.on && (key || tw.it === null)) return;
+  if (tw.off) tw.off(); tw.off = null; tw.on = key; tw.it = undefined; if (at) tw.off = B.watchItem(at.b, at.i, it => { tw.it = it; paintTeam(); }); else tw.it = null;
+}
+function paintTeam() {
+  if ($('#tvw').hidden) return; teamWatch();
+  const grid = $('#tvgrid'), now = tadasWeek(), weeks = tadasWeeks(), cur = tw.wk === now;
+  $('#tvwsub').textContent = `Week of ${shortDate(tw.wk)}${cur ? '' : tw.wk === addDays(now, -7) ? ', last week' : ''}`;
+  $('#tvwprev').hidden = !weeks.some(d => d < tw.wk); $('#tvwnext').hidden = !(weeks.some(d => d > tw.wk) || tw.wk < now && tadasSpot(now)); $('#tvwopen').hidden = !tw.it; $('#tvwmail').hidden = !(cur && tw.it);
+  $('#tvwmake').hidden = !S.canWrite || !!tadasSpot(now) && !(cur && tw.it === null);
+  if (!tw.it) { grid.style.gridTemplateColumns = '1fr'; grid.innerHTML = `<div class="tmsg">${tw.it === undefined ? 'Loading…' : cur ? 'There’s no TADAS note for this week yet.' : 'That week’s TADAS note was deleted.'}</div>`; return; }
+  const rows = tadasRows(tw.it), n = rows.length, per = n <= 4 ? Math.max(1, n) : n <= 6 ? 3 : n <= 12 ? 4 : 5, had = [...grid.querySelectorAll('.tcol')].map(e => e.dataset.k).join('|');
+  grid.style.gridTemplateColumns = `repeat(${per},minmax(0,1fr))`;
+  if (had !== rows.map(r => r.k).join('|') || !had) {
+    teamSave();
+    grid.innerHTML = rows.map(r => `<section class="tcol" data-k="${esc(r.k)}"><div class="tn"><i></i><b></b></div><div class="tl" role="textbox" aria-multiline="true" ${S.canWrite ? 'contenteditable="true"' : ''} spellcheck="true"></div></section>`).join('');
+    /* plain text only, where the browser can do it by itself */
+    for (const el of grid.querySelectorAll('.tl[contenteditable]')) { try { el.contentEditable = 'plaintext-only'; } catch {} }
+  }
+  rows.forEach((r, i) => { const c = grid.children[i], t = c.lastElementChild; c.querySelector('i').style.background = nameColor(r.n); c.querySelector('b').textContent = r.n; t.setAttribute('aria-label', r.n); t.dataset.saved = r.t; if (t !== document.activeElement && t.innerText.replace(/\n$/, '') !== r.t) t.textContent = r.t; c.classList.toggle('none', !r.t.trim() && t !== document.activeElement); });
+}
+/* save the block being typed in; only that person's line is written */
+function teamSave() {
+  clearTimeout(tw.timer); const t = $('#tvgrid .tl[data-dirty]'), at = tadasSpot(tw.wk); if (!t || !at) return; delete t.dataset.dirty;
+  const v = t.innerText.replace(/\u00a0/g, ' ').replace(/\n+$/, ''); if (v === t.dataset.saved) return; t.dataset.saved = v;
+  B.updItem(at.b, at.i, { ['p.' + t.closest('.tcol').dataset.k]: v }).catch(e => writeErr(e, 'upd'));
+}
+/* the note's own buttons work on the board it's on, so go there first */
+async function teamGo() { const at = tadasSpot(tw.wk); if (!at) return null; closeTeam(); if (at.b !== S.board) { openBoard(at.b); for (let n = 0; n < 60 && !(S.board === at.b && S.loaded && S.items.has(at.i)); n++) await sleep(50); } return at; }
+const teamStep = d => { const w = [...new Set([...tadasWeeks(), ...(tadasSpot(tadasWeek()) ? [tadasWeek()] : [])])].sort().filter(x => d < 0 ? x < tw.wk : x > tw.wk), to = d < 0 ? w.pop() : w[0]; if (to) openTeam(to); };
+$('#tvwclose').onclick = closeTeam; $('#tvwprev').onclick = () => teamStep(-1); $('#tvwnext').onclick = () => teamStep(1);
+$('#tvwopen').onclick = async () => { const at = await teamGo(); if (at) { TV.moved = true; showTadas(at.i); } };
+$('#tvwmail').onclick = async () => { teamSave(); if (await teamGo()) emailTadas(); };
+$('#tvwmake').onclick = async () => { const wk = tadasWeek(); await openTadas(); await sleep(80); if (S.editing) S.editing.blur(); S.sel.clear(); paintSel(); if (TV.on) tvRefit(); if (tadasSpot(wk)) openTeam(wk); };
+$('#tvgrid').addEventListener('input', e => { const t = e.target.closest('.tl'); if (!t) return; t.dataset.dirty = '1'; clearTimeout(tw.timer); tw.timer = setTimeout(teamSave, 500); });
+$('#tvgrid').addEventListener('focusin', e => { e.target.closest('.tcol')?.classList.remove('none'); });
+$('#tvgrid').addEventListener('focusout', () => { teamSave(); setTimeout(paintTeam); });
+$('#tvgrid').addEventListener('click', e => { const c = e.target.closest('.tcol'); if (c && !e.target.closest('.tl') && S.canWrite) { const t = c.lastElementChild; t.focus(); caretEnd(t); } });
+$('#tvgrid').addEventListener('keydown', e => {
+  const t = e.target.closest('.tl'); if (!t) return; e.stopPropagation();
+  if (e.key === 'Escape') { e.preventDefault(); t.blur(); }
+  if (e.key === 'Tab') { const all = [...document.querySelectorAll('#tvgrid .tl')], n = all[all.indexOf(t) + (e.shiftKey ? -1 : 1)]; e.preventDefault(); if (n) { n.focus(); caretEnd(n); } }
+});
+addEventListener('pagehide', teamSave);
+document.addEventListener('keydown', e => { if (!TV.on && !$('#tvw').hidden && e.key === 'Escape' && !popEl && !e.target.closest?.('.tl')) { e.stopPropagation(); closeTeam(); } }, true);
+
+/* ---------- meeting boards: one for each Monday, kept inside a Meetings board on Home ----------
+   Agenda lines repeat every week, so changing them once changes the weeks after. Topics nobody ticked off move on to the next meeting. */
+const MEET = /^mt-(\d{4}-\d{2}-\d{2})$/, AGENDA = ['Last week’s TADAS: what got done, what’s left', 'Wins from last week', 'Each person: what you need from someone else', 'Top 3 for this week, one person each', 'Anything we’re saying no to this week', 'Fill in this week’s TADAS'];
+const meetDates = () => [...S.boards.keys()].map(k => MEET.exec(k)?.[1]).filter(Boolean).sort();
+const longDate = d => new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8)).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+function openMeetingMenu(btn) {
+  const today = todayIso(), mon = weekStart(today); if (today === mon) return openMeeting(mon);
+  const next = addDays(mon, 7), past = meetDates().filter(d => d < next).reverse().slice(0, 3); if (!past.length) return openMeeting(next);
+  const r = btn && btn.getBoundingClientRect ? btn.getBoundingClientRect() : null, el = openPop(r ? r.left : innerWidth / 2 - 150, 0, '<div class="mlist" style="min-width:260px"></div>');
+  const nav = listNav(el.querySelector('.mlist'), [{ icon: '→', label: longDate(next), sub: S.boards.has('mt-' + next) ? 'Next meeting' : 'Next meeting, not started yet', d: next }, ...past.map((d, i) => ({ icon: '✓', label: longDate(d), sub: i ? 'Earlier meeting' : 'Last meeting', d }))], it => { closePop(); openMeeting(it.d); });
+  el.style.top = Math.max(8, (r && r.top > innerHeight / 2 ? r.top - el.offsetHeight - 14 : innerHeight / 2 - el.offsetHeight / 2)) + 'px';
+  el.tabIndex = -1; el.style.outline = 'none'; el.focus({ preventScroll: true }); el.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); closePop(); } else nav.key(e); });
+}
+let meetBusy = false;
+async function openMeeting(iso) {
+  if (meetBusy) return; closeTeam(); closeWeek(); const id = 'mt-' + iso; if (S.boards.has(id)) return openBoard(id);
+  if (!S.canWrite) return toast('There’s no meeting board for that day yet.');
+  meetBusy = true;
+  try {
+    const before = meetDates().filter(d => d < iso).pop(), old = before ? new Map(await B.getItems('mt-' + before)) : new Map(), lines = (...ids) => ids.flatMap(i => old.get(i)?.todos || []).filter(t => noTags(t.t).trim());
+    const agenda = lines('agenda').map(t => t.t), left = lines('left', 'topics').filter(t => !t.done).map(t => t.t + (t.o ? ` (${t.o})` : ''));
+    const by = S.me?.id || null, at = Date.now(), list = l => l.map(t => ({ t, done: false })), card = (col, order, title, todos, color) => ({ type: 'todo', col, order, w: 300, title, todos, ...(color ? { color } : {}), by, at }), column = (x, title) => ({ type: 'column', x, y: 70, w: 300, z: 1, title, by, at });
+    const note = iso === tadasWeek() && !tadasSpot(iso);
+    const made = await B.createBoard(id, { title: shortDate(iso) + ' meeting', parent: 'meetings', color: BOARDC[0], icon: 'list-checks', at }, {
+      day: { type: 'heading', x: 0, y: 0, w: 640, z: 1, title: longDate(iso), by, at }, c1: column(0, 'Run through'), c2: column(320, 'Talk about'), c3: column(640, 'Write down'),
+      agenda: card('c1', 0, 'Agenda', list(agenda.length ? agenda : AGENDA)), ...(left.length ? { left: card('c2', 0, 'Left over from last week', list(left), 'orange') } : {}), topics: card('c2', 1, 'New topics', list([''])), decisions: card('c3', 0, 'Decisions', list(['']), 'green'),
+      ...(note ? { tadas: { type: 'tadas', x: 1040, y: 70, z: 2, w: 460, wk: iso, p: {}, by, at } } : {})
+    });
+    if (made) {
+      if (note) { const spot = { wk: iso, b: id, i: 'tadas' }, rec = { tadas: spot, tadasLog: { ...(S.boards.get('home')?.tadasLog || {}), [iso]: spot } }; await B.updBoard('home', rec); }
+      await B.createBoard('meetings', { title: 'Meetings', parent: 'home', color: BOARDC[4], icon: 'calendar-days', at }, {});
+      const n = meetDates().filter(d => d !== iso).length; await B.createItem('meetings', id, { type: 'board', ref: id, x: (n % 6) * 150, y: Math.floor(n / 6) * 170, z: 1, by, at });
+      if (!await B.getItem('home', 'meetings')) {
+        const free = (S.board === 'home' && S.loaded ? [...S.items] : await B.getItems('home')).map(([, i]) => i).filter(i => !i.col && i.type !== 'line'), x = free.length ? Math.min(...free.map(i => i.x || 0)) - 170 : 120, y = free.length ? Math.min(...free.map(i => i.y || 0)) : 120;
+        await B.createItem('home', 'meetings', { type: 'board', ref: 'meetings', x: Math.round(x), y: Math.round(y), z: 1, by, at }); weekCache.delete('home'); boardCache.delete('home');
+      }
+      TV.kids.delete('meetings'); TV.kids.delete('home');
+    }
+    openBoard(id);
+  } catch (e) { toast(e && e.code === 'resource_exhausted' ? 'Today’s free Firebase limit is used up, so the meeting board can’t be made right now.' : 'The meeting board couldn’t be made. Check the connection and try again.', 5000); }
+  finally { meetBusy = false; }
+}
+
+/* ---------- backups ----------
+   Once a day, the first computer or phone that opens Timinote saves a copy of every board, in the same private workspace but away from the boards.
+   Only boards that changed since the last copy are saved again, and each picture is saved once. Copies are kept for 30 days.
+   Large files (over 600 KB) aren't copied: Timinote never removes their contents, even when their card is deleted.
+   Restoring only ever adds what is missing. A card that exists now is never written over. */
+const bk = { busy: false, days: null, day: '', man: null, reach: null, last: '', view: 'top' };
+const BKKEEP = 30, BKPART = 900000, MEDIA = ['image', 'file'], MEDIAF = ['type', 'x', 'y', 'z', 'w', 'h', 'col', 'order', 'color', 'by', 'at', 'title', 'text', 'caption', 'name', 'mime', 'fid', 'parts', 'size', 'missing', 'url', 'hex', 'ref'];
+const bkRef = p => S.fs.doc(`w/${S.W}/backups/${p}`);
+const fsVal = v => { const [k, x] = Object.entries(v)[0]; return k === 'mapValue' ? fsMap(x.fields) : k === 'arrayValue' ? (x.values || []).map(fsVal) : k === 'integerValue' || k === 'doubleValue' ? Number(x) : k === 'nullValue' ? null : x; };
+const fsMap = f => Object.fromEntries(Object.entries(f || {}).map(([k, v]) => [k, fsVal(v)]));
+async function fsQuery(b, q) {
+  for (let n = 0; ; n++) {
+    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents/w/${S.W}/boards/${encodeURIComponent(b)}:runQuery?key=${FIREBASE.apiKey}`, { method: 'POST', body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'items' }], ...q } }) }).catch(() => null);
+    if (r && r.ok) return (await r.json()).filter(x => x.document).map(x => [x.document.name.split('/').pop(), fsMap(x.document.fields)]);
+    if (r && r.status === 429) throw { code: 'resource_exhausted' }; if (n >= 3) throw { code: 'unavailable' }; await sleep(600 * (n + 1));
+  }
+}
+/* a board's cards as they are on the server, without downloading the pictures */
+async function bkItems(b) {
+  const f = (op) => ({ fieldFilter: { field: { fieldPath: 'type' }, op, value: { arrayValue: { values: MEDIA.map(t => ({ stringValue: t })) } } } });
+  const [a, m] = await Promise.all([fsQuery(b, { where: f('NOT_IN') }), fsQuery(b, { where: f('IN'), select: { fields: MEDIAF.map(p => ({ fieldPath: p })) } })]);
+  return [...a, ...m];
+}
+const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].slice(0, 10).map(x => x.toString(16).padStart(2, '0')).join('');
+const ascii = s => s.replace(/[\u007f-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+async function pool(list, n, fn) { const q = [...list]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) await fn(q.shift()); })); }
+async function bkLoadDays() { const sn = await S.fs.collection(`w/${S.W}/backups`).get({ source: 'server' }); bk.days = sn.docs.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d.id)).map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.id < b.id ? 1 : -1); return bk.days; }
+const bkMan = d => typeof d.j === 'string' ? JSON.parse(d.j) : { boards: {}, media: [] };
+async function runBackup(force) {
+  if (!S.fs || !S.canWrite || bk.busy) return false; const day = todayIso();
+  bk.busy = true;
+  try {
+    if (!force && (await bkRef(day).get({ source: 'server' })).exists) { bk.last = day; return false; }
+    /* one device at a time */
+    const lock = S.fs.doc(`w/${S.W}/backuplock/now`), mine = await S.fs.runTransaction(async tx => { const s = await tx.get(lock), t = s.exists ? s.data().t || 0 : 0; if (Date.now() - t < 240000 && !force) return false; tx.set(lock, { t: Date.now(), by: S.me?.name || '' }); return true; }); if (!mine) return false;
+    const got = new Map(); let level = ['home']; const seen = new Set(level);
+    while (level.length) { const next = []; await pool(level, 8, async b => { const items = await bkItems(b); got.set(b, items); for (const [, it] of items) if (it.type === 'board' && it.ref && !seen.has(it.ref)) { seen.add(it.ref); next.push(it.ref); } }); level = next; }
+    const days = await bkLoadDays(), mans = days.map(d => ({ id: d.id, m: bkMan(d) })), haveV = new Set(mans.flatMap(x => Object.values(x.m.boards).map(v => v[0]))), haveM = new Set(mans.flatMap(x => x.m.media));
+    const man = { boards: {}, media: [] }, writeM = []; let cards = 0;
+    for (const [b, items] of got) for (const [id, it] of items) if (MEDIA.includes(it.type) && it.mime && !it.fid) { it.$m = `${b}~${id}~${(await hex(stable([it.mime, it.name, it.at, it.missing]))).slice(0, 8)}`; man.media.push(it.$m); if (!haveM.has(it.$m)) writeM.push([b, id, it.$m]); }
+    if (IPHONE && writeM.length > 12 && !force) return false; /* leave a big first copy to a computer */
+    await pool(writeM, 4, async ([b, id, key]) => { const d = await withRetry(() => B.getItem(b, id)); if (d) await withRetry(() => bkRef('data/m/' + key).set({ d }).catch(e => { throw normErr(e); })); });
+    await pool([...got], 4, async ([b, items]) => {
+      const body = ascii(JSON.stringify({ meta: S.boards.get(b) || {}, items: Object.fromEntries(items) })), key = b + '~' + await hex(stable([S.boards.get(b) || {}, Object.fromEntries(items)])); cards += items.length;
+      const parts = Math.ceil(body.length / BKPART); man.boards[b] = [key, noTags(boardTitle(b)), items.length, parts];
+      if (!haveV.has(key)) for (let i = 0; i < parts; i++) await withRetry(() => bkRef('data/v/' + key + '~' + i).set({ s: body.slice(i * BKPART, (i + 1) * BKPART) }).catch(e => { throw normErr(e); }));
+    });
+    await bkRef(day).set({ t: Date.now(), by: S.me?.name || '', n: cards, bn: got.size, j: JSON.stringify(man) }); bk.last = day;
+    /* drop copies older than 30 days, and only the saved pieces that no newer copy uses */
+    const old = mans.filter(x => x.id < addDays(day, -BKKEEP));
+    if (old.length) {
+      const keep = [...mans.filter(x => !old.includes(x) && x.id !== day).map(x => x.m), man], kv = new Set(keep.flatMap(m => Object.values(m.boards).map(v => v[0]))), km = new Set(keep.flatMap(m => m.media)), gone = new Set();
+      for (const x of old) { for (const v of Object.values(x.m.boards)) if (!kv.has(v[0])) for (let i = 0; i < (v[3] || 1); i++) gone.add('data/v/' + v[0] + '~' + i); for (const k of x.m.media) if (!km.has(k)) gone.add('data/m/' + k); }
+      await pool(old, 4, x => bkRef(x.id).delete()); await pool(gone, 6, p => bkRef(p).delete());
+    }
+    bk.days = null; return true;
+  } finally { bk.busy = false; S.fs.doc(`w/${S.W}/backuplock/now`).delete().catch(() => {}); }
+}
+const backupSoon = () => { if (S.fs && S.loaded && navigator.onLine && bk.last !== todayIso()) runBackup().catch(e => { if (e && e.code === 'resource_exhausted') bk.last = todayIso(); }); };
+setTimeout(backupSoon, 25000); setInterval(backupSoon, 3600000);
+
+async function bkVersion(man, b) {
+  const v = man.boards[b]; if (!v) return null; const parts = await Promise.all(Array.from({ length: v[3] || 1 }, (_, i) => bkRef(`data/v/${v[0]}~${i}`).get({ source: 'server' })));
+  if (parts.some(p => !p.exists)) throw { code: 'not_found' }; return JSON.parse(parts.map(p => p.data().s).join(''));
+}
+/* the card as it was, with its picture put back in */
+async function bkCard(it) { const { $m, ...rest } = it; if (!$m) return rest; const d = await bkRef('data/m/' + $m).get({ source: 'server' }); return d.exists ? { ...d.data().d, ...rest } : { ...rest, missing: rest.name || rest.caption || 'picture' }; }
+/* every board you can get to from Home, and the page each one is on */
+async function reachable() {
+  const at = new Map([['home', '']]); let level = ['home'];
+  while (level.length && at.size < 800) { const next = []; await pool(level, 10, async b => { for (const [, it] of await weekItems(b)) if (it.type === 'board' && it.ref && !at.has(it.ref)) { at.set(it.ref, b); next.push(it.ref); } }); level = next; }
+  return at;
+}
+/* put a board's tile back on the page it was on, in the same spot when that spot still exists */
+async function relink(b, man) {
+  const at = await reachable(); if (at.has(b)) return at.get(b);
+  let page = (S.boards.get(b) || {}).parent || 'home', tile = null, tid = uid();
+  if (man) for (const [p] of Object.entries(man.boards)) { if (p !== page) continue; const v = await bkVersion(man, p); const hit = Object.entries(v.items).find(([, i]) => i.type === 'board' && i.ref === b); if (hit) { [tid, tile] = hit; } }
+  if (!at.has(page) || page === b) { page = 'home'; tile = null; tid = uid(); }
+  const now = new Map(page === S.board && S.loaded ? S.items : await B.getItems(page));
+  if (tile && tile.col && !now.has(tile.col)) tile = null; if (now.has(tid)) tid = uid();
+  if (!tile) { const free = [...now.values()].filter(i => !i.col && i.type !== 'line'); tile = { type: 'board', ref: b, x: free.length ? Math.round(Math.min(...free.map(i => i.x || 0))) : 120, y: free.length ? Math.round(Math.min(...free.map(i => i.y || 0))) - 190 : 120, z: 1, at: Date.now(), by: S.me?.id || null }; }
+  await B.createItem(page, tid, tile); if ((S.boards.get(b) || {}).parent !== page && S.boards.has(b)) wBoard(b, 'upd', { parent: page });
+  weekCache.delete(page); boardCache.delete(page); TV.kids.delete(page); return page;
+}
+/* add the cards from a copy that aren't there now; boards that are completely gone come back whole */
+async function fillBoard(man, b, seen = new Set()) {
+  if (seen.has(b) || !man.boards[b]) return 0; seen.add(b);
+  const v = await bkVersion(man, b), live = S.boards.has(b) || b === 'home'; if (!live) { await B.createBoard(b, { title: 'Untitled board', parent: 'home', ...v.meta }, {}); S.boards.set(b, v.meta); }
+  const now = new Set((await bkItems(b)).map(([id]) => id)), at = await reachable(); let n = 0;
+  await pool(Object.entries(v.items).filter(([id]) => !now.has(id)), 4, async ([id, it]) => {
+    if (it.type === 'board' && it.ref) { if (at.has(it.ref)) return; if (!S.boards.has(it.ref)) await fillBoard(man, it.ref, seen); }
+    if (await B.createItem(b, id, await bkCard(it))) n++;
+  });
+  weekCache.delete(b); boardCache.delete(b); return n;
+}
+async function copyBoard(man, b, day) {
+  const v = await bkVersion(man, b), id = uid(), at = await reachable(), page = b !== 'home' && at.get(b) || 'home';
+  await B.createBoard(id, { ...v.meta, people: null, title: `${noTags(v.meta.title) || (b === 'home' ? 'Home' : 'Untitled board')} (copy from ${shortDate(day)})`, parent: page, color: v.meta.color || BOARDC[0], at: Date.now() }, {});
+  await pool(Object.entries(v.items), 4, async ([iid, it]) => { if (it.type === 'board' && it.ref && !S.boards.has(it.ref)) await fillBoard(man, it.ref); await B.createItem(id, iid, await bkCard(it)); });
+  const now = page === S.board && S.loaded ? [...S.items.values()] : (await B.getItems(page)).map(([, i]) => i), free = now.filter(i => !i.col && i.type !== 'line');
+  await B.createItem(page, uid(), { type: 'board', ref: id, x: free.length ? Math.round(Math.min(...free.map(i => i.x || 0))) : 120, y: free.length ? Math.round(Math.min(...free.map(i => i.y || 0))) - 190 : 120, z: 1, at: Date.now(), by: S.me?.id || null });
+  weekCache.delete(page); boardCache.delete(page); return id;
+}
+
+function openBackups() { if (!S.fs) return toast('Backups need a connection. Try again when you’re online.', 4000); closePop(); closeMSheet(); closeSheet(); if (S.editing) S.editing.blur(); $('#bk').hidden = false; bk.reach = null; bkTop(); }
+function closeBackups() { $('#bk').hidden = true; bk.view = ''; }
+const bkBody = h => { $('#bkbody').innerHTML = h; $('#bkbody').scrollTop = 0; };
+const bkFail = e => `<p class="note">${e && e.code === 'resource_exhausted' ? 'Today’s free Firebase limit is used up. Try again tomorrow.' : 'Couldn’t reach the backups. Check the connection and try again.'}</p>`;
+const plural = (n, w) => `${n.toLocaleString('en-US')} ${w}${n === 1 ? '' : 's'}`;
+async function bkTop() {
+  const view = bk.view = 'top' + uid(); $('#bktitle').textContent = 'Backups'; $('#bksub').textContent = 'A copy is saved the first time anyone opens Timinote each day'; $('#bkback').hidden = true;
+  bkBody('<p class="note">Looking for copies…</p>');
+  try {
+    const days = await bkLoadDays(), at = bk.reach = await reachable(), lost = [...S.boards.keys()].filter(b => !at.has(b) && b !== 'meetings' && !(S.boards.get(b) || {}).gone), inner = new Set(), rows = []; if (bk.view !== view) return;
+    await pool(lost.slice(0, 60), 8, async b => { const items = await B.getItems(b); for (const [, it] of items) if (it.type === 'board' && it.ref && it.ref !== b) inner.add(it.ref); rows.push([b, items.length]); }); if (bk.view !== view) return;
+    const list = rows.filter(([b]) => !inner.has(b)).sort((a, b) => b[1] - a[1]);
+    bkBody((S.canWrite ? `<div class="acts"><button class="btn primary" type="button" data-a="now">Back up now</button><button class="btn" type="button" data-a="save">Save a copy to this ${IPHONE ? 'phone' : 'computer'}</button></div>` : '')
+      + (list.length ? `<div class="bs">Boards that were taken off their page</div>` + list.map(([b, n]) => `<div class="br"><span><b>${esc(boardTitle(b))}</b><small>${n ? plural(n, 'card') + ', all still here' : 'Empty'}</small></span>${S.canWrite ? `<button class="btn" type="button" data-a="link" data-b="${esc(b)}">Put back</button>` : ''}</div>`).join('') : '')
+      + '<div class="bs">Daily copies</div>' + (days.length ? days.map(d => `<button class="br" type="button" data-a="day" data-d="${d.id}"><span><b>${d.id === todayIso() ? 'Today' : longDate(d.id)}</b><small>${plural(d.bn || 0, 'board')}, ${plural(d.n || 0, 'card')}, saved at ${new Date(d.t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</small></span>›</button>`).join('') : '<p class="note">No copy yet. Press Back up now to make the first one.</p>')
+      + '<p class="note">Copies are kept for 30 days. Bringing something back only adds what’s missing and never changes cards you have now. Large files like videos and long PDFs aren’t in the copies, so keep the originals.</p>');
+  } catch (e) { if (bk.view === view) bkBody(bkFail(e)); }
+}
+function bkDay(id) {
+  const d = (bk.days || []).find(x => x.id === id); if (!d) return; bk.view = 'day'; bk.day = id; bk.man = bkMan(d);
+  $('#bktitle').textContent = id === todayIso() ? 'Today' : longDate(id); $('#bksub').textContent = 'Pick a board to bring something back'; $('#bkback').hidden = false;
+  bkBody('<input type="text" placeholder="Find a board…" aria-label="Find a board"><div id="bklist" style="display:contents"></div>');
+  const inp = $('#bkbody input'), paint = () => { const at = bk.reach || new Map(), q = inp.value.trim(), all = Object.entries(bk.man.boards).filter(([, v]) => !q || match(q, v[1])).sort((a, b) => at.has(a[0]) - at.has(b[0]) || (a[1][1].toLowerCase() < b[1][1].toLowerCase() ? -1 : 1)); $('#bklist').innerHTML = all.map(([b, v]) => `<button class="br" type="button" data-a="board" data-b="${esc(b)}"><span><b>${esc(v[1])}</b><small>${plural(v[2], 'card')}${at.has(b) ? '' : S.boards.has(b) ? ', not on any page now' : ', deleted since'}</small></span>›</button>`).join('') || '<p class="note">No board with that name in this copy.</p>'; };
+  inp.oninput = paint; paint();
+}
+async function bkBoard(b) {
+  const view = bk.view = 'board' + uid(), v = bk.man.boards[b]; $('#bktitle').textContent = v[1]; $('#bksub').textContent = 'As it was on ' + longDate(bk.day); $('#bkback').hidden = false; bkBody('<p class="note">Comparing it with the board you have now…</p>');
+  try {
+    const old = await bkVersion(bk.man, b), at = bk.reach = await reachable(), live = S.boards.has(b) || b === 'home', now = new Set(live ? (await bkItems(b)).map(([id]) => id) : []); if (bk.view !== view) return;
+    const miss = Object.entries(old.items).filter(([id, it]) => !now.has(id) && it.type !== 'line' && !(it.type === 'board' && at.has(it.ref))), say = miss.map(([, it]) => noTags(it.type === 'board' ? (bk.man.boards[it.ref] || [])[1] || 'Board' : searchable(it)).slice(0, 80) || ({ image: 'A picture', file: 'A file' }[it.type] || 'An empty card'));
+    const off = !at.has(b);
+    bkBody((off ? `<p class="note">${live ? 'This board isn’t on any page now.' : 'This board was deleted.'}</p>` : miss.length ? `<p class="note">${plural(miss.length, 'card')} from that day ${miss.length === 1 ? 'isn’t' : 'aren’t'} here any more:</p>` + say.slice(0, 12).map(t => `<div class="br"><span>${esc(t)}</span></div>`).join('') + (miss.length > 12 ? `<p class="note">and ${miss.length - 12} more</p>` : '') : '<p class="note">Every card from that day is still on this board. To see how it looked then, open that day’s version as a separate board.</p>')
+      + (S.canWrite ? `<div class="acts" style="padding-top:8px">${off || miss.length ? `<button class="btn primary" type="button" data-a="fill" data-b="${esc(b)}">${off ? 'Put the board back' : 'Put ' + (miss.length === 1 ? 'it' : 'them') + ' back'}</button>` : ''}<button class="btn" type="button" data-a="copy" data-b="${esc(b)}">Open that day’s version separately</button></div>` : ''));
+  } catch (e) { if (bk.view === view) bkBody(e && e.code === 'not_found' ? '<p class="note">Part of this copy is missing. Try another day.</p>' : bkFail(e)); }
+}
+$('#bkclose').onclick = closeBackups; $('#bkback').onclick = () => bk.view.startsWith('board') ? bkDay(bk.day) : bkTop();
+$('#bk').addEventListener('pointerdown', e => { if (e.target.id === 'bk') closeBackups(); });
+document.addEventListener('keydown', e => { if ($('#bk').hidden) return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); closeBackups(); } }, true);
+$('#bkbody').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-a]'); if (!btn || btn.disabled) return; const a = btn.dataset.a, b = btn.dataset.b;
+  if (a === 'day') return bkDay(btn.dataset.d); if (a === 'board') return bkBoard(b);
+  const label = btn.textContent, all = [...$('#bkbody').querySelectorAll('.btn')]; all.forEach(x => x.disabled = true); btn.textContent = a === 'now' ? 'Backing up…' : a === 'save' ? 'Collecting…' : 'Bringing it back…';
+  try {
+    if (a === 'now') { const ok = await runBackup(true); toast(ok ? 'Backup saved' : 'A backup is already running'); return bkTop(); }
+    if (a === 'save') { const data = await collectTree('home'); saveFile('Timinote backup ' + todayIso() + '.json', JSON.stringify(data), 'application/json'); }
+    if (a === 'link') { const man = bk.days && bk.days[0] ? bk.days.map(bkMan).find(m => m.boards[b]) : null, page = await relink(b, man); toast(`${boardTitle(b)} is back on ${boardTitle(page)}`, 4000); return bkTop(); }
+    if (a === 'fill') { const gone = !S.boards.has(b) && b !== 'home', off = gone || !(await reachable()).has(b), n = off && !gone ? 0 : await fillBoard(bk.man, b); if (off) await relink(b, bk.man); closeBackups(); openBoard(b); toast(off ? 'The board is back' : `${plural(n, 'card')} put back`, 4000); return; }
+    if (a === 'copy') { const id = await copyBoard(bk.man, b, bk.day); closeBackups(); openBoard(id); return; }
+  } catch (err) { toast(err && err.code === 'resource_exhausted' ? 'Today’s free Firebase limit is used up. Try again tomorrow.' : 'That didn’t work. Nothing you have now was changed. Try again.', 5000); }
+  all.forEach(x => x.disabled = false); btn.textContent = label;
+});
+
 /* ---------- boot ---------- */
 const FIREBASE = {
   apiKey: "AIzaSyCFn_PI6yNfMMHZBswFTIHIJq2vmN97xqY",
@@ -3338,12 +3901,12 @@ async function boot() {
     const touch = [];
     for (const c of changes) { if (c.type === 'removed') S.boards.delete(c.id); else S.boards.set(c.id, c.data); }
     for (const [id, it] of S.items) if (it.type === 'board' || it.type === 'tadas') touch.push(id);
-    renderCrumbs(); renderMany(touch); renderAvatars();
+    renderCrumbs(); renderMany(touch); renderAvatars(); if (TV.on) tvTitle(); paintTeam();
   }, () => {});
   if (S.fs) startPresence();
-  const wk = p.week; if (wk !== null) history.replaceState(null, '', '#' + S.W);
+  const wk = p.week, tv = p.tv; if (wk !== null || tv) history.replaceState(null, '', '#' + S.W);
   go(boardFromHash());
-  if (wk !== null) openWeek(wk);
+  if (wk !== null) openWeek(wk); if (tv) tvEnter();
 }
 addEventListener('resize', () => { applyView(); scheduleLines(); });
 applyView(); renderCrumbs();
