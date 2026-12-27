@@ -869,7 +869,7 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
   <div id="exportMenu" hidden>
     <button type="button" data-x="md">Markdown<small>This board as a text document</small></button>
     <button type="button" data-x="json">Backup (.json)<small>This board and everything inside it</small></button>
-    <button type="button" data-x="bk">Backups<small>Bring back deleted boards and cards</small></button>
+    <button type="button" data-x="bk">Daily backups<small>Bring back deleted boards and cards</small></button>
   </div>
   <div id="toast" hidden></div>
   <div id="sheet" role="dialog" aria-label="Row details" hidden></div>
@@ -2900,7 +2900,7 @@ function actions() {
   const at = () => { const c = viewCenter(); return { x: c.x - 150, y: c.y - 60 }; };
   const list = [];
   if (S.canWrite) for (const i of INSERTS) if (i.k !== 'upload') list.push({ icon: i.icon, label: 'New ' + i.label.toLowerCase(), sub: i.sub, run: () => addAt(i.k, at()) });
-  list.push({ icon: '☑', label: 'TADAS', sub: 'This week’s note, with a line for each person', run: () => openTadas() }, { icon: '✉', label: 'Email TADAS', sub: 'Turn this week’s note into an email', run: () => emailTadas() }, { icon: '@', label: 'TADAS addresses', sub: 'Who gets the email, on this device', run: () => openAddresses() }, { icon: '☰', label: 'My week', sub: 'To-dos with a person or a date, from every board', run: () => openWeek() }, { icon: '⤢', label: 'Zoom to fit', run: () => TV.on ? TVDO.all() : fit(true) }, ...(IPHONE ? [] : [{ icon: '▭', label: 'TV mode', sub: 'Big text for the TV', run: tvEnter }]), { icon: '◷', label: 'Meeting board', sub: 'Agenda, topics and decisions for Monday', run: () => openMeetingMenu() }, { icon: '↺', label: 'Backups', sub: 'Bring back deleted boards and cards', run: openBackups }, { icon: '◑', label: 'Switch light or dark', run: toggleTheme }, { icon: '⛓', label: 'Copy team link', run: () => $('#btnShare').click() });
+  list.push({ icon: '☑', label: 'TADAS', sub: 'This week’s note, with a line for each person', run: () => openTadas() }, { icon: '✉', label: 'Email TADAS', sub: 'Turn this week’s note into an email', run: () => emailTadas() }, { icon: '@', label: 'TADAS addresses', sub: 'Who gets the email, on this device', run: () => openAddresses() }, { icon: '☰', label: 'My week', sub: 'To-dos with a person or a date, from every board', run: () => openWeek() }, { icon: '⤢', label: 'Zoom to fit', run: () => TV.on ? TVDO.all() : fit(true) }, ...(IPHONE ? [] : [{ icon: '▭', label: 'TV mode', sub: 'Big text for the TV', run: tvEnter }]), { icon: '◷', label: 'Meeting board', sub: 'Agenda, topics and decisions for Monday', run: () => openMeetingMenu() }, { icon: '↺', label: 'Daily backups', sub: 'Bring back deleted boards and cards', run: openBackups }, { icon: '◑', label: 'Switch light or dark', run: toggleTheme }, { icon: '⛓', label: 'Copy team link', run: () => $('#btnShare').click() });
   return list;
 }
 function findResults(q) {
@@ -3336,7 +3336,7 @@ function phoneMenu() {
   openMSheet(`<div class="list"><button data-k="tadas">TADAS</button><button data-k="mail">Email TADAS</button><button data-k="addr">TADAS addresses</button><button data-k="week">My week</button></div>
     <div class="list"><button data-k="undo"${w && S.undo.length ? '' : ' disabled'}>Undo</button>${S.board !== 'home' && w ? '<button data-k="rename">Rename this board</button>' : ''}<button data-k="share">Share team link</button></div>
     <div class="list"><button data-k="theme">Appearance<small>${dark ? 'Dark' : 'Light'}</small></button><label>Your name<input id="mname" maxlength="40" placeholder="Shown to your team" autocomplete="name" value="${esc(S.me.name || '')}"></label></div>
-    <div class="list">${w ? '<button data-k="import">Import from Milanote</button>' : ''}<button data-k="md">Export this board as text</button><button data-k="json">Save a backup</button><button data-k="meet">Meeting board</button><button data-k="bk">Backups</button></div>`, k => {
+    <div class="list">${w ? '<button data-k="import">Import from Milanote</button>' : ''}<button data-k="md">Export this board as text</button><button data-k="json">Save a backup</button><button data-k="meet">Meeting board</button><button data-k="bk">Daily backups</button></div>`, k => {
     if (k === 'theme') { toggleTheme(); $('#msheet [data-k="theme"] small').textContent = document.documentElement.dataset.theme === 'dark' ? 'Dark' : 'Light'; return; }
     closeMSheet();
     if (k === 'undo') undo();
@@ -3819,7 +3819,7 @@ async function bkTop() {
     bkBody((S.canWrite ? `<div class="acts"><button class="btn primary" type="button" data-a="now">Back up now</button><button class="btn" type="button" data-a="save">Save a copy to this ${IPHONE ? 'phone' : 'computer'}</button></div>` : '')
       + (list.length ? `<div class="bs">Boards that were taken off their page</div>` + list.map(([b, n]) => `<div class="br"><span><b>${esc(boardTitle(b))}</b><small>${n ? plural(n, 'card') + ', all still here' : 'Empty'}</small></span>${S.canWrite ? `<button class="btn" type="button" data-a="link" data-b="${esc(b)}">Put back</button>` : ''}</div>`).join('') : '')
       + '<div class="bs">Daily copies</div>' + (days.length ? days.map(d => `<button class="br" type="button" data-a="day" data-d="${d.id}"><span><b>${d.id === todayIso() ? 'Today' : longDate(d.id)}</b><small>${plural(d.bn || 0, 'board')}, ${plural(d.n || 0, 'card')}, saved at ${new Date(d.t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</small></span>›</button>`).join('') : '<p class="note">No copy yet. Press Back up now to make the first one.</p>')
-      + '<p class="note">Copies are kept for 30 days. Bringing something back only adds what’s missing and never changes cards you have now.</p>');
+      + '<p class="note">Copies are kept for 30 days. Bringing something back only adds what’s missing and never changes cards you have now. Large files like videos and long PDFs aren’t in the copies, so keep the originals.</p>');
   } catch (e) { if (bk.view === view) bkBody(bkFail(e)); }
 }
 function bkDay(id) {
