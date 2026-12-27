@@ -79,12 +79,12 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 #app{position:relative;height:100%;overflow:hidden;background:var(--wash),var(--bg)}
 
 /* glass surfaces */
-#top,#tools,#zoom,#selbar,#banner,#nameCard,#empty .box,#landing .box,#modal .panel,#exportMenu,#toast,#hint,.pop,#sheet,#cmdk .box,#week .box{
+#top,#tools,#zoom,#selbar,#banner,#nameCard,#empty .box,#landing .box,#modal .panel,#exportMenu,#toast,#hint,.pop,#sheet,#cmdk .box,#week .box,#mail .box{
   background:radial-gradient(220px circle at var(--mx,18%) var(--my,-20%),var(--shine),transparent 62%),var(--glass);
   -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--g-shadow);border:0}
-#modal .panel,.pop,#sheet,#cmdk .box,#week .box,#exportMenu,#landing .box{background:radial-gradient(260px circle at var(--mx,18%) var(--my,-20%),var(--shine),transparent 62%),var(--glass-2)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#top,#tools,#zoom,#selbar,#banner,#nameCard,.pop,#sheet,#cmdk .box,#week .box,#modal .panel,#exportMenu{background:var(--solid)}}
-@media (prefers-reduced-transparency:reduce){#top,#tools,#zoom,#selbar,#banner,#nameCard,.pop,#sheet,#cmdk .box,#week .box,#modal .panel,#exportMenu{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+#modal .panel,.pop,#sheet,#cmdk .box,#week .box,#mail .box,#exportMenu,#landing .box{background:radial-gradient(260px circle at var(--mx,18%) var(--my,-20%),var(--shine),transparent 62%),var(--glass-2)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#top,#tools,#zoom,#selbar,#banner,#nameCard,.pop,#sheet,#cmdk .box,#week .box,#mail .box,#modal .panel,#exportMenu{background:var(--solid)}}
+@media (prefers-reduced-transparency:reduce){#top,#tools,#zoom,#selbar,#banner,#nameCard,.pop,#sheet,#cmdk .box,#week .box,#mail .box,#modal .panel,#exportMenu{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 /* header */
 #top{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:max(10px,env(safe-area-inset-top,0px));height:52px;border-radius:26px;display:flex;align-items:center;gap:10px;padding:0 10px 0 18px;min-width:0;z-index:20}
@@ -359,6 +359,35 @@ tr:hover .row-open,.row-open:focus-visible{opacity:1}
 #cmdk input{width:100%;border:0;background:none;color:var(--ink);font:500 17px var(--f);padding:8px 10px 12px;outline:none;border-bottom:1px solid var(--edge)}
 #cmdk .mlist{max-height:min(420px,56vh);padding-top:4px}
 
+/* the TADAS note: one line per person, saved separately so two people can type at once */
+.t-tadas{padding:18px 20px 12px}
+.td-h{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.td-h small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:7px}
+.td-g{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 12px;font-size:18px;line-height:1.42}
+.td-r{display:contents}
+.td-r .tx{white-space:pre-wrap;line-height:inherit;min-height:1.42em;border-radius:7px;padding:0 5px;margin:0 -5px;box-shadow:0 1px 0 var(--edge)}
+.td-r .tx:focus{outline:none;box-shadow:none;background:var(--accent-soft)}
+.t-tadas .td-f{display:flex;gap:16px}
+.t-tadas .addrow{padding:12px 0 2px;font-size:13px}
+.t-tadas .tdmail{display:none}
+.col-list .t-tadas{padding:12px 14px 8px}.col-list .td-g{font-size:14px;gap:6px 9px}.col-list .td-h{font-size:16px;margin-bottom:8px}.col-list .td-h small{font-size:12px}
+.iphone .t-tadas .addrow{padding:14px 0 4px;font-size:16px}.iphone .t-tadas .tdmail{display:inline}
+.iphone #mweek{font-size:17px;font-weight:700;padding-left:10px}
+#btnTadas,#btnMail{font-weight:700}
+#btnTadasMore{padding:7px 5px;margin-left:-8px}
+#mail{position:absolute;inset:0;z-index:73;background:rgba(20,24,50,.16);display:flex;justify-content:center;align-items:flex-start;padding:max(74px,calc(env(safe-area-inset-top,0px) + 74px)) 14px 14px}
+#mail .box{width:min(560px,100%);max-height:100%;border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;box-sizing:border-box;animation:popin .24s var(--spring)}
+#mail .wh{display:flex;align-items:center;gap:6px}
+#mail h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0;flex:1}
+#mail select{font:inherit;font-weight:600;color:var(--ink);background:var(--card-2);border:0;border-radius:99px;padding:6px 12px;min-width:0;max-width:100%}
+#mail label{display:flex;align-items:center;gap:10px;font-weight:600}
+#mail textarea{font:inherit;font-size:14px;line-height:1.6;color:var(--ink);background:var(--card);border:0;box-shadow:0 0 0 .5px var(--edge);border-radius:15px;padding:12px 14px;min-height:250px;resize:vertical;width:100%;box-sizing:border-box;flex:none}
+#mail textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+#mail p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+#mail .mb{display:flex;flex-wrap:wrap;gap:6px}
+.iphone #mail{background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(12px + var(--safeb))}
+.iphone #mail .box{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none}
+.iphone #mail textarea,.iphone #mail select{font-size:16px}.iphone #mail .hbtn{font-size:17px;color:var(--accent);font-weight:600}
 /* who and when on a to-do, and the My week page */
 .t-todo li{flex-wrap:wrap}
 .who{flex:none;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:99px;padding:0;font-size:11.5px;font-weight:600;line-height:18px;text-align:left}
@@ -692,7 +721,9 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
     <div class="tb">
       <div id="peers"></div>
       <span id="sync" title="Connecting…"></span>
-      <button class="hbtn" id="btnWeek" type="button" title="What each person has to do this week"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M4 12h7M4 17.5h5"/><circle cx="17" cy="16" r="4.5"/><path d="M15.2 16.1l1.3 1.3 2.3-2.6"/></svg><span class="lbl">My week</span></button>
+      <button class="hbtn" id="btnTadas" type="button" title="Put this week’s TADAS note on the board" aria-label="TADAS"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l1.4 1.4L12 7.8M8 15.5h8M14.5 9.5H16"/></svg><span class="lbl">TADAS</span></button>
+      <button class="hbtn" id="btnMail" type="button" title="Turn this week’s TADAS note into an email" aria-label="Email TADAS"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg><span class="lbl">Email TADAS</span></button>
+      <button class="hbtn" id="btnTadasMore" type="button" title="Addresses and My week" aria-label="More for TADAS"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
       <button class="hbtn" id="btnFind" type="button" title="Quick find"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="lbl">Search</span><kbd id="findKey">Ctrl K</kbd></button>
       <button class="hbtn" id="btnTheme" type="button" title="Light or dark" aria-label="Light or dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
       <button class="hbtn" id="btnShare" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="lbl">Copy link</span></button>
@@ -703,7 +734,7 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
 
   <!-- iPhone only -->
   <header id="mtop">
-    <div><button id="mup" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span></span></button><button id="mweek" type="button" aria-label="My week" hidden><svg viewBox="0 0 24 24"><path d="M4 6.5h9M4 12h7M4 17.5h5"/><circle cx="17" cy="16" r="4.5"/><path d="M15.2 16.1l1.3 1.3 2.3-2.6"/></svg></button></div>
+    <div><button id="mup" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span></span></button><button id="mweek" type="button" hidden>TADAS</button></div>
     <div id="mtitle"><b></b><small></small></div>
     <div class="r"><button id="mfind" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></button><button id="mmore" type="button" aria-label="Options"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.4"/></svg></button></div>
   </header>
@@ -760,6 +791,14 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
     <div class="wtabs" id="wtabs"></div>
     <div id="wlist"></div>
     <form id="wadd"><input type="text" id="waddT" maxlength="300" autocomplete="off" aria-label="New task"><input type="date" id="waddD" aria-label="Due date"><button class="btn primary" type="submit">Add</button></form>
+  </div></div>
+  <div id="mail" hidden><div class="box" role="dialog" aria-label="TADAS addresses">
+    <div class="wh"><h2>TADAS addresses</h2><button class="hbtn" id="mailClose" type="button">Done</button></div>
+    <p id="mailNote"></p>
+    <textarea id="mailText" aria-label="Addresses, one person per line" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+    <label>Sends it <select id="mailFrom"></select></label>
+    <div class="mb"><button type="button" class="btn primary" id="mailSave">Save</button><button type="button" class="btn" id="mailLink">Copy setup link</button></div>
+    <p>These stay in this browser and are never put on the boards. To email TADAS from another device, copy the setup link and open it there once. The link holds the addresses, so share it only with your team.</p>
   </div></div>
   <datalist id="ppl"></datalist>
   <div id="nameCard" hidden><b>What should your team call you?</b><div class="r"><input id="nameIn" type="text" maxlength="40" placeholder="Your name" autocomplete="name"><button class="btn primary" id="nameSave" type="button">Save</button></div></div>
@@ -1048,7 +1087,7 @@ function patchMany(list, { undo = true } = {}) {
   const ue = [], touch = new Set();
   for (const [id, p] of list) {
     const cur = S.items.get(id); if (!cur) continue;
-    if (undo) ue.push([id, cur.type === 'db' ? { __fields: Object.fromEntries(Object.keys(p).map(k => [k, cur[k] === undefined ? null : clone(cur[k])])) } : clone(cur)]);
+    if (undo) ue.push([id, cur.type === 'db' || cur.type === 'tadas' ? { __fields: Object.fromEntries(Object.keys(p).map(k => [k, cur[k] === undefined ? null : clone(cur[k])])) } : clone(cur)]);
     const next = { ...cur, ...p }; for (const k in p) if (p[k] === undefined) delete next[k];
     S.items.set(id, next); touch.add(id); if (cur.col && cur.col !== next.col) touch.add(cur.col);
     const send = {}; for (const k in p) send[k] = p[k] === undefined ? null : p[k];
@@ -1236,6 +1275,7 @@ function build(id, it) {
     }
     case 'callout': el.innerHTML = `<div class="co"><button type="button" class="co-ic" aria-label="Change icon">${esc(String(it.emoji || '💡').slice(0, 4))}</button>${ed('div class="rt"', 'text', 'Something to remember…', false, clean(showTags(it.text)))}</div>` + rz; break;
     case 'db': el.innerHTML = dbHTML(id, it) + rz; break;
+    case 'tadas': el.innerHTML = tadasHTML(it) + rz; break;
     default: el.innerHTML = `<div class="rt muted">Unsupported card</div>`;
   }
   el.__sig = sigFor(id, it);
@@ -1247,7 +1287,7 @@ const IPHONE = document.documentElement.classList.contains('iphone');
 function place(el, it) {
   if (IPHONE) el.style.order = Math.round((it.y || 0) / 80) * 100000 + Math.round(it.x || 0);
   el.style.left = (it.x || 0) + 'px'; el.style.top = (it.y || 0) + 'px'; el.style.zIndex = it.z || 1;
-  if (it.type !== 'board') el.style.width = (it.w || (it.type === 'db' ? 660 : 260)) + 'px';
+  if (it.type !== 'board') el.style.width = (it.w || (it.type === 'db' ? 660 : it.type === 'tadas' ? 460 : 260)) + 'px';
 }
 function isEditingIn(el) { return S.editing && el && el.contains(S.editing); }
 function sigFor(id, it) {
@@ -1256,6 +1296,7 @@ function sigFor(id, it) {
   else if (it.type === 'column') extra = childrenOf(id).map(([cid, c]) => cid + sigFor(cid, c)).join();
   else if (it.type === 'db') extra = stable(dbPrefs(id));
   else if (it.type === 'toggle') extra = openSet.has(id) ? 'open' : '';
+  else if (it.type === 'tadas') extra = peopleList().join();
   return stable(rest) + extra;
 }
 function leave(el) {
@@ -1280,7 +1321,7 @@ function renderOne(id) {
   const it = S.items.get(id), old = S.els.get(id);
   if (!it) { if (old) { S.els.delete(id); leave(old); } return; }
   if (it.type === 'line') return;
-  if (isEditingIn(old)) { old.dataset.dirty = '1'; return; }
+  if (isEditingIn(old)) { old.dataset.dirty = '1'; if (it.type === 'tadas') tadasLive(old, it); return; }
   if (drag && drag.ids.includes(id)) return;
   if (old && old.parentElement === itemsL && old.__sig === sigFor(id, it)) {
     /* only the position changed: glide there */
@@ -1362,7 +1403,7 @@ function enterEdit(edEl, x, y) {
   if (S.editing && S.editing !== edEl) S.editing.blur();
   const card = edEl.closest('.card'); const id = card.dataset.id;
   S.editBefore = { id, data: clone(S.items.get(id) || {}) };
-  if (edEl.dataset.plain) { try { edEl.contentEditable = 'plaintext-only'; } catch { edEl.contentEditable = 'true'; } if (edEl.contentEditable !== 'plaintext-only') edEl.contentEditable = 'true'; }
+  if (edEl.dataset.plain || edEl.dataset.f.startsWith('p:')) { try { edEl.contentEditable = 'plaintext-only'; } catch { edEl.contentEditable = 'true'; } if (edEl.contentEditable !== 'plaintext-only') edEl.contentEditable = 'true'; }
   else edEl.contentEditable = 'true';
   S.editing = edEl; card.classList.add('editing-cap'); card.__sig = null; const inCol = card.closest('.t-column'); if (inCol) inCol.__sig = null; edEl.focus({ preventScroll: true });
   const hit = x != null ? document.elementFromPoint(x, y) : null;
@@ -1379,11 +1420,12 @@ function commitEdit(edEl, soft) {
   else if (f === 'url') { let u = txt; if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u; if (u !== (it.url || '')) p = { url: u, pic: undefined, desc: undefined }; }
   else if (f === 'hex') { let v = txt.startsWith('#') ? txt : '#' + txt; if (/^#[0-9a-f]{3,8}$/i.test(v) && v !== it.hex) p = { hex: v }; }
   else if (f.startsWith('todo:')) { const i = +f.slice(5); const todos = clone(it.todos || []); if (todos[i] && todos[i].t !== txt) { todos[i].t = txt; p = { todos }; } }
+  else if (f.startsWith('p:')) { const k = f.slice(2), v = txt.replace(/\u00a0/g, ' '); if (v !== (it.p?.[k] || '')) { const next = clone(it); setPath(next, 'p.' + k, v); S.items.set(id, next); wItem(S.board, id, 'upd', { ['p.' + k]: v }); tadasFit(id); } }
   else if (f === 'boardTitle') { const b = S.boards.get(it.ref); const v = txt || 'Untitled board'; if (b && b.title !== v) { S.boards.set(it.ref, { ...b, title: v }); wBoard(it.ref, 'upd', { title: v }); renderCrumbs(); } }
   if (p) patchMany([[id, p]], { undo: false });
   if (f === 'url' && !soft && S.items.get(id)?.url !== S.editBefore?.data.url) previewLink(id);
   if (!soft && S.editBefore && S.editBefore.id === id) {
-    const now = S.items.get(id); if (now && stable(now) !== stable(S.editBefore.data)) pushUndo([[id, now.type === 'db' ? { __fields: { title: S.editBefore.data.title || '' } } : S.editBefore.data]]);
+    const now = S.items.get(id); if (now && stable(now) !== stable(S.editBefore.data)) pushUndo([[id, now.type === 'tadas' ? { __fields: { ['p.' + f.slice(2)]: S.editBefore.data.p?.[f.slice(2)] || '' } } : now.type === 'db' ? { __fields: { title: S.editBefore.data.title || '' } } : S.editBefore.data]]);
     S.editBefore = null;
   }
 }
@@ -1409,11 +1451,13 @@ document.addEventListener('keydown', e => {
       const c = colOrSelf(id); const ne = c && c.querySelector(`[data-id="${id}"] [data-f="todo:${focusI}"]`) || S.els.get(id)?.querySelector(`[data-f="todo:${focusI}"]`);
       if (ne) enterEdit(ne); return;
     }
+    if (f.startsWith('p:') && e.key === 'Tab') { const all = [...t.closest('.card').querySelectorAll('[data-f^="p:"]')], nx = all[all.indexOf(t) + (e.shiftKey ? -1 : 1)]; e.preventDefault(); if (nx) { const k = nx.dataset.f, id = t.closest('.card').dataset.id; t.blur(); const n = S.els.get(id)?.querySelector(`[data-f="${k}"]`); if (n) enterEdit(n); } return; }
     if (t.dataset.plain && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); t.blur(); }
     return;
   }
   if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"],[contenteditable="plaintext-only"]')) return;
   if (!$('#cmdk').hidden) return;
+  if (!$('#mail').hidden) { if (e.key === 'Escape') closeAddresses(); return; }
   if (!$('#week').hidden) { if (e.key === 'Escape') { if (popEl) closePop(); else closeWeek(); } return; }
   if (!$('#modal').hidden) { if (e.key === 'Escape') closeImport(); return; }
   const mod = e.metaKey || e.ctrlKey;
@@ -1479,6 +1523,8 @@ vp.addEventListener('click', e => {
   if (chk && S.canWrite) { const id = chk.closest('.card').dataset.id; const it = S.items.get(id); const todos = clone(it.todos || []); const i = +chk.dataset.i; if (todos[i]) { todos[i].done = !todos[i].done; patch(id, { todos }); } return; }
   const of = e.target.closest('a.openfile');
   if (of) { e.preventDefault(); const it = S.items.get(of.closest('.card').dataset.id); if (it && it.fid) { openBig(it); return; } if (it && it.src) { fetch(it.src).then(r => r.blob()).then(b => { const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }); } return; }
+  if (e.target.closest('.tdmail')) return emailTadas();
+  if (e.target.closest('.tdadd')) return addTadasName(e.target.closest('.tdadd'));
   const add = e.target.closest('.addrow');
   if (add && S.canWrite) { const id = add.closest('.card').dataset.id; const it = S.items.get(id); const todos = [...clone(it.todos || []), { t: '', done: false }]; patch(id, { todos }); const ne = (colOrSelf(id)?.querySelector(`[data-id="${id}"] [data-f="todo:${todos.length - 1}"]`)) || S.els.get(id)?.querySelector(`[data-f="todo:${todos.length - 1}"]`); if (ne) enterEdit(ne); }
 });
@@ -1552,7 +1598,7 @@ function cardPress(e, card) {
     if (dragging) { endDrag(ev); return; }
     if (it.type === 'board' && dbl) { openBoard(it.ref); return; }
     if (it.type === 'board' && !wasSel) return;
-    if (wasSel || dbl) { const hit = document.elementFromPoint(ev.clientX, ev.clientY); const f = hit && hit.closest('[data-f]'); if (it.type === 'db' && !(f && card.contains(f))) return; const target = f && card.contains(f) ? f : card.querySelector('[data-f]'); if (target && (it.type !== 'board' || dbl === false)) enterEdit(target, ev.clientX, ev.clientY); }
+    if (wasSel || dbl) { const hit = document.elementFromPoint(ev.clientX, ev.clientY); const f = hit && (hit.closest('[data-f]') || hit.closest('.td-r')?.querySelector('[data-f]')); if (it.type === 'db' && !(f && card.contains(f))) return; const target = f && card.contains(f) ? f : card.querySelector('[data-f]'); if (target && (it.type !== 'board' || dbl === false)) enterEdit(target, ev.clientX, ev.clientY); }
   };
   addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
 }
@@ -1610,8 +1656,8 @@ function endDrag(ev) {
 }
 function startResize(e, card) {
   e.preventDefault(); e.stopPropagation(); const id = card.dataset.id; const it = S.items.get(id); if (!it || it.col) return;
-  const sx = e.clientX, w0 = it.w || card.offsetWidth; const before = it.type === 'db' ? { __fields: { w: it.w || null } } : clone(it); let w = w0;
-  const mv = ev => { w = Math.max(it.type === 'heading' ? 80 : it.type === 'db' ? 420 : 140, Math.round(w0 + (ev.clientX - sx) / S.view.z)); card.style.transition = 'none'; card.style.width = w + 'px'; scheduleLines(); };
+  const sx = e.clientX, w0 = it.w || card.offsetWidth; const before = it.type === 'db' || it.type === 'tadas' ? { __fields: { w: it.w || null } } : clone(it); let w = w0;
+  const mv = ev => { w = Math.max(it.type === 'heading' ? 80 : it.type === 'db' ? 420 : it.type === 'tadas' ? 260 : 140, Math.round(w0 + (ev.clientX - sx) / S.view.z)); card.style.transition = 'none'; card.style.width = w + 'px'; scheduleLines(); };
   const up = () => { card.style.transition = ''; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (w !== w0) { patchMany([[id, { w }]], { undo: false }); pushUndo([[id, before]]); } };
   addEventListener('pointermove', mv); addEventListener('pointerup', up);
 }
@@ -2035,6 +2081,7 @@ function boardToMd(bid, entries) {
       case 'swatch': return `Color: ${it.hex}`;
       case 'board': return `## ${boardTitle(it.ref)} (board)`;
       case 'toggle': return `**▸ ${it.title || 'Toggle'}**\n\n${htmlToMd(it.text)}`;
+      case 'tadas': return `**${tadasTitle(it)}**\n\n` + tadasRows(it).map(r => `- **${r.n}:** ${r.t.replace(/\n+/g, '; ')}`).join('\n');
       case 'callout': return `> ${it.emoji || '💡'} ${htmlToMd(it.text)}`;
       case 'db': {
         const cell = v => String(v ?? '').replace(/\|/g, '\\|').replace(/\n+/g, ' '), cols = colsOf(it);
@@ -2309,7 +2356,7 @@ function fling(vx, vy) {
   camRaf = requestAnimationFrame(step);
 }
 function centerOn(id) {
-  const el = S.els.get(id); if (!el) return;
+  const el = S.els.get(id); if (!el) return; if (S.items.get(id)?.type === 'tadas') return showTadas(id);
   if (IPHONE) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 3000); return; }
   const r = worldRect(el), v = vp.getBoundingClientRect(), z = Math.min(1, Math.max(S.view.z, .7));
   glideTo({ z, x: v.width / 2 - (r.x + r.w / 2) * z, y: v.height / 2 - (r.y + Math.min(r.h, v.height / z * .6) / 2) * z });
@@ -2324,7 +2371,7 @@ function animateLines(ms = 320) {
 }
 /* light on the glass follows the pointer */
 document.addEventListener('pointermove', e => {
-  const g = e.target.closest && e.target.closest('#top,#tools,#zoom,#selbar,#empty .box,#modal .panel,.pop,#sheet,#cmdk .box,#week .box,#landing .box,#nameCard');
+  const g = e.target.closest && e.target.closest('#top,#tools,#zoom,#selbar,#empty .box,#modal .panel,.pop,#sheet,#cmdk .box,#week .box,#mail .box,#landing .box,#nameCard');
   if (!g) return; const r = g.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }, { passive: true });
 
@@ -2702,6 +2749,7 @@ function searchable(it) {
     case 'swatch': return it.hex || '';
     case 'toggle': return [it.title, plainText(it.text)].filter(Boolean).join(' · ');
     case 'callout': return plainText(it.text);
+    case 'tadas': return [tadasTitle(it), ...tadasRows(it).filter(r => r.t).map(r => r.n + ': ' + r.t)].join(' · ');
     case 'db': return [it.title, ...rowsOf(it).flatMap(([, r]) => [r.n, r.o, r.m, ...Object.values(r.x || {}).filter(v => typeof v === 'string')])].filter(Boolean).join(' · ');
     default: return '';
   }
@@ -2726,7 +2774,7 @@ function actions() {
   const at = () => { const c = viewCenter(); return { x: c.x - 150, y: c.y - 60 }; };
   const list = [];
   if (S.canWrite) for (const i of INSERTS) if (i.k !== 'upload') list.push({ icon: i.icon, label: 'New ' + i.label.toLowerCase(), sub: i.sub, run: () => addAt(i.k, at()) });
-  list.push({ icon: '☑', label: 'My week', sub: 'What each person has to do', run: () => openWeek() }, { icon: '⤢', label: 'Zoom to fit', run: () => fit(true) }, { icon: '◑', label: 'Switch light or dark', run: toggleTheme }, { icon: '⛓', label: 'Copy team link', run: () => $('#btnShare').click() });
+  list.push({ icon: '☑', label: 'TADAS', sub: 'This week’s note, with a line for each person', run: () => openTadas() }, { icon: '✉', label: 'Email TADAS', sub: 'Turn this week’s note into an email', run: () => emailTadas() }, { icon: '@', label: 'TADAS addresses', sub: 'Who gets the email, on this device', run: () => openAddresses() }, { icon: '☰', label: 'My week', sub: 'To-dos with a person or a date, from every board', run: () => openWeek() }, { icon: '⤢', label: 'Zoom to fit', run: () => fit(true) }, { icon: '◑', label: 'Switch light or dark', run: toggleTheme }, { icon: '⛓', label: 'Copy team link', run: () => $('#btnShare').click() });
   return list;
 }
 function findResults(q) {
@@ -2784,7 +2832,7 @@ function setPerson(name, gone) {
   const key = had ? had[0] : lower(n).replace(/[^a-z0-9]/g, '') || uid();
   const rec = { n: had && !had[1].x ? had[1].n : n, k: had && !had[1].x ? had[1].k || 0 : Date.now(), x: !!gone };
   const all = { ...map, [key]: rec }; S.boards.set('home', { ...(S.boards.get('home') || {}), people: all });
-  wBoard('home', 'upd', { people: B.direct ? { [key]: rec } : all }); fillPeople(); return rec.n;
+  wBoard('home', 'upd', { people: B.direct ? { [key]: rec } : all }); fillPeople(); renderMany([...S.items].filter(([, i]) => i.type === 'tadas').map(([i]) => i)); return rec.n;
 }
 const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (iso, n) => isoOf(new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8) + n));
@@ -2921,7 +2969,6 @@ async function addTeamTask(text, who, d) {
   }
   return { ref: { b: 'home', id: TEAMCARD, rid, s: 0 }, text, card: 'Team tasks', o: who, d, done: false, s: 0 };
 }
-$('#btnWeek').onclick = () => S.W && openWeek();
 $('#wclose').onclick = closeWeek;
 $('#week').addEventListener('pointerdown', e => { if (e.target.id === 'week' && !popEl) closeWeek(); });
 $('#week').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); if (popEl) closePop(); else closeWeek(); } });
@@ -2944,6 +2991,140 @@ $('#wpeople').onclick = e => {
   paint(); const add = () => { const v = inp.value.trim(); inp.value = ''; if (v) { setPerson(v); paint(); } return !!v; };
   el.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.n) { setPerson(b.dataset.n, true); paint(); } else { add(); closePop(); } });
   inp.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Escape') closePop(); if (ev.key === 'Enter') { ev.preventDefault(); if (!add()) closePop(); } });
+};
+
+/* ---------- TADAS ----------
+   One note a week with a line for each person on the team. It's its own kind of card, so every line is saved by itself and people can type at the same time.
+   { type: 'tadas', wk: Monday's date, p: { person's key: text } }. Home's own record remembers which board this week's note is on. */
+const tadasWeek = () => { const t = todayIso(), wd = new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8)).getDay(); return addDays(weekStart(t), wd === 0 || wd === 6 ? 7 : 0); };
+const tadasTitle = it => 'TADAS, week of ' + shortDate(it.wk);
+function tadasRows(it) {
+  const map = peopleMap(), p = it.p || {}, on = Object.entries(map).filter(([, v]) => v && v.n && !v.x).sort((a, b) => (a[1].k || 0) - (b[1].k || 0)).map(([k]) => k);
+  return [...on, ...Object.keys(p).filter(k => !on.includes(k) && String(p[k] || '').trim())].map(k => ({ k, n: map[k]?.n || k, t: String(p[k] || '') }));
+}
+const tadasHTML = it => `<div class="td-h">TADAS<small>Week of ${shortDate(it.wk)}</small></div><div class="td-g">${tadasRows(it).map(r => `<div class="td-r"><b>${esc(r.n)}:</b><div class="tx" data-f="p:${esc(r.k)}" data-ph="" role="textbox" aria-label="${esc(r.n)}" aria-multiline="true">${esc(r.t)}</div></div>`).join('')}</div><div class="td-f"><button class="addrow tdadd" type="button">+ Add a name</button><button class="addrow tdmail" type="button">Email TADAS</button></div>`;
+/* while you type on one line, keep showing what others write on theirs */
+function tadasLive(el, it) { for (const r of tadasRows(it)) { const n = el.querySelector(`[data-f="p:${CSS.escape(r.k)}"]`); if (n && n !== S.editing && n.textContent !== r.t) n.textContent = r.t; } }
+function findTadas(wk) { const at = S.boards.get('home')?.tadas, all = [...S.items].filter(([, i]) => i.type === 'tadas' && i.wk === wk).map(([i]) => i); return at && at.b === S.board && all.includes(at.i) ? at.i : all[0]; }
+const tadasAt = wk => { const at = S.boards.get('home')?.tadas; return at && at.wk === wk && at.b !== S.board ? at : null; };
+function showTadas(id) {
+  const el = S.els.get(id); if (!el) return;
+  if (IPHONE) return el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  /* big enough to read from across the room */
+  const r = worldRect(el), v = vp.getBoundingClientRect(), L = isPhone() ? 10 : 100, T = 122, z = Math.min(1.7, Math.max(.4, Math.min((v.width - L - 24) / r.w, (v.height - T - 70) / r.h)));
+  glideTo({ z, x: L + (v.width - L - r.w * z) / 2 - r.x * z, y: T + Math.max(0, (v.height - T - 70 - r.h * z) / 2) - r.y * z });
+}
+/* the note grew past the bottom of the screen: step back so all of it shows */
+function tadasFit(id) { const el = S.els.get(id); if (el && !IPHONE && el.parentElement === itemsL && el.getBoundingClientRect().bottom > innerHeight - 24) showTadas(id); }
+let tadasBusy = false;
+async function openTadas() {
+  if (!S.W || !S.loaded || tadasBusy) return;
+  const wk = tadasWeek(), here = findTadas(wk), at = tadasAt(wk); closeWeek(); closePop(); closeFind(); if (S.editing) S.editing.blur();
+  S.sel.clear(); paintSel(); if (here) return showTadas(here);
+  if (at) {
+    tadasBusy = true; let there = null; try { there = await B.getItem(at.b, at.i); } catch { there = S.boards.has(at.b); } tadasBusy = false;
+    if (there) return goToCard(at.b, at.i);
+  }
+  if (!S.canWrite) return toast('You can only view this workspace.', 3500);
+  if (!peopleList().length && S.me?.name) setPerson(S.me.name);
+  /* in the middle of the screen if there's room, otherwise beside everything else */
+  const W = 460, H = 130 + 36 * Math.max(3, peopleList().length), c = viewCenter(), pos = { x: Math.round(c.x - W / 2), y: Math.round(c.y - H / 2) };
+  const boxes = IPHONE ? [] : [...itemsL.children].filter(e => e.dataset.id).map(worldRect), hits = boxes.some(b => b.x < pos.x + W + 20 && b.x + b.w > pos.x - 20 && b.y < pos.y + H + 20 && b.y + b.h > pos.y - 20);
+  if (IPHONE) Object.assign(pos, phoneSpot()); else if (hits) { pos.x = Math.round(Math.min(...boxes.map(b => b.x)) - W - 60); pos.y = Math.round(Math.min(...boxes.map(b => b.y))); }
+  const id = create({ type: 'tadas', ...pos, z: maxZ() + 1, w: W, wk, p: {} });
+  const rec = { tadas: { wk, b: S.board, i: id } }; S.boards.set('home', { ...(S.boards.get('home') || {}), ...rec }); wBoard('home', 'upd', rec);
+  requestAnimationFrame(() => { showTadas(id); const f = !IPHONE && S.els.get(id)?.querySelector('[data-f]'); if (f) enterEdit(f); });
+}
+function addTadasName(btn) {
+  const r = btn.getBoundingClientRect(), el = openPop(r.left, r.bottom + 4, '<div class="asg"><input type="text" placeholder="Name" maxlength="40" aria-label="Name"><div class="end"><span></span><button type="button">Add</button></div></div>'), inp = el.querySelector('input');
+  const add = () => { const v = inp.value.trim(); closePop(); if (v) setPerson(v); };
+  inp.focus(); el.querySelector('button').onclick = add; inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); add(); } if (e.key === 'Escape') closePop(); };
+}
+
+/* ---------- Email TADAS ----------
+   Opens this week's note as a new email in the sender's own mail, ready to read over. Nothing is sent from here.
+   Addresses are kept in this browser only, never in the workspace: anyone with the workspace link can read what's in it.
+   A setup link (…#workspace/mail-…) carries them to another device; the part after # never reaches a server. */
+const ADDRESS = /[A-Z0-9][A-Z0-9._%+-]*@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}/i; let mailSetup = '';
+const TOUCHMAIL = /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
+const goodBook = b => { const to = {}; for (const [n, e] of Object.entries(b?.to || {})) if (n && typeof e === 'string' && ADDRESS.exec(e)?.[0] === e) to[String(n).slice(0, 40)] = e; return { from: typeof b?.from === 'string' ? b.from : '', to }; };
+const mailBook = (w = S.W) => goodBook(lsGet('timinote-mail-' + w));
+const saveBook = (b, w = S.W) => { lsSet('timinote-mail-' + w, goodBook(b)); try { navigator.storage?.persist?.().catch(() => {}); } catch {} };
+const addressOf = (book, n) => { const k = Object.keys(book.to).find(k => lower(k) === lower(n)); return k ? book.to[k] : ''; };
+const mailSender = book => { const all = Object.keys(book.to); return all.find(n => lower(n) === lower(book.from)) || all.find(n => lower(n) === lower(resolveName(S.me?.name))) || ''; };
+/* one person per line, in any of the usual ways: "Josh: a@b.com", "Josh <a@b.com>", "a@b.com Josh" */
+function readBook(text) {
+  const to = {}; let skipped = 0;
+  for (const line of String(text).split(/\n/)) {
+    const m = ADDRESS.exec(line); if (!m) continue;
+    const name = resolveName((line.slice(0, m.index) + ' ' + line.slice(m.index + m[0].length)).replace(/[^\p{L}\p{N}.'’ -]/gu, ' ').replace(/\s+/g, ' ').replace(/^[ .-]+|[ .-]+$/g, ''));
+    if (name) to[name] = m[0]; else skipped++;
+  }
+  return { to, skipped };
+}
+function takeMailSetup() {
+  const m = /^#([A-Za-z0-9]{20,64})\/mail-([A-Za-z0-9_-]+)$/.exec(location.hash); if (!m) return;
+  history.replaceState(null, '', '#' + m[1]);
+  try {
+    const got = goodBook(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[2].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))))), had = mailBook(m[1]);
+    if (Object.keys(got.to).length) { saveBook({ from: got.from || had.from, to: { ...had.to, ...got.to } }, m[1]); mailSetup = 'The team’s addresses are saved on this device. Look them over, then press Done.'; }
+  } catch {}
+}
+function mailSetupLink() { const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(mailBook())))); return location.origin + location.pathname + '#' + S.W + '/mail-' + b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function paintFrom(book) { const from = mailSender(book); $('#mailFrom').innerHTML = (from ? '' : '<option value="">Choose who…</option>') + Object.keys(book.to).map(n => `<option value="${esc(n)}"${n === from ? ' selected' : ''}>${esc(n)}</option>`).join(''); }
+function openAddresses(note) {
+  if (!S.W) return; closeWeek(); closePop(); closeFind(); if (S.editing) S.editing.blur();
+  const book = mailBook(), names = [...peopleList(), ...Object.keys(book.to).filter(n => !peopleList().some(p => lower(p) === lower(n)))];
+  $('#mailNote').textContent = note || 'Who gets the TADAS email. One person per line, and you can paste a list.';
+  $('#mailText').value = names.map(n => n + ': ' + addressOf(book, n)).join('\n'); paintFrom(book); $('#mail').hidden = false;
+}
+function saveAddresses() {
+  const got = readBook($('#mailText').value), book = { from: $('#mailFrom').value || mailBook().from, to: got.to }; saveBook(book); paintFrom(mailBook());
+  return got;
+}
+function closeAddresses() { if ($('#mail').hidden) return; saveAddresses(); mailSetup = ''; if ($('#mail').contains(document.activeElement)) document.activeElement.blur(); $('#mail').hidden = true; }
+$('#mailSave').onclick = () => { const got = saveAddresses(), n = Object.keys(got.to).length; toast(got.skipped ? `Saved ${n}. ${got.skipped} had no name, so ${got.skipped === 1 ? 'it was' : 'they were'} left out.` : n === 1 ? 'Saved 1 address on this device' : `Saved ${n} addresses on this device`, 3500); };
+$('#mailClose').onclick = closeAddresses; $('#mailText').addEventListener('change', saveAddresses); $('#mailFrom').addEventListener('change', saveAddresses);
+$('#mail').addEventListener('pointerdown', e => { if (e.target.id === 'mail') closeAddresses(); });
+$('#mail').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeAddresses(); } });
+$('#mailLink').onclick = async () => { saveAddresses(); const u = mailSetupLink(); try { await navigator.clipboard.writeText(u); toast('Setup link copied. Open it once on the other device.', 4000); } catch { toast(u, 12000); } };
+function tadasMail(it, sign) {
+  const rows = tadasRows(it).map(r => ({ n: r.n, l: r.t.split('\n').map(x => x.trim()).filter(Boolean) })).filter(r => r.l.length);
+  const link = location.origin + location.pathname + '#' + S.W + (S.board === 'home' ? '' : '/b-' + S.board);
+  return { rows, subject: 'TADAS for the week of ' + shortDate(it.wk), body: ['Hi all,', `Here are the TADAS for the week of ${shortDate(it.wk)}.`, ...rows.map(r => r.l.length === 1 ? `${r.n}: ${r.l[0]}` : `${r.n}:\n` + r.l.map(x => /^[-•*]|^\d+[.)]/.test(x) ? x : '- ' + x).join('\n')), 'See them on Timinote:\n' + link, ...(sign ? [sign] : [])].join('\n\n') };
+}
+function mailLinks(from, to, subject, body) {
+  const e = encodeURIComponent, list = to.map(e).join(',');
+  const gmail = b => 'https://accounts.google.com/AccountChooser?Email=' + e(from) + '&continue=' + e(`https://mail.google.com/mail/?authuser=${e(from)}&view=cm&fs=1&tf=cm&to=${list}&su=${e(subject)}` + (b ? '&body=' + e(b) : ''));
+  const other = b => `mailto:${list}?subject=${e(subject)}` + (b ? '&body=' + e(b.replace(/\n/g, '\r\n')) : ''), app = b => `googlegmail:///co?to=${list}&subject=${e(subject)}` + (b ? '&body=' + e(b) : '');
+  /* Google turns away links over about 8,000 characters, and some mail apps on computers stop at about 2,000. A longer note is copied instead, to paste in. */
+  const fitTo = (make, max) => { const u = make(body); return u.length > max ? { u: make(''), long: true } : { u, long: false }; };
+  return { gmail: fitTo(gmail, 7000), app: fitTo(app, 7000), other: fitTo(other, TOUCHMAIL ? 7000 : 1900) };
+}
+function copyText(t) {
+  const ta = Object.assign(document.createElement('textarea'), { value: t }); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px'; document.body.appendChild(ta); ta.focus({ preventScroll: true }); ta.setSelectionRange(0, t.length); let ok = false;
+  try { ok = document.execCommand('copy'); } catch {} ta.remove(); if (!ok) navigator.clipboard?.writeText(t).catch(() => {});
+}
+function goMail(l, body, tab) { if (l.long) copyText(body); const a = document.createElement('a'); a.href = l.u; a.rel = 'noopener'; if (tab) a.target = '_blank'; document.body.appendChild(a); a.click(); a.remove(); }
+const andList = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
+function emailTadas() {
+  if (!S.W || !S.loaded) return; if (S.editing) S.editing.blur(); closeWeek(); closePop(); closeFind();
+  const wk = tadasWeek(), id = findTadas(wk);
+  if (!id) { const at = tadasAt(wk); if (at) { goToCard(at.b, at.i); return toast('Here’s this week’s TADAS. Press Email TADAS again to email it.', 5000); } return toast('There’s no TADAS note for this week yet. Press TADAS to start one.', 5000); }
+  const book = mailBook(), sender = mailSender(book); if (!sender) return openAddresses(Object.keys(book.to).length ? 'Choose who sends the TADAS email, then press Done and Email TADAS again.' : 'This device doesn’t have the team’s addresses yet. Add them once, choose who sends the email, then press Done and Email TADAS again.');
+  const m = tadasMail(S.items.get(id), sender); if (!m.rows.length) return toast('Nobody has anything written in this week’s TADAS yet.', 5000);
+  const from = addressOf(book, sender), names = peopleList(), no = names.filter(n => !addressOf(book, n)), to = [...new Set(names.map(n => addressOf(book, n)).filter(Boolean))], l = mailLinks(from, to, m.subject, m.body), isG = /@(gmail|googlemail)\.com$/i.test(from);
+  const miss = no.length ? ` ${andList(no)} ${no.length === 1 ? 'has' : 'have'} no address yet, so it won’t reach them.` : '', paste = ' The note is long, so it’s copied: click in the message and paste.';
+  if (!TOUCHMAIL) { const go = isG ? l.gmail : l.other; goMail(go, m.body, isG); return toast(`Opening it in ${sender}’s ${isG ? 'Gmail' : 'mail'}.` + (go.long ? paste : '') + miss, go.long || miss ? 9000 : 3500); }
+  const pick = k => { closePop(); if (k === 'copy') { copyText(m.body); return toast('Copied'); } const go = k === 'app' ? l.app : l.other; goMail(go, m.body); if (go.long) toast(paste.trim(), 9000); };
+  const btns = `${isG ? '<button type="button" class="mi" data-k="app">Open in Gmail</button>' : ''}<button type="button" class="mi" data-k="other">${isG ? 'Another mail app' : 'Open the email'}</button><button type="button" class="mi" data-k="copy">Copy the text</button>`, info = `<div class="mhead">Check that From says ${esc(from)}.${esc(miss)}</div>`;
+  if (IPHONE) return openMSheet(info + `<div class="list">${btns.replace(/ class="mi"/g, '')}</div>`, k => { closeMSheet(); pick(k); });
+  const r = $('#btnMail').getBoundingClientRect(), el = openPop(r.left, r.bottom + 6, `<div style="width:250px">${info}${btns}</div>`); el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) pick(b.dataset.k); });
+}
+$('#btnTadas').onclick = () => openTadas(); $('#btnMail').onclick = () => emailTadas();
+$('#btnTadasMore').onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect(), el = openPop(r.right - 250, r.bottom + 6, '<div style="width:250px"><button type="button" class="mi" data-k="addr"><i>@</i><span><b>Addresses</b><small>Who gets the TADAS email</small></span></button><button type="button" class="mi" data-k="week"><i>☰</i><span><b>My week</b><small>To-dos with a person or a date</small></span></button></div>');
+  el.addEventListener('click', ev => { const k = ev.target.closest('[data-k]')?.dataset.k; if (!k) return; closePop(); if (k === 'addr') openAddresses(); else openWeek(); });
 };
 
 /* ---------- waiting for the pointer, merging queued writes ---------- */
@@ -3020,7 +3201,7 @@ function closeMSheet() {
 function phoneAdd(k) { if (k === 'upload') $('#upFile').click(); else addAt(k, { x: 0, y: 0 }); }
 function phoneMenu() {
   const w = S.canWrite, dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
-  openMSheet(`<div class="list"><button data-k="week">My week</button></div>
+  openMSheet(`<div class="list"><button data-k="tadas">TADAS</button><button data-k="mail">Email TADAS</button><button data-k="addr">TADAS addresses</button><button data-k="week">My week</button></div>
     <div class="list"><button data-k="undo"${w && S.undo.length ? '' : ' disabled'}>Undo</button>${S.board !== 'home' && w ? '<button data-k="rename">Rename this board</button>' : ''}<button data-k="share">Share team link</button></div>
     <div class="list"><button data-k="theme">Appearance<small>${dark ? 'Dark' : 'Light'}</small></button><label>Your name<input id="mname" maxlength="40" placeholder="Shown to your team" autocomplete="name" value="${esc(S.me.name || '')}"></label></div>
     <div class="list">${w ? '<button data-k="import">Import from Milanote</button>' : ''}<button data-k="md">Export this board as text</button><button data-k="json">Save a backup</button></div>`, k => {
@@ -3028,6 +3209,9 @@ function phoneMenu() {
     closeMSheet();
     if (k === 'undo') undo();
     else if (k === 'week') openWeek();
+    else if (k === 'tadas') openTadas();
+    else if (k === 'mail') emailTadas();
+    else if (k === 'addr') openAddresses();
     else if (k === 'share') phoneShare();
     else if (k === 'import') openImport();
     else if (k === 'rename') phoneRename();
@@ -3055,7 +3239,7 @@ if (IPHONE) {
   $('#selbar').addEventListener('mousedown', e => e.preventDefault());
   $('#emptyTitle').nextElementSibling.textContent = 'Use the buttons below to add something.';
   $('#mup').onclick = e => openBoard(e.currentTarget.dataset.b);
-  $('#mfind').onclick = openFind; $('#mweek').onclick = () => S.W && openWeek(); $('#mmore').onclick = () => S.W && phoneMenu(); $('#mtitle').onclick = e => { if (e.target.tagName === 'B') phoneRename(); };
+  $('#mfind').onclick = openFind; $('#mweek').onclick = () => openTadas(); $('#mmore').onclick = () => S.W && phoneMenu(); $('#mtitle').onclick = e => { if (e.target.tagName === 'B') phoneRename(); };
   const x = document.createElement('button'); x.id = 'mfindx'; x.type = 'button'; x.textContent = 'Cancel'; x.onclick = closeFind; $('#findIn').after(x);
   $('#mbar').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !S.canWrite || !S.W) return;
@@ -3101,7 +3285,7 @@ if (IPHONE) {
     const id = card.dataset.id, it = S.items.get(id); if (!it) return;
     if (it.type === 'board') return openBoard(it.ref);
     S.sel = new Set([id]); paintSel();
-    const f = e.target.closest('[data-f]'); if (f && card.contains(f)) enterEdit(f, e.clientX, e.clientY);
+    const f = e.target.closest('[data-f]') || e.target.closest('.td-r')?.querySelector('[data-f]'); if (f && card.contains(f)) enterEdit(f, e.clientX, e.clientY);
   });
 }
 
@@ -3147,7 +3331,7 @@ async function boot() {
   B.subBoards(changes => {
     const touch = [];
     for (const c of changes) { if (c.type === 'removed') S.boards.delete(c.id); else S.boards.set(c.id, c.data); }
-    for (const [id, it] of S.items) if (it.type === 'board') touch.push(id);
+    for (const [id, it] of S.items) if (it.type === 'board' || it.type === 'tadas') touch.push(id);
     renderCrumbs(); renderMany(touch); renderAvatars();
   }, () => {});
   if (S.fs) startPresence();
@@ -3157,7 +3341,7 @@ async function boot() {
 }
 addEventListener('resize', () => { applyView(); scheduleLines(); });
 applyView(); renderCrumbs();
-boot();
+takeMailSetup(); boot().then(() => { if (mailSetup && S.W) openAddresses(mailSetup); });
 })();
 </script>
 </body>
