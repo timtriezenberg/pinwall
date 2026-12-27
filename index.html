@@ -443,7 +443,7 @@ li.done .who .late,.wk.done .late{color:inherit}
 #viewer .vw-top span{display:flex;gap:8px;flex:none}
 #viewer .btn:not(.primary){background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
 #viewer [hidden]{display:none!important}
-#vwBody{min-height:0;display:grid;place-items:center;overflow:auto;border-radius:16px}
+#vwBody{min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:auto;border-radius:16px}
 #vwBody iframe{width:100%;height:100%;border:0;background:#fff;border-radius:16px}
 #vwBody video,#vwBody img{max-width:100%;max-height:100%;border-radius:12px}
 #vwBody .vw-msg{text-align:center;line-height:1.6;padding:20px;max-width:420px}
