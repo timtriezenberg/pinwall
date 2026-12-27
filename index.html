@@ -3085,6 +3085,12 @@ function saveAddresses() {
 function closeAddresses() { if ($('#mail').hidden) return; saveAddresses(); mailSetup = ''; if ($('#mail').contains(document.activeElement)) document.activeElement.blur(); $('#mail').hidden = true; }
 $('#mailSave').onclick = () => { const got = saveAddresses(), n = Object.keys(got.to).length; toast(got.skipped ? `Saved ${n}. ${got.skipped} had no name, so ${got.skipped === 1 ? 'it was' : 'they were'} left out.` : n === 1 ? 'Saved 1 address on this device' : `Saved ${n} addresses on this device`, 3500); };
 $('#mailClose').onclick = closeAddresses; $('#mailText').addEventListener('change', saveAddresses); $('#mailFrom').addEventListener('change', saveAddresses);
+/* a pasted list fills in everyone's line, wherever the cursor is */
+$('#mailText').addEventListener('paste', e => {
+  const got = readBook(e.clipboardData?.getData('text/plain') || '').to; if (Object.keys(got).length < 2) return; e.preventDefault();
+  const to = readBook($('#mailText').value).to; for (const [n, a] of Object.entries(got)) { for (const k of Object.keys(to)) if (lower(k) === lower(n)) delete to[k]; to[n] = a; }
+  const names = [...peopleList(), ...Object.keys(to).filter(n => !peopleList().some(p => lower(p) === lower(n)))]; $('#mailText').value = names.map(n => n + ': ' + addressOf({ to }, n)).join('\n'); saveAddresses();
+});
 $('#mail').addEventListener('pointerdown', e => { if (e.target.id === 'mail') closeAddresses(); });
 $('#mail').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeAddresses(); } });
 $('#mailLink').onclick = async () => { saveAddresses(); const u = mailSetupLink(); try { await navigator.clipboard.writeText(u); toast('Setup link copied. Open it once on the other device.', 4000); } catch { toast(u, 12000); } };
