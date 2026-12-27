@@ -186,7 +186,15 @@ li.done .chk::after{content:"";width:8px;height:4px;border:2px solid #fff;border
 .tx{flex:1;min-width:20px;line-height:1.45;overflow-wrap:anywhere}
 .addrow{border:0;background:none;color:var(--muted);font-size:12.5px;padding:0 16px 12px 42px;cursor:pointer;text-align:left;opacity:0;transition:opacity .15s}
 .card:hover .addrow,.card.sel .addrow{opacity:1}
+.t-link{overflow:hidden}
 .t-link .lk{padding:14px 16px;display:grid;gap:5px}
+.t-link .pv{display:block;position:relative;background:var(--card-2);overflow:hidden}
+.t-link .pv img{display:block;width:100%;max-height:260px;object-fit:cover;pointer-events:none}
+.t-link .pv.wide img{aspect-ratio:16/9}
+.t-link .pv a{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(10,12,22,.62)}
+.t-link .pv a::after{content:"";position:absolute;left:18px;top:14px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.t-link .dsc{font-size:13px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.t-link .dsc:not([contenteditable="true"]):not([contenteditable="plaintext-only"]){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .t-link .dom{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
 .t-link .dom b{width:18px;height:18px;border-radius:6px;background:var(--card-2);color:var(--ink);display:grid;place-items:center;font-size:10px;font-weight:700}
 .t-link .ttl{font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
@@ -1130,6 +1138,44 @@ function boardFace(b) {
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="11" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/></svg>';
 }
 function domainOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }
+/* ---------- link previews ----------
+   The picture comes from the card itself (a small JPEG, or a picture address on one of the hosts below), or for YouTube
+   straight from the video's own id. Only a site that lets a web page ask it directly is asked; no other service is told
+   which links the team saves. */
+const PIC_HOSTS = ['i.ytimg.com', 'i.vimeocdn.com', 'upload.wikimedia.org', 'thumb.wikimedia.org'];
+const hostOf = u => { try { return new URL(u).hostname.toLowerCase(); } catch { return ''; } };
+function ytId(u) {
+  let x; try { x = new URL(u); } catch { return ''; }
+  const h = x.hostname.replace(/^(www|m|music)\./, ''), p = x.pathname.split('/');
+  const id = h === 'youtu.be' ? p[1] : h === 'youtube.com' || h === 'youtube-nocookie.com' ? (p[1] === 'watch' ? x.searchParams.get('v') : ['shorts', 'embed', 'live', 'v'].includes(p[1]) ? p[2] : '') : '';
+  return /^[\w-]{11}$/.test(id || '') ? id : '';
+}
+const isVimeo = u => /^https?:\/\/(www\.|player\.)?vimeo\.com\/(video\/|channels\/[\w-]+\/|showcase\/\d+\/video\/)?\d+/i.test(u || '');
+function linkPic(it) {
+  const p = typeof it.pic === 'string' ? it.pic : '';
+  if (boardCover({ cover: p })) return p;
+  if (/^https:\/\//.test(p) && PIC_HOSTS.includes(hostOf(p))) return p;
+  const y = ytId(it.url); return y ? `https://i.ytimg.com/vi/${y}/hqdefault.jpg` : '';
+}
+async function askSite(u) {
+  const get = async a => { const r = await fetch(a, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000) }); if (!r.ok) throw 0; return r.json(); };
+  const cut = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + '\u2026' : t; };
+  const pic = p => typeof p === 'string' && /^https:\/\//.test(p) && p.length < 600 && PIC_HOSTS.includes(hostOf(p)) ? p : '';
+  if (ytId(u)) { const d = await get('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + ytId(u))); return { title: cut(d.title, 200), desc: cut(d.author_name, 100) }; }
+  if (isVimeo(u)) { const d = await get('https://vimeo.com/api/oembed.json?width=640&url=' + encodeURIComponent(u)); return { title: cut(d.title, 200), desc: cut(d.author_name, 100), pic: pic(d.thumbnail_url) }; }
+  const w = /^https?:\/\/([a-z-]+)\.(?:m\.)?wikipedia\.org\/wiki\/([^?#]+)/i.exec(u);
+  if (w) { const d = await get(`https://${w[1].toLowerCase()}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(decodeURIComponent(w[2]))}`); return { title: cut(d.title, 200), desc: cut(d.extract, 280), pic: pic(d.thumbnail && d.thumbnail.source) }; }
+  return null;
+}
+/* asked once, by the person who adds the link; what comes back is saved on the card for everyone */
+async function previewLink(id) {
+  const b = S.board, it = S.items.get(id); if (!it || it.type !== 'link' || !safeUrl(it.url) || !S.canWrite) return;
+  const u = it.url; let d = null; try { d = await askSite(u); } catch {} if (!d) return;
+  const now = S.items.get(id); if (S.board !== b || !now || now.url !== u) return;
+  const p = {}; if (d.title && !now.title && !(S.editing && S.editing.dataset.f === 'title' && S.editing.closest('.card').dataset.id === id)) p.title = d.title;
+  if (d.desc && !now.desc) p.desc = d.desc; if (d.pic && !now.pic) p.pic = d.pic;
+  if (Object.keys(p).length) patch(id, p, { undo: false });
+}
 function imgSrc(it) { if (typeof it.src === 'string' && it.src.startsWith('data:image/')) return it.src; return ''; }
 function build(id, it) {
   const el = document.createElement('div'); el.className = 'card t-' + it.type; el.dataset.id = id;
@@ -1143,8 +1189,10 @@ function build(id, it) {
       el.innerHTML = ed('div class="tt"', 'title', 'Title', true, esc(noTags(it.title))) + `<ul>${rows}</ul><button class="addrow" type="button">+ Add item</button>` + rz; break;
     }
     case 'link': {
-      const u = safeUrl(it.url), d = domainOf(u);
-      el.innerHTML = `<div class="lk"><div class="dom"><b>${esc((d[0] || '↗').toUpperCase())}</b>${esc(d || 'Link')}</div>${ed('div class="ttl"', 'title', d ? 'Add a title' : 'Title', true, esc(noTags(it.title)))}${ed('div class="url"', 'url', 'Paste a link…', true, esc(it.url))}${u ? `<a class="open" href="${esc(u)}" target="_blank" rel="noopener">Open link ↗</a>` : ''}</div>` + rz; break;
+      const u = safeUrl(it.url), d = domainOf(u), pic = linkPic(it), film = ytId(u) || isVimeo(u);
+      el.innerHTML = `${pic ? `<div class="pv${film ? ' wide' : ''}"><img src="${esc(pic)}" alt="" draggable="false" loading="lazy" referrerpolicy="no-referrer">${film ? `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="Play"></a>` : ''}</div>` : ''}<div class="lk"><div class="dom"><b>${esc((d[0] || '↗').toUpperCase())}</b>${esc(d || 'Link')}</div>${ed('div class="ttl"', 'title', d ? 'Add a title' : 'Title', true, esc(noTags(it.title)))}${it.desc ? ed('div class="dsc"', 'desc', 'Add a description', true, esc(noTags(it.desc))) : ''}${ed('div class="url"', 'url', 'Paste a link…', true, esc(it.url))}${u ? `<a class="open" href="${esc(u)}" target="_blank" rel="noopener">Open link ↗</a>` : ''}</div>` + rz;
+      const im = el.querySelector('.pv img'); if (im) { const drop = () => { im.parentNode.remove(); scheduleLines(); }; im.onerror = drop; /* YouTube sends a small grey picture for a video that's gone */ im.onload = () => im.naturalWidth <= 120 && hostOf(pic) === 'i.ytimg.com' ? drop() : scheduleLines(); }
+      break;
     }
     case 'image': {
       const s = imgSrc(it);
@@ -1327,12 +1375,13 @@ function commitEdit(edEl, soft) {
   const f = edEl.dataset.f; const txt = edEl.innerText.replace(/\n+$/, '').trim();
   let p = null;
   if (f === 'text') { const v = clean(edEl.innerHTML); if (v !== (it.text || '')) p = { text: v }; }
-  else if (f === 'title' || f === 'caption') { if (txt !== (it[f] || '')) p = { [f]: txt }; }
-  else if (f === 'url') { let u = txt; if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u; if (u !== (it.url || '')) p = { url: u }; }
+  else if (f === 'title' || f === 'caption' || f === 'desc') { if (txt !== (it[f] || '')) p = { [f]: txt }; }
+  else if (f === 'url') { let u = txt; if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u; if (u !== (it.url || '')) p = { url: u, pic: undefined, desc: undefined }; }
   else if (f === 'hex') { let v = txt.startsWith('#') ? txt : '#' + txt; if (/^#[0-9a-f]{3,8}$/i.test(v) && v !== it.hex) p = { hex: v }; }
   else if (f.startsWith('todo:')) { const i = +f.slice(5); const todos = clone(it.todos || []); if (todos[i] && todos[i].t !== txt) { todos[i].t = txt; p = { todos }; } }
   else if (f === 'boardTitle') { const b = S.boards.get(it.ref); const v = txt || 'Untitled board'; if (b && b.title !== v) { S.boards.set(it.ref, { ...b, title: v }); wBoard(it.ref, 'upd', { title: v }); renderCrumbs(); } }
   if (p) patchMany([[id, p]], { undo: false });
+  if (f === 'url' && !soft && S.items.get(id)?.url !== S.editBefore?.data.url) previewLink(id);
   if (!soft && S.editBefore && S.editBefore.id === id) {
     const now = S.items.get(id); if (now && stable(now) !== stable(S.editBefore.data)) pushUndo([[id, now.type === 'db' ? { __fields: { title: S.editBefore.data.title || '' } } : S.editBefore.data]]);
     S.editBefore = null;
@@ -1743,7 +1792,7 @@ document.addEventListener('paste', e => {
   if (files.length) { e.preventDefault(); addFiles(files, w); return; }
   const txt = (e.clipboardData?.getData('text/plain') || '').trim(); if (!txt) return;
   e.preventDefault(); const z = maxZ() + 1;
-  if (/^https?:\/\/\S+$/i.test(txt)) { const id = create({ type: 'link', x: Math.round(w.x), y: Math.round(w.y), z, w: 280, url: txt, title: '' }); S.sel = new Set([id]); }
+  if (/^https?:\/\/\S+$/i.test(txt)) { const id = create({ type: 'link', x: Math.round(w.x), y: Math.round(w.y), z, w: 280, url: txt, title: '' }); S.sel = new Set([id]); previewLink(id); }
   else { const id = create({ type: 'note', x: Math.round(w.x), y: Math.round(w.y), z, w: 260, text: mdToHtml(txt.split('\n')) }); S.sel = new Set([id]); }
   paintSel();
 });
@@ -2647,7 +2696,7 @@ function searchable(it) {
     case 'note': return plainText(it.text);
     case 'heading': case 'column': return it.title || '';
     case 'todo': return [it.title, ...(it.todos || []).flatMap(t => [t.t, t.o])].filter(Boolean).join(' · ');
-    case 'link': return [it.title, it.url].filter(Boolean).join(' · ');
+    case 'link': return [it.title, it.desc, it.url].filter(Boolean).join(' · ');
     case 'image': return it.caption || '';
     case 'file': return it.name || '';
     case 'swatch': return it.hex || '';
