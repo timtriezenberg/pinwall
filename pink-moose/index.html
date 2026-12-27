@@ -9,11 +9,12 @@
 </head>
 <body>
 <script>
-/* Preview of the Pink Moose look. It loads the current Timinote page as it is and adds the style layer, so it always has the
-   newest features. The normal page is untouched.  ?demo opens made-up boards that are saved only in this browser. */
+/* The Pink Moose look is the normal Timinote now, so this address leads there.  ?demo opens made-up boards that are saved only
+   in this browser, for trying things out; ?phone shows the iPhone layout on a computer. */
 (async () => {
   const q = new URLSearchParams(location.search), demo = q.has('demo'), last = 'timinote-last-ws';
   const swap = (h, a, b) => h.split(a).join(b);
+  if (!demo && !q.has('phone') && !q.has('iphone')) { let w = null; try { w = JSON.parse(localStorage.getItem(last)); } catch {} location.replace('../' + (location.hash || (/^[A-Za-z0-9]{20,64}$/.test(w || '') ? '#' + w : ''))); return; }
   /* ?phone shows the iPhone layout in a phone-sized window on a computer; add &demo for the sample boards */
   if (q.has('phone') && !q.has('iphone')) {
     document.body.style.cssText = 'margin:0;min-height:100vh;display:grid;place-items:center;background:#e39aa5';
@@ -37,10 +38,7 @@
     }
     if (q.has('iphone')) h = swap(h, '/iPhone|iPod/.test(navigator.userAgent)', 'true');
     h = swap(h, 'href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"');
-    /* the style layer goes in with the page, so the usual look never flashes first */
-    const cr = await fetch('pink-moose.css?' + v); if (!cr.ok) throw 0; const css = await cr.text();
-    const fonts = ['oswald', 'public-sans', 'yellowtail'].map(f => `<link rel="preload" as="font" type="font/woff2" href="fonts/${f}.woff2" crossorigin>`).join('');
-    h = h.replace('</head>', () => fonts + `<style>${css}</style></head>`).replace('</body>', () => `<script src="pink-moose.js?${v}"><\/script></body>`);
+    h = swap(swap(h, 'href="pink-moose/', 'href="'), 'src="pink-moose/', 'src="');
     document.open(); document.write(h); document.close();
   } catch (e) { document.body.innerHTML = '<p>Timinote could not be loaded. Check your connection, then reload this page.</p>'; }
 })();

@@ -4,6 +4,10 @@ A Milanote-style visual board your team edits together in real time. Runs on Fir
 
 Open the site, create a workspace, and share the workspace link. Anyone with that link can view and edit.
 
+## The look
+
+The colours, lettering and shapes live in `pink-moose/` (a stylesheet, a small script and fonts) on top of the styles in `index.html`. They only change how things are drawn, never what is saved. To go back to the earlier look, remove the marked lines near `</head>` and the script line before `</body>` in `index.html`; the page as it was is on the branch `before-pink-moose`. `pink-moose/?demo` opens made-up boards for trying changes.
+
 ## On the TV
 
 **TV** fills the screen, hides the toolbars and makes the text big enough to read from the couch. A link ending in `/tv` opens that way.
