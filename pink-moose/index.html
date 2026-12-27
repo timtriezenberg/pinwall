@@ -37,8 +37,10 @@
     }
     if (q.has('iphone')) h = swap(h, '/iPhone|iPod/.test(navigator.userAgent)', 'true');
     h = swap(h, 'href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"');
+    /* the style layer goes in with the page, so the usual look never flashes first */
+    const cr = await fetch('pink-moose.css?' + v); if (!cr.ok) throw 0; const css = await cr.text();
     const fonts = ['oswald', 'public-sans', 'yellowtail'].map(f => `<link rel="preload" as="font" type="font/woff2" href="fonts/${f}.woff2" crossorigin>`).join('');
-    h = h.replace('</head>', () => fonts + `<link rel="stylesheet" href="pink-moose.css?${v}"></head>`).replace('</body>', () => `<script src="pink-moose.js?${v}"><\/script></body>`);
+    h = h.replace('</head>', () => fonts + `<style>${css}</style></head>`).replace('</body>', () => `<script src="pink-moose.js?${v}"><\/script></body>`);
     document.open(); document.write(h); document.close();
   } catch (e) { document.body.innerHTML = '<p>Timinote could not be loaded. Check your connection, then reload this page.</p>'; }
 })();
