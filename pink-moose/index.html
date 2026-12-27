@@ -15,7 +15,7 @@
   const q = new URLSearchParams(location.search), demo = q.has('demo'), last = 'timinote-last-ws';
   const swap = (h, a, b) => h.split(a).join(b);
   try {
-    let r = await fetch(q.get('from') === 'tv' ? '../tv-preview/index.html' : '../index.html', { cache: 'no-cache' }); if (!r.ok) throw 0;
+    let r = await fetch('../index.html', { cache: 'no-cache' }); if (!r.ok) throw 0;
     let h = await r.text();
     const v = Date.now().toString(36);
     if (demo) {

@@ -31,9 +31,12 @@
   --glass:#1b2d4a; --glass-2:#1b2d4a;
   --ln:#c9c8c3; --hard:#0a1220; --chrome:#0f1a2d; --chrome-edge:#e39aa5;
   --accent:#e39aa5; --accent-ink:#1b2d4a; --accent-soft:rgba(227,154,165,.24); --danger:#ff9d92;
-  --c-yellow:#6b5316; --c-orange:#74481f; --c-red:#7a323a; --c-pink:#704352; --c-purple:#514268; --c-blue:#2d5080; --c-teal:#28565f; --c-green:#46562c; --c-dark:#0d1728;
+  --c-yellow:#e6ba5e; --c-orange:#dd9763; --c-red:#d97d74; --c-pink:#dd9fa9; --c-purple:#b8a2c5; --c-blue:#9dbdd2; --c-teal:#8fbbb9; --c-green:#aebc80; --c-dark:#0d1728;
   --col:#1a2b49; --hd:#33496f; --hdi:#f5f3ee; --under:#e39aa5; --crew:#f0a9b2; --sign:#7fa9b8; --badge:#f5f3ee;
-  --line-ink:#d9d5ca; color-scheme:dark}}
+  --line-ink:#d9d5ca; --wash:none; --rim:transparent; --shine:transparent; --b:1.5px;
+  --g-shadow:0 0 0 2px var(--ln),5px 5px 0 2px var(--hard);
+  --shadow:0 0 0 var(--b) var(--ln),3px 3px 0 var(--b) var(--hard);
+  --shadow-lift:0 0 0 2px var(--ln),12px 14px 0 rgba(0,0,0,.45); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#15233b; --ink:#f5f3ee; --muted:#aab4c6; --dot:rgba(245,243,238,.13);
   --card:#20345a; --card-2:rgba(245,243,238,.09); --solid:#263c66;
@@ -41,9 +44,12 @@
   --glass:#1b2d4a; --glass-2:#1b2d4a;
   --ln:#c9c8c3; --hard:#0a1220; --chrome:#0f1a2d; --chrome-edge:#e39aa5;
   --accent:#e39aa5; --accent-ink:#1b2d4a; --accent-soft:rgba(227,154,165,.24); --danger:#ff9d92;
-  --c-yellow:#6b5316; --c-orange:#74481f; --c-red:#7a323a; --c-pink:#704352; --c-purple:#514268; --c-blue:#2d5080; --c-teal:#28565f; --c-green:#46562c; --c-dark:#0d1728;
+  --c-yellow:#e6ba5e; --c-orange:#dd9763; --c-red:#d97d74; --c-pink:#dd9fa9; --c-purple:#b8a2c5; --c-blue:#9dbdd2; --c-teal:#8fbbb9; --c-green:#aebc80; --c-dark:#0d1728;
   --col:#1a2b49; --hd:#33496f; --hdi:#f5f3ee; --under:#e39aa5; --crew:#f0a9b2; --sign:#7fa9b8; --badge:#f5f3ee;
-  --line-ink:#d9d5ca; color-scheme:dark}
+  --line-ink:#d9d5ca; --wash:none; --rim:transparent; --shine:transparent; --b:1.5px;
+  --g-shadow:0 0 0 2px var(--ln),5px 5px 0 2px var(--hard);
+  --shadow:0 0 0 var(--b) var(--ln),3px 3px 0 var(--b) var(--hard);
+  --shadow-lift:0 0 0 2px var(--ln),12px 14px 0 rgba(0,0,0,.45); color-scheme:dark}
 
 body{font-family:var(--f)}
 ::selection{background:var(--gold);color:var(--navy)}
@@ -85,7 +91,7 @@ body{font-family:var(--f)}
 
 /* ---------- tools: a stack of production strips; the one you point at pulls out ---------- */
 #tools{left:0;top:calc(76px + env(safe-area-inset-top,0px));width:104px;max-height:calc(100% - 92px);border-radius:0;background:none;box-shadow:none;align-items:flex-start;gap:0;padding:3px 0 8px;pointer-events:none}
-.tool{pointer-events:auto;position:relative;width:78px;margin-left:calc(-14px + env(safe-area-inset-left,0px));padding:8px 0 7px 12px;gap:3px;border-radius:0;background:var(--card);color:var(--ink);font-size:10.5px;letter-spacing:.08em;box-shadow:0 0 0 2px var(--ln),4px 4px 0 2px var(--hard);transition:transform .32s var(--spring),background .15s,color .15s}
+.tool{pointer-events:auto;position:relative;width:84px;margin-left:calc(-20px + env(safe-area-inset-left,0px));padding:8px 0 7px 18px;gap:3px;border-radius:0;background:var(--card);color:var(--ink);font-size:10.5px;letter-spacing:.08em;box-shadow:0 0 0 2px var(--ln),4px 4px 0 2px var(--hard);transition:transform .32s var(--spring),background .15s,color .15s}
 .tool+.tool{margin-top:2px}
 .tool:first-child{border-radius:0 12px 0 0}
 .tool:last-child{border-radius:0 0 12px 0}
@@ -99,7 +105,7 @@ body{font-family:var(--f)}
 .rail-gap{height:8px;width:0;margin:0}
 .rail-gap+.tool{border-radius:0 12px 0 0}
 .tool:has(+ .rail-gap){border-radius:0 0 12px 0}
-@media (max-height:760px) and (min-width:641px){.tool{padding:5px 0 4px 12px;gap:1px;font-size:10px}.tool svg{width:18px;height:18px}}
+@media (max-height:760px) and (min-width:641px){.tool{padding:5px 0 4px 18px;gap:1px;font-size:10px}.tool svg{width:18px;height:18px}}
 
 /* ---------- canvas ---------- */
 #vp.far{--b:3px}
@@ -120,6 +126,8 @@ body{font-family:var(--f)}
 .card.dragging{box-shadow:var(--shadow-lift);transform:translate3d(var(--dx,0px),var(--dy,0px),0) rotate(1.4deg) scale(1.02)}
 @keyframes flash{50%{box-shadow:0 0 0 2px var(--ln),0 0 0 10px var(--gold)}}
 .card[data-color="dark"]{color:var(--cream);--muted:#b5bfcf;--ink:var(--cream)}
+/* colored cards are paper, also at night, so their text stays navy */
+.card[data-color]:not([data-color="dark"],.t-column){color:#1b2d4a;--ink:#1b2d4a;--muted:#3c4a63;--crew:#8f2422;--accent-soft:rgba(27,45,74,.14);--card-2:rgba(27,45,74,.1);--edge:rgba(27,45,74,.3)}
 .rt{letter-spacing:-.004em}
 .rt h1{font-size:23px;line-height:1.16;font-weight:700}.rt h2{font-size:19px;line-height:1.2;font-weight:600}.rt h3{font-size:15.5px;line-height:1.25;font-weight:600;letter-spacing:.05em}
 .rt mark{background:var(--gold);color:var(--navy);border-radius:2px;padding:0 2px}
@@ -159,6 +167,7 @@ li.done .chk,.wk.done .chk{border:0;background:var(--star) center/21px 26px no-r
 .t-link .pv a{width:56px;height:56px;background:var(--pink);box-shadow:0 0 0 2px var(--navy);transition:background .15s,transform .3s var(--spring)}
 .t-link .pv a:hover{background:var(--gold);transform:scale(1.08)}
 .t-link .pv a::after{left:21px;top:17px;border-left:18px solid var(--navy);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.t-image:not(.sel,.editing-cap) .cap:empty{display:none}
 .t-image .cap{color:var(--ink);font-weight:500}
 .t-file .ic{border-radius:5px 13px 5px 5px;background:var(--hd);color:var(--hdi);font:600 11px var(--h);letter-spacing:.05em}
 .t-swatch .sw{box-shadow:0 2px 0 var(--ln)}
