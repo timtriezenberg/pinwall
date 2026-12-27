@@ -6,7 +6,7 @@ Open the site, create a workspace, and share the workspace link. Anyone with tha
 
 ## The look
 
-The colours, lettering and shapes live in `pink-moose/` (a stylesheet, a small script and fonts) on top of the styles in `index.html`. They only change how things are drawn, never what is saved. To go back to the earlier look, remove the marked lines near `</head>` and the script line before `</body>` in `index.html`; the page as it was is on the branch `before-pink-moose`. `pink-moose/?demo` opens made-up boards for trying changes.
+The colours, lettering and shapes live in `pink-moose/` (a stylesheet, a small script and fonts) on top of the styles in `index.html`. They only change how things are drawn, never what is saved. To go back to the earlier look, remove the marked lines near `</head>` and the script line before `</body>` in `index.html`; the page as it was is on the branch `before-pink-moose`. The navy and cream colours used on December 26 are on the branch `before-new-colors`. `pink-moose/?demo` opens made-up boards for trying changes.
 
 ## On the TV
 
