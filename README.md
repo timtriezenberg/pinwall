@@ -26,7 +26,7 @@ A clicker's Page Up and Page Down step through everything in order. With a mouse
 
 ## Backups
 
-The first time anyone opens the workspace each day, a copy of every board, card and small picture is saved inside the workspace and kept for 30 days. **Export > Daily backups** brings back a deleted board or card. It only adds what is missing and never changes cards that are there now. Files over 600 KB are not copied, and changes made later the same day are in the next day's copy unless someone presses **Back up now**. Because the copies live in the same Firebase project, **Save a copy to this computer** is worth pressing now and then.
+The first time anyone opens the workspace each day, a copy of every board, card and small picture is saved inside the workspace and kept for 30 days. **Export > Daily backups** brings back a deleted board or card. It only adds what is missing and never changes cards that are there now. Videos, Office files and PDFs over 600 KB are not copied, and changes made later the same day are in the next day's copy unless someone presses **Back up now**. Because the copies live in the same Firebase project, **Save a copy to this computer** is worth pressing now and then.
 
 ## Tasks
 

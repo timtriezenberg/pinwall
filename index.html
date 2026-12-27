@@ -3821,7 +3821,7 @@ async function bkTop() {
     bkBody((S.canWrite ? `<div class="acts"><button class="btn primary" type="button" data-a="now">Back up now</button><button class="btn" type="button" data-a="save">Save a copy to this ${IPHONE ? 'phone' : 'computer'}</button></div>` : '')
       + (list.length ? `<div class="bs">Boards that were taken off their page</div>` + list.map(([b, n]) => `<div class="br"><span><b>${esc(boardTitle(b))}</b><small>${n ? plural(n, 'card') + ', all still here' : 'Empty'}</small></span>${S.canWrite ? `<button class="btn" type="button" data-a="link" data-b="${esc(b)}">Put back</button>` : ''}</div>`).join('') : '')
       + '<div class="bs">Daily copies</div>' + (days.length ? days.map(d => `<button class="br" type="button" data-a="day" data-d="${d.id}"><span><b>${d.id === todayIso() ? 'Today' : longDate(d.id)}</b><small>${plural(d.bn || 0, 'board')}, ${plural(d.n || 0, 'card')}, saved at ${new Date(d.t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</small></span>›</button>`).join('') : '<p class="note">No copy yet. Press Back up now to make the first one.</p>')
-      + '<p class="note">Copies are kept for 30 days. Bringing something back only adds what’s missing and never changes cards you have now. Large files like videos and long PDFs aren’t in the copies, so keep the originals.</p>');
+      + '<p class="note">Copies are kept for 30 days. Bringing something back only adds what’s missing and never changes cards you have now. Videos, Office files and PDFs over 600 KB aren’t in the copies, so keep the originals.</p>');
   } catch (e) { if (bk.view === view) bkBody(bkFail(e)); }
 }
 function bkDay(id) {
