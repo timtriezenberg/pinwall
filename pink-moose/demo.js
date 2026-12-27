@@ -27,7 +27,7 @@
   [['orange', 'Practical lights'], ['red', 'Do not cut'], ['purple', 'Dream'], ['blue', 'Exterior'], ['teal', 'Sound first'], ['green', 'Cleared'], ['dark', 'Black frame']].forEach(([k, t], i) => I('b1', 'note', 120 + i * 190, 270, { w: 168, color: k, text: t }));
   I('b1', 'db', 120, 370, { w: 700, title: 'Shot list', view: 'table', cols: {}, rows: { r1: { n: 'Wide of the diner', s: 2, o: 'Riley', d: day(-2), k: 1 }, r2: { n: 'Push in on the jukebox', s: 1, o: 'Riley', d: day(1), k: 2 }, r3: { n: 'Maya at the door', s: 0, o: 'Alex', d: day(3), k: 3 } } });
   I('b1', 'image', 860, 370, { w: 338, src: pic('#4f7d8f', '#1b2d4a'), caption: 'Diner, blue hour' });
-  I('b1', 'file', 1230, 370, { w: 260, name: 'Night Shift v7.pdf', size: 482000, fid: 'none', parts: 1 });
+  I('b1', 'file', 1230, 370, { w: 260, name: 'Diner still.jpg', mime: 'image/jpeg', src: pic('#edb137', '#b5383a', 1280, 720) });
   I('b1', 'toggle', 1230, 470, { w: 260, title: 'Backup plan', text: '<div>Move scene 4 to the warehouse.</div>' });
   I('b1', 'callout', 1230, 550, { w: 260, emoji: '\u26a0\ufe0f', color: 'blue', text: 'The owner needs the room back by 6 AM.' });
   I('b1', 'swatch', 860, 640, { w: 130, hex: '#b5383a' }); I('b1', 'swatch', 1010, 640, { w: 130, hex: '#4f7d8f' });
