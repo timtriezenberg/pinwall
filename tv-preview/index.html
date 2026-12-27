@@ -3681,11 +3681,11 @@ async function openMeeting(iso) {
     const note = iso === tadasWeek() && !tadasSpot(iso);
     const made = await B.createBoard(id, { title: shortDate(iso) + ' meeting', parent: 'meetings', color: BOARDC[0], icon: 'list-checks', at }, {
       day: { type: 'heading', x: 0, y: 0, w: 640, z: 1, title: longDate(iso), by, at }, c1: column(0, 'Run through'), c2: column(320, 'Talk about'), c3: column(640, 'Write down'),
-      agenda: card('c1', 0, 'Agenda', list(agenda.length ? agenda : AGENDA)), left: card('c2', 0, 'Left over from last week', left.length ? list(left) : [], 'orange'), topics: card('c2', 1, 'New topics', list([''])), decisions: card('c3', 0, 'Decisions', list(['']), 'green'),
-      ...(note ? { tadas: { type: 'tadas', x: 980, y: 70, z: 2, w: 460, wk: iso, p: {}, by, at } } : {})
+      agenda: card('c1', 0, 'Agenda', list(agenda.length ? agenda : AGENDA)), ...(left.length ? { left: card('c2', 0, 'Left over from last week', list(left), 'orange') } : {}), topics: card('c2', 1, 'New topics', list([''])), decisions: card('c3', 0, 'Decisions', list(['']), 'green'),
+      ...(note ? { tadas: { type: 'tadas', x: 1040, y: 70, z: 2, w: 460, wk: iso, p: {}, by, at } } : {})
     });
     if (made) {
-      if (note) { const spot = { wk: iso, b: id, i: 'tadas' }, rec = { tadas: spot, tadasLog: { [iso]: spot } }; await B.updBoard('home', rec); }
+      if (note) { const spot = { wk: iso, b: id, i: 'tadas' }, rec = { tadas: spot, tadasLog: { ...(S.boards.get('home')?.tadasLog || {}), [iso]: spot } }; await B.updBoard('home', rec); }
       await B.createBoard('meetings', { title: 'Meetings', parent: 'home', color: BOARDC[4], icon: 'calendar-days', at }, {});
       const n = meetDates().filter(d => d !== iso).length; await B.createItem('meetings', id, { type: 'board', ref: id, x: (n % 6) * 150, y: Math.floor(n / 6) * 170, z: 1, by, at });
       if (!await B.getItem('home', 'meetings')) {
@@ -3961,7 +3961,7 @@ var TESTS = {
   },
   async meet({ ok, log, wait }) {
     for (const d of [...meetDates()]) { for (const [i] of await B.getItems('mt-' + d)) await B.delItem('mt-' + d, i); await S.fs.doc(`w/${S.W}/boards/mt-${d}`).delete(); await B.delItem('meetings', 'mt-' + d); } await sleep(800);
-    await S.fs.doc(`w/${S.W}/boards/home`).update({ tadas: firebase.firestore.FieldValue.delete(), tadasLog: firebase.firestore.FieldValue.delete() }); await wait(() => !tadasSpot(tadasWeek())); const nH = (await B.getItems('home')).length; await openMeeting('2026-12-28'); await wait(() => S.board === 'mt-2026-12-28' && S.ready); await sleep(500); ok(S.items.size === (S.items.has('tadas') ? 9 : 8), 'meeting board made: ' + [...S.items.keys()].join()); const home = await B.getItems('home'); ok(home.some(([i]) => i === 'meetings'), 'Meetings is on Home'); if (tadasWeek() === '2026-12-28') { ok(S.items.has('tadas') && tadasSpot('2026-12-28')?.b === 'mt-2026-12-28', 'this week’s TADAS note is on it'); } log('home cards ' + nH + ' > ' + home.length);
+    await S.fs.doc(`w/${S.W}/boards/home`).update({ tadas: firebase.firestore.FieldValue.delete(), tadasLog: firebase.firestore.FieldValue.delete() }); await wait(() => !tadasSpot(tadasWeek())); const nH = (await B.getItems('home')).length; await openMeeting('2026-12-28'); await wait(() => S.board === 'mt-2026-12-28' && S.ready); await sleep(500); ok(S.items.size === (S.items.has('tadas') ? 8 : 7), 'meeting board made: ' + [...S.items.keys()].join()); const home = await B.getItems('home'); ok(home.some(([i]) => i === 'meetings'), 'Meetings is on Home'); if (tadasWeek() === '2026-12-28') { ok(S.items.has('tadas') && tadasSpot('2026-12-28')?.b === 'mt-2026-12-28', 'this week’s TADAS note is on it'); } log('home cards ' + nH + ' > ' + home.length);
     const ag = clone(S.items.get('agenda').todos); ag[0].done = true; ag.push({ t: 'Repeat me', done: false }); patch('agenda', { todos: ag }); patch('topics', { todos: [{ t: 'Finished topic', done: true }, { t: 'Open topic', done: false, o: 'Tim', d: '2026-12-29' }] }); patch('decisions', { todos: [{ t: 'We decided', done: false }] }); await sleep(900);
     await Promise.all([openMeeting('2027-01-04')]); await wait(() => S.board === 'mt-2027-01-04' && S.ready); await sleep(400);
     ok(S.items.get('agenda').todos.map(t => t.t).includes('Repeat me') && S.items.get('agenda').todos.every(t => !t.done), 'agenda repeats, unticked'); ok(S.items.get('left').todos.length === 1 && S.items.get('left').todos[0].t === 'Open topic (Tim)', 'only the open topic is left over: ' + JSON.stringify(S.items.get('left').todos));
