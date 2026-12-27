@@ -367,7 +367,7 @@ li.done .chk,.wk.done .chk{border:0;background:var(--star) center/21px 26px no-r
 .tv .col-list .t-board.tvpick{box-shadow:0 0 0 2px var(--ln),0 0 0 8px var(--gold)!important}
 #tvw{background:var(--bg)}
 #tvw h2{font-size:calc(var(--u)*76);font-weight:400;font-family:var(--s);text-transform:none;color:var(--crew);letter-spacing:0;line-height:1}
-#tvw h2 small{font:500 calc(var(--u)*24)/1 var(--h);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+#tvw h2 small{margin-left:calc(var(--u)*30);font:500 calc(var(--u)*24)/1 var(--h);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .tcol{border-radius:calc(var(--u)*18);box-shadow:0 0 0 calc(var(--u)*3) var(--ln),calc(var(--u)*7) calc(var(--u)*7) 0 calc(var(--u)*3) var(--hard)}
 #tvgrid{gap:calc(var(--u)*28);padding:calc(var(--u)*12) calc(var(--u)*18) calc(var(--u)*18) calc(var(--u)*12)}
 .tcol .tn b{flex:0 1 auto;font:400 calc(var(--u)*40)/1.05 var(--s);color:#b5312f;background:var(--badge);border-radius:99px;box-shadow:0 0 0 calc(var(--u)*3) #b5312f;padding:calc(var(--u)*7) calc(var(--u)*26) calc(var(--u)*5);letter-spacing:0;overflow:visible}
