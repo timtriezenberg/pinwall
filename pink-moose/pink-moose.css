@@ -33,7 +33,7 @@
   --accent:#e39aa5; --accent-ink:#232d40; --accent-soft:rgba(227,154,165,.24); --danger:#ff9d92;
   --c-yellow:#e6ba5e; --c-orange:#dd9763; --c-red:#d97d74; --c-pink:#dd9fa9; --c-purple:#b8a2c5; --c-blue:#a3bdcb; --c-teal:#8fbbb9; --c-green:#aebc80; --c-dark:#141011;
   --col:#292325; --hd:#4d4044; --hdi:#f6f1ea; --hds:#4d4044; --hdsi:#f6f1ea; --under:#e39aa5; --crew:#f0a9b2; --sign:#7fa9b8; --badge:#f6f1ea;
-  --line-ink:#d9d0c6; --wash:none; --rim:transparent; --shine:transparent; --b:1.5px; --ws:#110e0f;
+  --line-ink:#d9d0c6; --wash:none; --rim:transparent; --shine:transparent; --b:1.5px; --ws:#110e0f; --dbh:#4d4044;
   --g-shadow:0 0 0 1.5px var(--ln),4px 4px 0 1.5px var(--hard);
   --shadow:0 0 0 var(--b) var(--ln),3px 3px 0 var(--b) var(--hard);
   --shadow-lift:0 0 0 2px var(--ln),12px 14px 0 rgba(0,0,0,.45); color-scheme:dark}}
@@ -46,7 +46,7 @@
   --accent:#e39aa5; --accent-ink:#232d40; --accent-soft:rgba(227,154,165,.24); --danger:#ff9d92;
   --c-yellow:#e6ba5e; --c-orange:#dd9763; --c-red:#d97d74; --c-pink:#dd9fa9; --c-purple:#b8a2c5; --c-blue:#a3bdcb; --c-teal:#8fbbb9; --c-green:#aebc80; --c-dark:#141011;
   --col:#292325; --hd:#4d4044; --hdi:#f6f1ea; --hds:#4d4044; --hdsi:#f6f1ea; --under:#e39aa5; --crew:#f0a9b2; --sign:#7fa9b8; --badge:#f6f1ea;
-  --line-ink:#d9d0c6; --wash:none; --rim:transparent; --shine:transparent; --b:1.5px; --ws:#110e0f;
+  --line-ink:#d9d0c6; --wash:none; --rim:transparent; --shine:transparent; --b:1.5px; --ws:#110e0f; --dbh:#4d4044;
   --g-shadow:0 0 0 1.5px var(--ln),4px 4px 0 1.5px var(--hard);
   --shadow:0 0 0 var(--b) var(--ln),3px 3px 0 var(--b) var(--hard);
   --shadow-lift:0 0 0 2px var(--ln),12px 14px 0 rgba(0,0,0,.45); color-scheme:dark}
@@ -63,7 +63,7 @@ body{font-family:var(--f)}
 
 /* ---------- header: one cream bar with a pink stripe, edge to edge ---------- */
 #top{left:0;right:0;top:0;height:calc(60px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));border-radius:0;background:var(--chrome);color:var(--chromefg);box-shadow:0 1.5px 0 var(--chrome-edge),0 6px 0 var(--chrome-2);gap:12px}
-.brand{font:400 31px/1 var(--s);letter-spacing:0;color:var(--pink);text-shadow:1.5px 1.5px 0 var(--ws,#232d40);border:0;height:auto;padding:0 6px 0 0;gap:3px;cursor:default}
+.brand{font:400 31px/1 var(--s);letter-spacing:0;color:var(--crew);text-shadow:2px 2px 0 var(--ws,#f0bfc6);border:0;height:auto;padding:0 6px 0 0;gap:3px;cursor:default}
 .brand span{order:0;padding:4px 0 0}
 .brand i{order:1;width:25px;height:32px;border-radius:0;background:var(--star-pale) center/contain no-repeat;box-shadow:none;margin-top:-10px;transition:transform .7s var(--spring)}
 .brand i::after{content:none}
@@ -221,7 +221,7 @@ li.done .chk,.wk.done .chk{border:0;background:var(--star) center/21px 26px no-r
 .t-callout{border-left:0}
 .t-callout .co-ic{background:var(--accent-soft)}
 .t-db{border-radius:12px}
-.db-head{background:var(--hd);color:var(--hdi);border-radius:11px 11px 0 0;padding:11px 15px 10px;margin-bottom:10px;box-shadow:0 var(--b) 0 var(--ln)}
+.db-head{background:var(--dbh,#2f3a4f);color:#f6f1ea;border-radius:11px 11px 0 0;padding:11px 15px 10px;margin-bottom:10px;box-shadow:0 var(--b) 0 var(--ln)}
 .db-title{font-size:19px;font-weight:600}
 .db-ic{background:var(--pink);color:var(--navy);border-radius:50%}
 .db-prog{color:inherit;font:400 12px var(--h);letter-spacing:.07em;text-transform:uppercase}
@@ -255,7 +255,7 @@ li.done .chk,.wk.done .chk{border:0;background:var(--star) center/21px 26px no-r
 .td-h small{margin:0;font:500 13px/1 var(--h);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--sign);border-radius:99px;padding:8px 14px}
 .td-g{gap:11px 14px;align-items:start}
 .td-r b{justify-self:stretch;text-align:center;min-width:76px;font:400 22px/1 var(--s);color:#b5312f;background:var(--badge);border-radius:99px;box-shadow:0 0 0 2px #b5312f,inset 0 0 0 2px var(--badge),inset 0 0 0 3px rgba(181,49,47,.4);padding:6px 15px 5px}
-.td-r .tx{padding:4px 6px 3px;margin:0 -6px;box-shadow:0 1.5px 0 var(--edge);border-radius:4px 4px 0 0}
+.td-r .tx{padding:4px 6px 3px;margin:0 -6px;box-shadow:inset 0 -1.5px 0 var(--edge);border-radius:0}
 .td-r .tx:focus{background:var(--accent-soft);box-shadow:0 2px 0 var(--ln)}
 :root[data-theme="dark"] .td-h small{color:#181415}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .td-h small{color:#181415}}
@@ -399,7 +399,7 @@ html.iphone[data-theme="dark"]{--bg:#211c1e}
 .iphone #mtop button,.iphone #mtop .r button{color:var(--chromefg)}
 .iphone #mtop #mweek{font:600 14px/1 var(--h);letter-spacing:.08em;background:var(--pink);color:var(--navy);border-radius:99px;height:34px;padding:0 14px;margin-left:8px}
 .iphone #mtitle b{font:600 20px/1.2 var(--h);text-transform:uppercase;letter-spacing:.03em;color:var(--chromefg)}
-.iphone #mtitle.pmhome b{font:400 29px/1.1 var(--s);text-transform:none;letter-spacing:0;color:var(--pink);text-shadow:1.5px 1.5px 0 var(--ws,#232d40)}
+.iphone #mtitle.pmhome b{font:400 29px/1.1 var(--s);text-transform:none;letter-spacing:0;color:var(--crew);text-shadow:2px 2px 0 var(--ws,#f0bfc6)}
 .iphone #mtitle small{color:var(--chromefg2)}
 .iphone #mtitle input{font:600 18px var(--h);background:var(--chromeh);color:var(--chromefg)}
 .iphone #mup span{font:400 14px var(--h);letter-spacing:.06em;text-transform:uppercase}
