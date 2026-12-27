@@ -79,12 +79,12 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 #app{position:relative;height:100%;overflow:hidden;background:var(--wash),var(--bg)}
 
 /* glass surfaces */
-#top,#tools,#zoom,#selbar,#banner,#nameCard,#empty .box,#landing .box,#modal .panel,#exportMenu,#toast,#hint,.pop,#sheet,#cmdk .box{
+#top,#tools,#zoom,#selbar,#banner,#nameCard,#empty .box,#landing .box,#modal .panel,#exportMenu,#toast,#hint,.pop,#sheet,#cmdk .box,#week .box{
   background:radial-gradient(220px circle at var(--mx,18%) var(--my,-20%),var(--shine),transparent 62%),var(--glass);
   -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--g-shadow);border:0}
-#modal .panel,.pop,#sheet,#cmdk .box,#exportMenu,#landing .box{background:radial-gradient(260px circle at var(--mx,18%) var(--my,-20%),var(--shine),transparent 62%),var(--glass-2)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#top,#tools,#zoom,#selbar,#banner,#nameCard,.pop,#sheet,#cmdk .box,#modal .panel,#exportMenu{background:var(--solid)}}
-@media (prefers-reduced-transparency:reduce){#top,#tools,#zoom,#selbar,#banner,#nameCard,.pop,#sheet,#cmdk .box,#modal .panel,#exportMenu{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+#modal .panel,.pop,#sheet,#cmdk .box,#week .box,#exportMenu,#landing .box{background:radial-gradient(260px circle at var(--mx,18%) var(--my,-20%),var(--shine),transparent 62%),var(--glass-2)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#top,#tools,#zoom,#selbar,#banner,#nameCard,.pop,#sheet,#cmdk .box,#week .box,#modal .panel,#exportMenu{background:var(--solid)}}
+@media (prefers-reduced-transparency:reduce){#top,#tools,#zoom,#selbar,#banner,#nameCard,.pop,#sheet,#cmdk .box,#week .box,#modal .panel,#exportMenu{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 /* header */
 #top{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:max(10px,env(safe-area-inset-top,0px));height:52px;border-radius:26px;display:flex;align-items:center;gap:10px;padding:0 10px 0 18px;min-width:0;z-index:20}
@@ -351,6 +351,59 @@ tr:hover .row-open,.row-open:focus-visible{opacity:1}
 #cmdk input{width:100%;border:0;background:none;color:var(--ink);font:500 17px var(--f);padding:8px 10px 12px;outline:none;border-bottom:1px solid var(--edge)}
 #cmdk .mlist{max-height:min(420px,56vh);padding-top:4px}
 
+/* who and when on a to-do, and the My week page */
+.t-todo li{flex-wrap:wrap}
+.who{flex:none;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:99px;padding:0;font-size:11.5px;font-weight:600;line-height:18px;text-align:left}
+.who.none{width:22px;height:20px;display:grid;place-items:center;opacity:0;transition:opacity .15s}
+.who svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.t-todo li:hover .who.none,.card.sel .who.none,.who.none:focus-visible{opacity:.75}
+@media (hover:none){.who.none{opacity:.5}}
+.who:hover{color:var(--accent);opacity:1!important}
+.who.set{flex:0 0 calc(100% - 26px);margin:-6px 0 0 26px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.who .pn{display:inline-flex;align-items:center;gap:5px}
+.pn i{width:8px;height:8px;border-radius:50%;flex:none}
+.pn.on i{background:currentColor!important}
+.late{color:var(--danger)}
+li.done .who .late,.wk.done .late{color:inherit}
+.asg{width:252px;padding:4px}
+.asg .mhead{padding:4px 4px 6px}
+.asg .names,.asg .days{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.asg .names button,.asg .days button{border:0;background:var(--card-2);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.asg .names button.on,.asg .days button.on{background:var(--accent);color:var(--accent-ink)}
+.asg input[type=date]{font:inherit;font-size:12.5px;color:var(--ink);background:var(--card-2);border:0;border-radius:99px;padding:5px 11px;min-width:0;flex:1 1 128px}
+.asg .end{display:flex;justify-content:space-between;margin-top:4px}
+.asg .end button{border:0;background:none;color:var(--accent);font-weight:600;font-size:13px;padding:5px;cursor:pointer}
+.asg .end button:first-child{color:var(--muted)}
+#week{position:absolute;inset:0;z-index:72;background:rgba(20,24,50,.16);display:flex;justify-content:center;align-items:flex-start;padding:max(74px,calc(env(safe-area-inset-top,0px) + 74px)) 14px 14px}
+#week .box{width:min(680px,100%);max-height:100%;border-radius:28px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px;min-height:0;animation:popin .24s var(--spring)}
+#week .wh{display:flex;align-items:center;gap:6px}
+#week h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0;flex:1;min-width:0}
+#week h2 small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
+#week .wtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:none;margin:0 -4px;padding:2px 4px}
+#week .wtabs button{flex:none;border:0;background:var(--card-2);color:var(--muted);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#week .wtabs button.on{background:var(--accent);color:var(--accent-ink)}
+#wlist{overflow-y:auto;min-height:0;scrollbar-width:thin;margin:0 -6px;padding:0 6px}
+.wsec{font-size:12px;font-weight:700;color:var(--muted);padding:12px 4px 6px;display:flex;align-items:center;gap:6px}
+.wsec:first-child{padding-top:2px}
+.wk{display:flex;align-items:flex-start;gap:11px;background:var(--card);border-radius:13px;padding:10px 12px;margin-bottom:5px;box-shadow:0 0 0 .5px var(--edge)}
+.wk .chk{margin-top:2px}
+.wk .wt{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit}
+.wk .wt b{display:block;font-weight:500;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.wk .wt small{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.wk .wt:hover small{color:var(--accent)}
+.wk .wd{flex:none;border:0;background:var(--card-2);border-radius:99px;color:var(--muted);font-size:12px;font-weight:600;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.wk .wd:hover{color:var(--accent)}
+.wk .wd.late{color:var(--danger)}
+.wk.done b{text-decoration:line-through;color:var(--muted)}
+.wk.done .chk{background:var(--accent);border-color:var(--accent);opacity:1}
+.wk.done .chk::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.wnone{color:var(--muted);line-height:1.55;padding:18px 4px 14px}
+#wadd{display:flex;gap:6px;flex:none}
+#wadd input{border:0;background:var(--card-2);color:var(--ink);border-radius:99px;padding:9px 15px;font:inherit;min-width:0}
+#wadd input[type=text]{flex:1}
+#wadd input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+@media (max-width:640px){#week .box{padding:16px 14px 14px;border-radius:24px}#wadd{flex-wrap:wrap}#wadd input[type=text]{flex:1 1 100%}#wadd input[type=date]{flex:1}}
+
 /* selection bar, zoom, notices */
 #selbar{position:absolute;top:calc(max(10px,env(safe-area-inset-top,0px)) + 64px);left:50%;transform:translateX(-50%);border-radius:99px;padding:5px;display:flex;gap:2px;align-items:center;z-index:28;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;animation:drop .26s var(--spring)}
 @keyframes drop{from{opacity:0;transform:translateX(-50%) translateY(-6px) scale(.96)}}
@@ -583,6 +636,30 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
 .iphone .emojis{grid-template-columns:repeat(6,1fr)}.iphone .emojis button{height:46px;font-size:26px}
 .iphone .pop input,.iphone #modal input,.iphone #modal textarea{font-size:16px!important}
 
+/* My week */
+.iphone .who{font-size:14px;line-height:22px}
+.iphone .who.none{width:34px;height:26px;opacity:.55;position:relative}
+.iphone .who.none::before{content:"";position:absolute;inset:-9px -6px}
+.iphone .who.none svg{width:20px;height:20px}
+.iphone .who.set{flex-basis:calc(100% - 36px);margin:-8px 0 0 36px}
+.iphone .asg{width:auto}
+.iphone .asg .names button,.iphone .asg .days button{font-size:16px;padding:9px 15px}
+.iphone .asg input[type=date]{font-size:16px;padding:8px 12px}
+.iphone .asg .end button{font-size:17px;padding:8px 5px}
+.iphone #week{background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(12px + var(--safeb));z-index:62;animation:mpage .3s cubic-bezier(.2,.85,.25,1)}
+.iphone #week .box{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none}
+.iphone #week h2{font-size:24px;white-space:nowrap}.iphone #week h2 small{font-size:14px}
+.iphone #week .hbtn{font-size:17px;color:var(--accent);font-weight:600}
+.iphone #week .wtabs{margin:0 -16px;padding:2px 16px}
+.iphone #week .wtabs button{font-size:15px;padding:8px 15px}
+.iphone #wlist{flex:1;-webkit-overflow-scrolling:touch}
+.iphone .wsec{font-size:14px}
+.iphone .wk{padding:13px 14px;border-radius:15px}
+.iphone .wk .wt b{font-size:17px}.iphone .wk .wt small{font-size:13.5px}
+.iphone .wk .wd{font-size:14px;padding:5px 12px}
+.iphone .wk.done .chk::after{width:11px;height:6px}
+.iphone #wadd input{font-size:16px}
+
 /* first launch without a link */
 .iphone #landing{background:var(--bg);padding:24px}
 .iphone #landing .box{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;width:100%}
@@ -607,6 +684,7 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
     <div class="tb">
       <div id="peers"></div>
       <span id="sync" title="Connecting…"></span>
+      <button class="hbtn" id="btnWeek" type="button" title="What each person has to do this week"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M4 12h7M4 17.5h5"/><circle cx="17" cy="16" r="4.5"/><path d="M15.2 16.1l1.3 1.3 2.3-2.6"/></svg><span class="lbl">My week</span></button>
       <button class="hbtn" id="btnFind" type="button" title="Quick find"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="lbl">Search</span><kbd id="findKey">Ctrl K</kbd></button>
       <button class="hbtn" id="btnTheme" type="button" title="Light or dark" aria-label="Light or dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
       <button class="hbtn" id="btnShare" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="lbl">Copy link</span></button>
@@ -617,7 +695,7 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
 
   <!-- iPhone only -->
   <header id="mtop">
-    <div><button id="mup" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span></span></button></div>
+    <div><button id="mup" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span></span></button><button id="mweek" type="button" aria-label="My week" hidden><svg viewBox="0 0 24 24"><path d="M4 6.5h9M4 12h7M4 17.5h5"/><circle cx="17" cy="16" r="4.5"/><path d="M15.2 16.1l1.3 1.3 2.3-2.6"/></svg></button></div>
     <div id="mtitle"><b></b><small></small></div>
     <div class="r"><button id="mfind" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></button><button id="mmore" type="button" aria-label="Options"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.4"/></svg></button></div>
   </header>
@@ -669,6 +747,12 @@ html.iphone,html.iphone body{position:fixed;inset:0;width:100%;overflow:hidden;o
   <div id="toast" hidden></div>
   <div id="sheet" role="dialog" aria-label="Row details" hidden></div>
   <div id="cmdk" hidden><div class="box" role="dialog" aria-label="Quick find"><input id="findIn" type="text" placeholder="Search cards and boards, or type a command" autocomplete="off" aria-label="Search"><div class="mlist" id="findList"></div></div></div>
+  <div id="week" hidden><div class="box" role="dialog" aria-label="My week">
+    <div class="wh"><h2><span id="wtitle">My week</span><small id="wsub"></small></h2><button class="hbtn" id="wpeople" type="button">People</button><button class="hbtn" id="wclose" type="button">Done</button></div>
+    <div class="wtabs" id="wtabs"></div>
+    <div id="wlist"></div>
+    <form id="wadd"><input type="text" id="waddT" maxlength="300" autocomplete="off" aria-label="New task"><input type="date" id="waddD" aria-label="Due date"><button class="btn primary" type="submit">Add</button></form>
+  </div></div>
   <datalist id="ppl"></datalist>
   <div id="nameCard" hidden><b>What should your team call you?</b><div class="r"><input id="nameIn" type="text" maxlength="40" placeholder="Your name" autocomplete="name"><button class="btn primary" id="nameSave" type="button">Save</button></div></div>
   <div id="landing" hidden><div class="box">
@@ -842,6 +926,9 @@ function fsBackend(fs, W) {
     subBoards(cb, err) { return fs.collection(`${root}/boards`).onSnapshot({ includeMetadataChanges: true }, sn => cb(mapCh(sn), sn.metadata), e => err && err(normErr(e))); },
     subItems(b, cb, err) { return fs.collection(`${root}/boards/${b}/items`).onSnapshot({ includeMetadataChanges: true }, sn => cb(mapCh(sn), sn.metadata), e => err && err(normErr(e))); },
     getItems(b) { return fs.collection(`${root}/boards/${b}/items`).get().then(sn => sn.docs.map(d => [d.id, d.data()])); },
+    getItem(b, i) { return iref(b, i).get().then(d => d.exists ? d.data() : null).catch(e => { throw normErr(e); }); },
+    getTasks(b) { return fs.collection(`${root}/boards/${b}/items`).where('type', 'in', TASKTYPES).get().then(sn => sn.docs.map(d => [d.id, d.data()])).catch(e => { throw normErr(e); }); },
+    mergeItem: (b, i, d) => iref(b, i).set(d, { merge: true }).catch(e => { throw normErr(e); }),
     setItem: (b, i, d) => iref(b, i).set(d).catch(e => { throw normErr(e); }),
     updItem: (b, i, d) => iref(b, i).update(d).catch(e => { throw normErr(e); }),
     delItem: (b, i) => iref(b, i).delete().catch(e => { throw normErr(e); }),
@@ -888,6 +975,9 @@ function localBackend() {
     subBoards(cb) { subs.boards = cb; later(() => cb(Object.entries(st.boards).map(([id, data]) => ({ type: 'added', id, data })), { fromCache: false })); return () => subs.boards = null; },
     subItems(b, cb) { subs.items[b] = cb; later(() => cb(Object.entries(st.items[b] || {}).map(([id, data]) => ({ type: 'added', id, data })), { fromCache: false })); return () => delete subs.items[b]; },
     async getItems(b) { return Object.entries(st.items[b] || {}).map(([i, d]) => [i, clone(d)]); },
+    async getItem(b, i) { const d = (st.items[b] || {})[i]; return d ? clone(d) : null; },
+    async getTasks(b) { return Object.entries(st.items[b] || {}).filter(([, d]) => TASKTYPES.includes(d.type)).map(([i, d]) => [i, clone(d)]); },
+    async mergeItem(b, i, d) { return this.setItem(b, i, d); },
     async setItem(b, i, d) { const box = st.items[b] = st.items[b] || {}; const t = i in box ? 'modified' : 'added'; box[i] = clone(d); save(); emit(b, [{ type: t, id: i, data: clone(d) }]); },
     async updItem(b, i, d) { const box = st.items[b] || {}; if (!box[i]) throw { code: 'invalid_argument' }; const next = clone(box[i]); for (const [k, v] of Object.entries(clone(d))) setPath(next, k, v); box[i] = next; save(); emit(b, [{ type: 'modified', id: i, data: clone(box[i]) }]); },
     async delItem(b, i) { const box = st.items[b] || {}; if (!box[i]) return; const d = box[i]; delete box[i]; save(); emit(b, [{ type: 'removed', id: i, data: d }]); },
@@ -1049,7 +1139,7 @@ function build(id, it) {
     case 'note': el.innerHTML = ed('div class="rt"', 'text', 'Write something…', false, clean(showTags(it.text))) + rz; break;
     case 'heading': el.innerHTML = ed('div class="hd"', 'title', 'Heading', true, esc(noTags(it.title))) + rz; break;
     case 'todo': {
-      const rows = (it.todos || []).map((t, i) => `<li class="${t.done ? 'done' : ''}"><button class="chk" type="button" data-i="${i}" aria-label="Done"></button>${ed('span class="tx"', 'todo:' + i, 'To-do', true, esc(noTags(t.t)))}</li>`).join('');
+      const rows = (it.todos || []).map((t, i) => `<li class="${t.done ? 'done' : ''}"><button class="chk" type="button" data-i="${i}" aria-label="Done"></button>${ed('span class="tx"', 'todo:' + i, 'To-do', true, esc(noTags(t.t)))}${whoHTML(t, i)}</li>`).join('');
       el.innerHTML = ed('div class="tt"', 'title', 'Title', true, esc(noTags(it.title))) + `<ul>${rows}</ul><button class="addrow" type="button">+ Add item</button>` + rz; break;
     }
     case 'link': {
@@ -1275,6 +1365,7 @@ document.addEventListener('keydown', e => {
   }
   if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"],[contenteditable="plaintext-only"]')) return;
   if (!$('#cmdk').hidden) return;
+  if (!$('#week').hidden) { if (e.key === 'Escape') { if (popEl) closePop(); else closeWeek(); } return; }
   if (!$('#modal').hidden) { if (e.key === 'Escape') closeImport(); return; }
   const mod = e.metaKey || e.ctrlKey;
   if (e.key === ' ') { spaceDown = true; vp.style.cursor = 'grab'; e.preventDefault(); return; }
@@ -1309,7 +1400,7 @@ vp.addEventListener('pointerdown', e => {
     const kc = e.target.closest('.kb-card'); if (kc) { kbDown(e, kc); return; }
     if (e.target.closest('.db-body input,.db-body select,.db-body button,.db-tabs button')) return;
   }
-  const chk = e.target.closest('.chk'); if (chk) { e.preventDefault(); return; }
+  const chk = e.target.closest('.chk,.who'); if (chk) { e.preventDefault(); return; }
   if (e.target.closest('.addrow')) { e.preventDefault(); return; }
   const rz = e.target.closest('.rz'); if (rz && S.canWrite) { startResize(e, rz.closest('.card')); return; }
   const lh = e.target.closest('.lhit');
@@ -1333,6 +1424,8 @@ vp.addEventListener('click', e => {
   const db = e.target.closest('[data-db]'); if (db) return dbClick(db);
   const tg = e.target.closest('.tg-btn'); if (tg) return flipToggle(tg.closest('.card'));
   const co = e.target.closest('.co-ic'); if (co) { if (S.canWrite) pickEmoji(co.closest('.card'), co); return; }
+  const who = e.target.closest('.who');
+  if (who) { if (!S.canWrite) return; const id = who.closest('.card').dataset.id, i = +who.dataset.i, t = S.items.get(id)?.todos?.[i], r = who.getBoundingClientRect(); if (t) openAssign(r.left, r.bottom + 6, { b: S.board, id, i, t: t.t }, t); return; }
   const chk = e.target.closest('.chk');
   if (chk && S.canWrite) { const id = chk.closest('.card').dataset.id; const it = S.items.get(id); const todos = clone(it.todos || []); const i = +chk.dataset.i; if (todos[i]) { todos[i].done = !todos[i].done; patch(id, { todos }); } return; }
   const of = e.target.closest('a.openfile');
@@ -1711,16 +1804,16 @@ function renderCrumbs() {
   document.title = S.board === 'home' ? 'Timinote' : boardTitle(S.board) + ' · Timinote';
 }
 $('#crumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openBoard(b.dataset.b); });
-function parseHash() { const m = /^#([A-Za-z0-9]{20,64})(?:\/b-([A-Za-z0-9_-]+))?$/.exec(location.hash); return m ? { w: m[1], b: m[2] || 'home' } : null; }
+function parseHash() { const m = /^#([A-Za-z0-9]{20,64})(?:\/b-([A-Za-z0-9_-]+)|\/week(?:-([^\/#]{1,120}))?)?$/.exec(location.hash); if (!m) return null; let who = ''; try { who = decodeURIComponent(m[3] || ''); } catch {} return { w: m[1], b: m[2] || 'home', week: /\/week/.test(location.hash) ? who : null }; }
 function openBoard(id) { if (!id || !S.W) return; const h = '#' + S.W + (id === 'home' ? '' : '/b-' + id); if (location.hash === h) { if (S.board !== id) go(id); } else location.hash = h; }
-addEventListener('hashchange', () => { const p = parseHash(); if (!p || p.w !== S.W) { location.reload(); return; } go(p.b); });
+addEventListener('hashchange', () => { const p = parseHash(); if (!p || p.w !== S.W) { location.reload(); return; } if (p.week !== null) { history.replaceState(null, '', '#' + S.W + (S.board === 'home' ? '' : '/b-' + S.board)); openWeek(p.week); return; } closeWeek(); go(p.b); });
 function boardFromHash() { const p = parseHash(); return p ? p.b : 'home'; }
 let loadT;
 function go(bid) {
   if (S.editing) S.editing.blur();
   if (document.activeElement?.dataset?.k) document.activeElement.blur();
   closeSheet(); closePop(); stopCam();
-  if (S.loaded) boardCache.set(S.board, { items: [...S.items], t: Date.now() });
+  if (S.loaded) { boardCache.set(S.board, { items: [...S.items], t: Date.now() }); weekCache.set(S.board, { items: [...S.items], t: Date.now() }); }
   if (S.unsubItems) { S.unsubItems(); S.unsubItems = null; }
   if (IPHONE) phoneLeave(bid);
   S.board = bid; S.items = new Map(); S.els = new Map(); S.sel = new Set(); S.loaded = false; drag = null; setTool(null);
@@ -1886,7 +1979,7 @@ function boardToMd(bid, entries) {
     switch (it.type) {
       case 'note': return htmlToMd(it.text);
       case 'heading': return `### ${it.title || ''}`;
-      case 'todo': return (it.title ? `**${it.title}**\n` : '') + (it.todos || []).map(t => `- [${t.done ? 'x' : ' '}] ${t.t}`).join('\n');
+      case 'todo': return (it.title ? `**${it.title}**\n` : '') + (it.todos || []).map(t => `- [${t.done ? 'x' : ' '}] ${t.t}${t.o || t.d ? ` (${[t.o, t.d && 'due ' + t.d].filter(Boolean).join(', ')})` : ''}`).join('\n');
       case 'link': return it.title ? `[${it.title}](${it.url})` : it.url || '';
       case 'image': return `![${it.caption || ''}](embedded-image)`;
       case 'file': return `${it.name || 'File'} (attached file)`;
@@ -2182,7 +2275,7 @@ function animateLines(ms = 320) {
 }
 /* light on the glass follows the pointer */
 document.addEventListener('pointermove', e => {
-  const g = e.target.closest && e.target.closest('#top,#tools,#zoom,#selbar,#empty .box,#modal .panel,.pop,#sheet,#cmdk .box,#landing .box,#nameCard');
+  const g = e.target.closest && e.target.closest('#top,#tools,#zoom,#selbar,#empty .box,#modal .panel,.pop,#sheet,#cmdk .box,#week .box,#landing .box,#nameCard');
   if (!g) return; const r = g.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }, { passive: true });
 
@@ -2395,7 +2488,7 @@ function calHTML(id, rows) {
   return `<div class="cal-h"><button type="button" data-db="month" data-v="-1" aria-label="Previous month">‹</button><b>${new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><button type="button" data-db="month" data-v="1" aria-label="Next month">›</button><button type="button" data-db="month" data-v="0">Today</button>${undated ? `<span class="muted">${undated} without a date</span>` : ''}</div><div class="cal">${cells}</div>`;
 }
 function fillPeople() {
-  const names = new Set(S.peers.map(p => p.isMe ? S.me?.name : p.name)); if (S.me?.name) names.add(S.me.name);
+  const names = new Set(peopleList()); for (const p of S.peers) names.add(resolveName(p.isMe ? S.me?.name : p.name)); if (S.me?.name) names.add(resolveName(S.me.name));
   for (const it of S.items.values()) if (it.type === 'db') for (const [, r] of rowsOf(it)) names.add(r.o);
   $('#ppl').innerHTML = [...names].filter(Boolean).map(n => `<option value="${esc(n)}">`).join('');
 }
@@ -2553,7 +2646,7 @@ function searchable(it) {
   switch (it.type) {
     case 'note': return plainText(it.text);
     case 'heading': case 'column': return it.title || '';
-    case 'todo': return [it.title, ...(it.todos || []).map(t => t.t)].filter(Boolean).join(' · ');
+    case 'todo': return [it.title, ...(it.todos || []).flatMap(t => [t.t, t.o])].filter(Boolean).join(' · ');
     case 'link': return [it.title, it.url].filter(Boolean).join(' · ');
     case 'image': return it.caption || '';
     case 'file': return it.name || '';
@@ -2584,7 +2677,7 @@ function actions() {
   const at = () => { const c = viewCenter(); return { x: c.x - 150, y: c.y - 60 }; };
   const list = [];
   if (S.canWrite) for (const i of INSERTS) if (i.k !== 'upload') list.push({ icon: i.icon, label: 'New ' + i.label.toLowerCase(), sub: i.sub, run: () => addAt(i.k, at()) });
-  list.push({ icon: '⤢', label: 'Zoom to fit', run: () => fit(true) }, { icon: '◑', label: 'Switch light or dark', run: toggleTheme }, { icon: '⛓', label: 'Copy team link', run: () => $('#btnShare').click() });
+  list.push({ icon: '☑', label: 'My week', sub: 'What each person has to do', run: () => openWeek() }, { icon: '⤢', label: 'Zoom to fit', run: () => fit(true) }, { icon: '◑', label: 'Switch light or dark', run: toggleTheme }, { icon: '⛓', label: 'Copy team link', run: () => $('#btnShare').click() });
   return list;
 }
 function findResults(q) {
@@ -2619,6 +2712,191 @@ document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'k' && $('#modal').hidden && $('#cmdk').hidden) { e.preventDefault(); openFind(); }
 });
 
+/* ---------- people, who does what by when, My week ----------
+   A to-do keeps its people in o ("Tim, Donovan") and its due date in d (YYYY-MM-DD), next to t and done; database rows already use o and d.
+   The team's names are kept on the Home board's own record. Names only: anyone with the link can read them. */
+const TASKTYPES = ['todo', 'db', 'board'], TEAMCARD = 'teamtasks';
+const WHO_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6 1.4 0 2.6.3 3.7.9M18 14v6M15 17h6"/></svg>';
+const lower = s => String(s || '').trim().toLowerCase();
+const peopleMap = () => (S.boards.get('home') || {}).people || {};
+function peopleList() { return Object.values(peopleMap()).filter(p => p && p.n && !p.x).sort((a, b) => (a.k || 0) - (b.k || 0)).map(p => p.n); }
+/* "Tim T" and "tim" are both Tim; "Josh Totsky" is Totsky when both Josh and Totsky are on the list */
+function resolveName(name) {
+  const s = lower(name).replace(/\s+/g, ' '); if (!s) return '';
+  let best = '', at = -1;
+  for (const p of peopleList()) { const l = lower(p); if (l === s) return p; const i = (' ' + s + ' ').indexOf(' ' + l + ' '); if (i > at) { at = i; best = p; } }
+  return best || String(name).trim();
+}
+const splitNames = o => [...new Set(String(o || '').split(/\s*(?:[,;&+\/]|\band\b)\s*/i).map(resolveName).filter(Boolean))];
+function nameColor(n) { const i = peopleList().indexOf(n); let h = i; if (i < 0) { h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; } return PALETTE[h % PALETTE.length]; }
+function setPerson(name, gone) {
+  const n = String(name).replace(/[,;&+\/]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); if (!n || !S.canWrite) return '';
+  const map = peopleMap(), had = Object.entries(map).find(([, p]) => p && lower(p.n) === lower(n));
+  const key = had ? had[0] : lower(n).replace(/[^a-z0-9]/g, '') || uid();
+  const rec = { n: had && !had[1].x ? had[1].n : n, k: had && !had[1].x ? had[1].k || 0 : Date.now(), x: !!gone };
+  const all = { ...map, [key]: rec }; S.boards.set('home', { ...(S.boards.get('home') || {}), people: all });
+  wBoard('home', 'upd', { people: B.direct ? { [key]: rec } : all }); fillPeople(); return rec.n;
+}
+const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (iso, n) => isoOf(new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8) + n));
+const weekStart = iso => { const wd = new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8)).getDay(); return addDays(iso, -((wd + 6) % 7)); };
+function dueLabel(d) { const t = todayIso(); return d === t ? 'Today' : d === addDays(t, 1) ? 'Tomorrow' : d === addDays(t, -1) ? 'Yesterday' : shortDate(d) + (d.slice(0, 4) !== t.slice(0, 4) && Math.abs(new Date(d) - new Date(t)) > 15552e6 ? ', ' + d.slice(0, 4) : ''); }
+function whoHTML(t, i) {
+  const names = splitNames(t.o), d = isDate(t.d) ? t.d : '';
+  if (!names.length && !d) return S.canWrite ? `<button type="button" class="who none" data-i="${i}" title="Who and when" aria-label="Choose who does this and by when">${WHO_ICON}</button>` : '';
+  return `<button type="button" class="who set" data-i="${i}" title="Change who or when">${names.map(n => `<span class="pn"><i style="background:${nameColor(n)}"></i>${esc(n)}</span>`).join('')}${d ? `<span class="${!t.done && d < todayIso() ? 'late' : ''}">${dueLabel(d)}</span>` : ''}</button>`;
+}
+/* one task, wherever it lives: { b: board, id: card, i + t: to-do line } or { b, id, rid: database row } */
+const findTodo = (todos, ref) => todos[ref.i] && todos[ref.i].t === ref.t ? ref.i : todos.findIndex(x => x.t === ref.t);
+async function saveTask(ref, p) {
+  const here = ref.b === S.board && S.items.has(ref.id), cached = weekCache.get(ref.b)?.items.find(([id]) => id === ref.id)?.[1];
+  try {
+    if (ref.rid) {
+      const paths = {}; for (const [k, v] of Object.entries(p)) paths[`rows.${ref.rid}.${k === 'done' ? 's' : k}`] = k === 'done' ? (v ? 2 : ref.s === 2 ? 0 : ref.s || 0) : v;
+      if (here) dbSet(ref.id, paths); else await B.updItem(ref.b, ref.id, paths);
+      if (cached) for (const [k, v] of Object.entries(paths)) setPath(cached, k, v);
+    } else {
+      const it = here ? S.items.get(ref.id) : await B.getItem(ref.b, ref.id); if (!it) throw { code: 'not_found' };
+      const todos = clone(it.todos || []), i = findTodo(todos, ref); if (i < 0) throw { code: 'not_found' };
+      Object.assign(todos[i], p); for (const k of ['o', 'd']) if (!todos[i][k]) delete todos[i][k]; ref.i = i;
+      if (here) patch(ref.id, { todos }); else await B.updItem(ref.b, ref.id, { todos });
+      if (cached) cached.todos = todos;
+    }
+    if (!here) boardCache.delete(ref.b);
+    return true;
+  } catch (e) { if (e && e.code === 'not_found') toast('Someone just changed or removed that task.', 3500); else writeErr(e, 'upd'); return false; }
+}
+function openAssign(x, y, ref, t, onChange) {
+  const cur = { o: splitNames(t.o), d: isDate(t.d) ? t.d : '' }, today = todayIso(), mon = weekStart(today), fri = addDays(mon, 4);
+  const days = [['Today', today], ...(fri > today ? [['Friday', fri]] : []), ['Next Mon', addDays(mon, 7)]];
+  const el = openPop(x, y, `<div class="asg"><div class="mhead">Who</div><div class="names"></div><input type="text" placeholder="Add someone…" maxlength="40" aria-label="Add someone"><div class="mhead">Due</div><div class="days">${days.map(([l, d]) => `<button type="button" data-d="${d}">${l}</button>`).join('')}<input type="date" aria-label="Due date"></div><div class="end"><button type="button" data-a="clear">Clear</button><button type="button" data-a="done">Done</button></div></div>`);
+  const inp = el.querySelector('input[type=text]'), date = el.querySelector('input[type=date]');
+  const names = () => { const all = [...peopleList()]; const extra = [...cur.o]; if (S.me?.name) extra.push(resolveName(S.me.name)); for (const n of extra) if (!all.includes(n)) all.push(n); return all; };
+  const paint = () => {
+    el.querySelector('.names').innerHTML = names().map(n => `<button type="button" data-n="${esc(n)}" class="pn${cur.o.includes(n) ? ' on' : ''}" aria-pressed="${cur.o.includes(n)}"><i style="background:${nameColor(n)}"></i>${esc(n)}</button>`).join('') || '<span class="muted" style="font-size:12.5px;padding:0 4px">Add your team’s names below.</span>';
+    el.querySelectorAll('[data-d]').forEach(b => b.classList.toggle('on', b.dataset.d === cur.d)); if (date.value !== cur.d) date.value = cur.d;
+  };
+  const save = async () => { paint(); const p = { o: cur.o.join(', '), d: cur.d }; if (await saveTask(ref, p) && onChange) onChange(p); };
+  const add = () => { const v = inp.value.trim(); inp.value = ''; if (!v) return false; const n = setPerson(v); if (n && !cur.o.includes(n)) { cur.o.push(n); save(); } return true; };
+  paint();
+  { const r = el.getBoundingClientRect(); if (!IPHONE && r.bottom > innerHeight - 8) el.style.top = Math.max(8, innerHeight - r.height - 8) + 'px'; }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.n) { const n = b.dataset.n; cur.o = cur.o.includes(n) ? cur.o.filter(v => v !== n) : [...cur.o, n]; save(); }
+    else if (b.dataset.d) { cur.d = cur.d === b.dataset.d ? '' : b.dataset.d; save(); }
+    else if (b.dataset.a === 'clear') { cur.o = []; cur.d = ''; save(); closePop(); }
+    else { add(); closePop(); }
+  });
+  date.addEventListener('change', () => { if (date.value && date.value < '1900') return; cur.d = date.value; save(); });
+  el.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closePop(); if (e.key === 'Enter' && e.target === inp) { e.preventDefault(); if (!add()) closePop(); } });
+}
+
+/* My week: every to-do and database row that has a person or a date, from every board you can reach from Home.
+   Only cards that can hold tasks are read, and they're remembered for a few minutes, to stay well inside the free Firebase limit. */
+const weekCache = new Map(); let wk = { who: '', tasks: [], seq: 0, busy: false };
+async function weekItems(b) {
+  if (b === S.board && S.loaded) return [...S.items];
+  const c = weekCache.get(b); if (c && Date.now() - c.t < 180000) return c.items;
+  const items = await B.getTasks(b); weekCache.set(b, { items, t: Date.now() }); return items;
+}
+function tasksIn(b, items) {
+  const out = [];
+  for (const [id, it] of items) {
+    if (it.type === 'todo') (it.todos || []).forEach((t, i) => { const text = noTags(t.t).trim(); if (text && (t.o || t.d)) out.push({ ref: { b, id, i, t: t.t }, text, card: noTags(it.title), o: t.o || '', d: isDate(t.d) ? t.d : '', done: !!t.done }); });
+    else if (it.type === 'db') for (const [rid, r] of rowsOf(it)) if (String(r.n || '').trim() && (r.o || r.d)) out.push({ ref: { b, id, rid, s: stOf(r) }, text: String(r.n).trim(), card: it.title || '', o: r.o || '', d: isDate(r.d) ? r.d : '', done: stOf(r) === 2, s: stOf(r) });
+  }
+  return out;
+}
+async function loadWeek() {
+  const seq = ++wk.seq, seen = new Set(['home']), got = []; let level = ['home'], failed = 0; wk.busy = true;
+  while (level.length && seq === wk.seq && seen.size < 600) {
+    const next = [];
+    await Promise.all(level.map(async b => {
+      let items; try { items = await weekItems(b); } catch { failed++; return; }
+      got.push(...tasksIn(b, items));
+      for (const [, it] of items) if (it.type === 'board' && it.ref && !seen.has(it.ref)) { seen.add(it.ref); next.push(it.ref); }
+    }));
+    level = next;
+  }
+  if (seq !== wk.seq) return;
+  wk.busy = false; wk.failed = failed; wk.tasks = got.filter(t => !t.done); paintWeek();
+}
+function weekNames() { const all = [...peopleList()]; for (const t of wk.tasks) for (const n of splitNames(t.o)) if (!all.includes(n)) all.push(n); return all; }
+function openWeek(who) {
+  if (!S.W && B?.live !== false) return;
+  closePop(); closeSheet(); closeFind(); closeMSheet(); if (S.editing) S.editing.blur(); S.sel.clear(); paintSel();
+  if (who) wk.who = resolveName(who); else if (who === undefined || who === '') { const saved = lsGet('timinote-week-who'); wk.who = typeof saved === 'string' ? saved : peopleList().includes(resolveName(S.me?.name)) ? resolveName(S.me.name) : wk.who; }
+  if (who) lsSet('timinote-week-who', wk.who);
+  $('#week').hidden = false; $('#waddD').value = ''; $('#wlist').scrollTop = 0; wk.tasks = []; wk.busy = true; paintWeek(); loadWeek();
+}
+function closeWeek() { if ($('#week').hidden) return; if ($('#week').contains(document.activeElement)) document.activeElement.blur(); closePop(); wk.seq++; $('#week').hidden = true; }
+function weekRow(t, showDate) {
+  const late = t.d && t.d < todayIso() && !t.done;
+  return `<div class="wk${t.done ? ' done' : ''}" data-i="${wk.tasks.indexOf(t)}"><button type="button" class="chk" aria-label="Done" aria-pressed="${t.done}"></button><button type="button" class="wt" title="Show it on its board"><b>${esc(t.text)}</b><small>${esc([boardTitle(t.ref.b), t.card].filter(Boolean).join(' · '))}</small></button><button type="button" class="wd${late ? ' late' : ''}" title="Change who or when">${t.d ? dueLabel(t.d) : 'No date'}</button></div>`;
+}
+function paintWeek() {
+  if ($('#week').hidden) return;
+  const today = todayIso(), mon = weekStart(today), sun = addDays(mon, 6), me = wk.who, names = weekNames(); if (me && !names.includes(me)) names.push(me);
+  $('#wtitle').textContent = !me ? 'Everyone’s week' : lower(me) === lower(resolveName(S.me?.name)) ? 'My week' : me + (/s$/i.test(me) ? '’' : '’s') + ' week';
+  $('#wsub').textContent = `${shortDate(mon)} to ${shortDate(sun)}`;
+  $('#wtabs').innerHTML = `<button type="button" data-n="" class="${me ? '' : 'on'}">Everyone</button>` + names.map(n => `<button type="button" data-n="${esc(n)}" class="pn${n === me ? ' on' : ''}"><i style="background:${nameColor(n)}"></i>${esc(n)}</button>`).join('');
+  $('#waddT').placeholder = me ? `Add a task for ${me}…` : 'Add a task…'; $('#wadd').hidden = !S.canWrite; $('#wpeople').hidden = !S.canWrite;
+  const byDate = (a, b) => (a.d || '9999') < (b.d || '9999') ? -1 : (a.d || '9999') > (b.d || '9999') ? 1 : 0;
+  let html = '';
+  if (me) {
+    const mine = wk.tasks.filter(t => splitNames(t.o).includes(me)).sort(byDate);
+    const groups = [['Overdue', t => t.d && t.d < mon || t.d && t.d < today && !t.done], ['This week', t => t.d && t.d <= sun], ['Next week', t => t.d && t.d <= addDays(sun, 7)], ['Later', t => t.d], ['No date', () => true]], left = new Set(mine);
+    for (const [name, is] of groups) { const list = mine.filter(t => left.has(t) && is(t)); list.forEach(t => left.delete(t)); if (list.length) html += `<div class="wsec${name === 'Overdue' ? ' late' : ''}">${name}</div>` + list.map(t => weekRow(t)).join(''); }
+  } else {
+    for (const n of names) { const list = wk.tasks.filter(t => splitNames(t.o).includes(n)).sort(byDate); if (list.length) html += `<div class="wsec pn"><i style="background:${nameColor(n)}"></i>${esc(n)}</div>` + list.map(t => weekRow(t)).join(''); }
+    const un = wk.tasks.filter(t => !splitNames(t.o).length).sort(byDate); if (un.length) html += '<div class="wsec">Nobody yet</div>' + un.map(t => weekRow(t)).join('');
+  }
+  if (wk.busy) html += `<div class="wnone">${html ? 'Checking the other boards…' : 'Checking every board…'}</div>`;
+  else if (!html) html = `<div class="wnone">${me ? `Nothing for ${esc(me)} right now.` : 'No tasks have a person or a date yet.'}${S.canWrite ? ` Add one below, or press the person icon next to any to-do on a board.` : ''}</div>`;
+  if (!wk.busy && wk.failed) html += `<div class="wnone">${wk.failed} ${wk.failed === 1 ? 'board' : 'boards'} couldn’t be checked. Close this and open it again to retry.</div>`;
+  const l = $('#wlist'), top = l.scrollTop; l.innerHTML = html; l.scrollTop = top;
+}
+async function addTeamTask(text, who, d) {
+  const rid = uid(), row = { n: text, s: 0, o: who, d, m: '', k: Date.now() };
+  if (S.board === 'home' && S.items.get(TEAMCARD)?.type === 'db') dbSet(TEAMCARD, { ['rows.' + rid]: row });
+  else {
+    const has = await B.getItem('home', TEAMCARD);
+    if (has && has.type === 'db') await B.updItem('home', TEAMCARD, { ['rows.' + rid]: row });
+    else {
+      /* first task: make the Team tasks table, left of everything else on Home */
+      const items = S.board === 'home' ? [...S.items] : await B.getItems('home'), free = items.map(([, i]) => i).filter(i => !i.col && i.type !== 'line');
+      const x = free.length ? Math.min(...free.map(i => i.x || 0)) - 720 : 120, y = free.length ? Math.min(...free.map(i => i.y || 0)) : 120;
+      await B.mergeItem('home', TEAMCARD, { type: 'db', x: Math.round(x), y: Math.round(y), z: 1, w: 660, title: 'Team tasks', view: 'table', cols: {}, rows: { [rid]: row }, by: S.me?.id || null, at: Date.now() });
+    }
+    weekCache.delete('home'); boardCache.delete('home');
+  }
+  return { ref: { b: 'home', id: TEAMCARD, rid, s: 0 }, text, card: 'Team tasks', o: who, d, done: false, s: 0 };
+}
+$('#btnWeek').onclick = () => S.W && openWeek();
+$('#wclose').onclick = closeWeek;
+$('#week').addEventListener('pointerdown', e => { if (e.target.id === 'week' && !popEl) closeWeek(); });
+$('#week').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); if (popEl) closePop(); else closeWeek(); } });
+$('#wtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; wk.who = b.dataset.n; lsSet('timinote-week-who', wk.who); $('#wlist').scrollTop = 0; const at = $('#wtabs').scrollLeft; paintWeek(); $('#wtabs').scrollLeft = at; });
+$('#wlist').addEventListener('click', async e => {
+  const row = e.target.closest('.wk'), t = row && wk.tasks[+row.dataset.i]; if (!t) return;
+  if (e.target.closest('.chk')) { if (!S.canWrite) return; t.done = !t.done; paintWeek(); if (!await saveTask(t.ref, { done: t.done })) { t.done = !t.done; paintWeek(); } return; }
+  if (e.target.closest('.wd')) { if (!S.canWrite) return; const r = e.target.closest('.wd').getBoundingClientRect(); return openAssign(r.right - 264, r.bottom + 6, t.ref, t, p => { t.o = p.o; t.d = p.d; paintWeek(); }); }
+  if (e.target.closest('.wt')) { closeWeek(); goToCard(t.ref.b, t.ref.id); }
+});
+$('#wadd').addEventListener('submit', async e => {
+  e.preventDefault(); const inp = $('#waddT'), text = inp.value.trim(), d = $('#waddD').value; if (!text) return inp.focus();
+  inp.value = ''; inp.focus();
+  try { wk.tasks.push(await addTeamTask(text, wk.who, isDate(d) && d > '1900' ? d : '')); paintWeek(); }
+  catch (err) { inp.value = text; writeErr(err, 'set'); }
+});
+$('#wpeople').onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect(), el = openPop(r.right - 264, r.bottom + 6, '<div class="asg"><div class="mhead">Your team. Press a name to take it off the list.</div><div class="names"></div><input type="text" placeholder="Add someone…" maxlength="40" aria-label="Add someone"><div class="end"><span></span><button type="button" data-a="done">Done</button></div></div>');
+  const inp = el.querySelector('input'), paint = () => { el.querySelector('.names').innerHTML = peopleList().map(n => `<button type="button" data-n="${esc(n)}" class="pn"><i style="background:${nameColor(n)}"></i>${esc(n)} ×</button>`).join(''); paintWeek(); };
+  paint(); const add = () => { const v = inp.value.trim(); inp.value = ''; if (v) { setPerson(v); paint(); } return !!v; };
+  el.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.n) { setPerson(b.dataset.n, true); paint(); } else { add(); closePop(); } });
+  inp.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Escape') closePop(); if (ev.key === 'Enter') { ev.preventDefault(); if (!add()) closePop(); } });
+};
+
 /* ---------- waiting for the pointer, merging queued writes ---------- */
 let pDown = false;
 addEventListener('pointerdown', () => pDown = true, true);
@@ -2647,7 +2925,7 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) $('#findKey').textContent = '\u2
 /* ---------- iPhone ---------- */
 $('#pasteLink').addEventListener('submit', e => {
   e.preventDefault(); const h = e.target.querySelector('input').value.trim().split('#')[1];
-  if (h && /^[A-Za-z0-9]{20,64}(\/b-[A-Za-z0-9_-]+)?$/.test(h)) { location.hash = h; location.reload(); } else toast('That doesn’t look like a team link.', 3500);
+  if (h && /^[A-Za-z0-9]{20,64}(\/b-[A-Za-z0-9_-]+|\/week(-[^\/#]+)?)?$/.test(h)) { location.hash = h; location.reload(); } else toast('That doesn’t look like a team link.', 3500);
 });
 let phoneBase = '', noteT = 0; var phoneScroll = new Map();
 function phoneSpot() { const ys = [...S.items.values()].filter(i => !i.col && i.type !== 'line').map(i => i.y || 0); return { x: 40, y: ys.length ? Math.round(Math.max(...ys)) + 320 : 40 }; }
@@ -2664,7 +2942,7 @@ function phoneNote(msg, ms) {
 }
 function phoneTitle(path) {
   if (!$('#mtitle input')) $('#mtitle b').textContent = S.board === 'home' ? 'Timinote' : boardTitle(S.board);
-  const up = path[path.length - 2], b = $('#mup'); b.hidden = !up; if (up) { b.dataset.b = up; b.querySelector('span').textContent = boardTitle(up); }
+  const up = path[path.length - 2], b = $('#mup'); b.hidden = !up; $('#mweek').hidden = !!up; if (up) { b.dataset.b = up; b.querySelector('span').textContent = boardTitle(up); }
 }
 function boardDepth(b) { let n = 0; while (b && b !== 'home' && n < 30) { n++; b = (S.boards.get(b) || {}).parent || 'home'; } return n; }
 function phoneLeave(next) {
@@ -2693,12 +2971,14 @@ function closeMSheet() {
 function phoneAdd(k) { if (k === 'upload') $('#upFile').click(); else addAt(k, { x: 0, y: 0 }); }
 function phoneMenu() {
   const w = S.canWrite, dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
-  openMSheet(`<div class="list"><button data-k="undo"${w && S.undo.length ? '' : ' disabled'}>Undo</button>${S.board !== 'home' && w ? '<button data-k="rename">Rename this board</button>' : ''}<button data-k="share">Share team link</button></div>
+  openMSheet(`<div class="list"><button data-k="week">My week</button></div>
+    <div class="list"><button data-k="undo"${w && S.undo.length ? '' : ' disabled'}>Undo</button>${S.board !== 'home' && w ? '<button data-k="rename">Rename this board</button>' : ''}<button data-k="share">Share team link</button></div>
     <div class="list"><button data-k="theme">Appearance<small>${dark ? 'Dark' : 'Light'}</small></button><label>Your name<input id="mname" maxlength="40" placeholder="Shown to your team" autocomplete="name" value="${esc(S.me.name || '')}"></label></div>
     <div class="list">${w ? '<button data-k="import">Import from Milanote</button>' : ''}<button data-k="md">Export this board as text</button><button data-k="json">Save a backup</button></div>`, k => {
     if (k === 'theme') { toggleTheme(); $('#msheet [data-k="theme"] small').textContent = document.documentElement.dataset.theme === 'dark' ? 'Dark' : 'Light'; return; }
     closeMSheet();
     if (k === 'undo') undo();
+    else if (k === 'week') openWeek();
     else if (k === 'share') phoneShare();
     else if (k === 'import') openImport();
     else if (k === 'rename') phoneRename();
@@ -2726,7 +3006,7 @@ if (IPHONE) {
   $('#selbar').addEventListener('mousedown', e => e.preventDefault());
   $('#emptyTitle').nextElementSibling.textContent = 'Use the buttons below to add something.';
   $('#mup').onclick = e => openBoard(e.currentTarget.dataset.b);
-  $('#mfind').onclick = openFind; $('#mmore').onclick = () => S.W && phoneMenu(); $('#mtitle').onclick = e => { if (e.target.tagName === 'B') phoneRename(); };
+  $('#mfind').onclick = openFind; $('#mweek').onclick = () => S.W && openWeek(); $('#mmore').onclick = () => S.W && phoneMenu(); $('#mtitle').onclick = e => { if (e.target.tagName === 'B') phoneRename(); };
   const x = document.createElement('button'); x.id = 'mfindx'; x.type = 'button'; x.textContent = 'Cancel'; x.onclick = closeFind; $('#findIn').after(x);
   $('#mbar').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !S.canWrite || !S.W) return;
@@ -2822,7 +3102,9 @@ async function boot() {
     renderCrumbs(); renderMany(touch); renderAvatars();
   }, () => {});
   if (S.fs) startPresence();
+  const wk = p.week; if (wk !== null) history.replaceState(null, '', '#' + S.W);
   go(boardFromHash());
+  if (wk !== null) openWeek(wk);
 }
 addEventListener('resize', () => { applyView(); scheduleLines(); });
 applyView(); renderCrumbs();
